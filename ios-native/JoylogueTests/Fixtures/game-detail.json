@@ -1,0 +1,120 @@
+{
+  "id": 113112,
+  "name": "Hades",
+  "slug": "hades--1",
+  "summary": "A rogue-lite hack and slash dungeon crawler in which Zagreus, son of Hades the Greek god of the dead, attempts to escape his home and his oppressive father by fighting the souls of the dead through the various layers of the ever-shifting underworld, while getting to know and forging relationships with its inhabitants.",
+  "releaseDate": "2020-09-17",
+  "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob9kr.jpg",
+  "platforms": [
+    "Xbox Series X|S",
+    "PlayStation 4",
+    "PC (Microsoft Windows)",
+    "iOS",
+    "PlayStation 5",
+    "Mac",
+    "Xbox One",
+    "Nintendo Switch"
+  ],
+  "genres": [
+    "Role-playing (RPG)",
+    "Hack and slash/Beat 'em up",
+    "Adventure",
+    "Indie"
+  ],
+  "gameModes": [
+    "Single player"
+  ],
+  "screenshots": [
+    "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc8lik.jpg",
+    "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc8lim.jpg",
+    "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc8lij.jpg",
+    "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc8lil.jpg",
+    "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc8lin.jpg",
+    "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc5r7z.jpg",
+    "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc5r7x.jpg",
+    "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc8lio.jpg",
+    "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc5r7v.jpg",
+    "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc5r7y.jpg"
+  ],
+  "trailerUrl": "https://www.youtube.com/watch?v=YZZFlcE0fWE",
+  "trailerVideoId": "YZZFlcE0fWE",
+  "developers": [
+    "Supergiant Games"
+  ],
+  "publishers": [
+    "Supergiant Games",
+    "Netflix"
+  ],
+  "websites": [
+    {
+      "type": "twitch",
+      "url": "https://www.twitch.tv/directory/game/Hades"
+    },
+    {
+      "type": "xbox",
+      "url": "https://www.xbox.com/en-us/games/store/hades/9P8DL6W0JBB8"
+    },
+    {
+      "type": "nintendo",
+      "url": "https://www.nintendo.com/games/detail/hades-switch/"
+    },
+    {
+      "type": "playstation",
+      "url": "https://store.playstation.com/en-us/concept/10002648"
+    },
+    {
+      "type": "official website",
+      "url": "https://www.supergiantgames.com/games/hades"
+    },
+    {
+      "type": "wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hades_(video_game)"
+    },
+    {
+      "type": "steam",
+      "url": "https://store.steampowered.com/app/1145360"
+    },
+    {
+      "type": "epic",
+      "url": "https://www.epicgames.com/store/en-US/product/hades/home"
+    },
+    {
+      "type": "instagram",
+      "url": "https://www.instagram.com/SupergiantGames"
+    },
+    {
+      "type": "subreddit",
+      "url": "https://www.reddit.com/r/HadesTheGame"
+    },
+    {
+      "type": "youtube",
+      "url": "https://www.youtube.com/user/supergiantgames"
+    },
+    {
+      "type": "twitter",
+      "url": "https://twitter.com/SupergiantGames"
+    },
+    {
+      "type": "app store (ipad)",
+      "url": "https://apps.apple.com/app/hades-netflix/id6450063142"
+    },
+    {
+      "type": "facebook",
+      "url": "http://www.facebook.com/SupergiantGames"
+    },
+    {
+      "type": "community wiki",
+      "url": "https://hades.fandom.com/wiki/Hades_Wiki"
+    },
+    {
+      "type": "discord",
+      "url": "http://www.discord.gg/Supergiant"
+    }
+  ],
+  "estimatedPlaytime": {
+    "completionistSeconds": 542700,
+    "mainPlusExtrasSeconds": 253600,
+    "mainStorySeconds": 139240,
+    "submissions": 13
+  }
+}

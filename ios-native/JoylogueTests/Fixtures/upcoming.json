@@ -1,0 +1,221 @@
+{
+  "games": [
+    {
+      "id": 408607,
+      "name": "Guns of Eschaton",
+      "slug": "guns-of-eschaton",
+      "summary": "The worlds first soulslike FPS pulls you into an apocalyptic Western by the legendary Viktor Antonov: a land of dust, blood, and horror. Study your enemies, count your bullets, forge your own style with gunpowder and prayers. Solo or in co-opgo West, gunslinger, go West and die with the country!",
+      "releaseDate": "2026-12-08",
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocrqy.jpg",
+      "platforms": [
+        "Xbox Series X|S",
+        "PC (Microsoft Windows)",
+        "PlayStation 5"
+      ],
+      "genres": [
+        "Shooter",
+        "Role-playing (RPG)"
+      ],
+      "gameModes": [
+        "Single player",
+        "Multiplayer",
+        "Co-operative"
+      ],
+      "screenshots": [],
+      "trailerUrl": null,
+      "trailerVideoId": null,
+      "developers": [],
+      "publishers": [],
+      "websites": []
+    },
+    {
+      "id": 236665,
+      "name": "Professor Layton and the New World of Steam",
+      "slug": "professor-layton-and-the-new-world-of-steam",
+      "summary": "Set in America after the end of the Wild West era, this new adventure takes place in Steam Bison, a remarkable town of invention transformed by rapid advances in steam technology. But as something mysterious is taking place there, Professor Layton and Luke find themselves drawn into a new adventure.",
+      "releaseDate": "2026-12-10",
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/codgg1.jpg",
+      "platforms": [
+        "Nintendo Switch 2",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Nintendo Switch"
+      ],
+      "genres": [
+        "Puzzle",
+        "Adventure"
+      ],
+      "gameModes": [
+        "Single player"
+      ],
+      "screenshots": [],
+      "trailerUrl": null,
+      "trailerVideoId": null,
+      "developers": [],
+      "publishers": [],
+      "websites": []
+    },
+    {
+      "id": 343335,
+      "name": "Silver Palace",
+      "slug": "silver-palace",
+      "summary": "Silver Palace is an upcoming open‑world detective action‑adventure RPG developed by Silver Studio and published by Elementa worldwide. It is set in the sprawling Victorian‑style metropolis of Sylvanea, built upon the revolutionary element known as Silver Liquid that has fueled its industrial and social transformation. Players assume the role of a detective tasked with unraveling complex criminal conspiracies and uncovering hidden truths scattered throughout the city. The game seamlessly blends open‑world exploration with dynamic real‑time combat, featuring character switching, skill combos, and QTE‑style finishers. Traversal options include horseback riding, aerial wire‑grappling, and free‑running across richly detailed environments. Silver Palace is built on Unreal Engine 5, delivering high‑fidelity anime‑inspired visuals and cinematic battle sequences. It will be available on PC, major consoles, iOS, and Android devices with pre‑registration now open for global audiences. The title adopts a free‑to‑play model enhanced by gacha mechanics for character and gear progression. An 11‑minute gameplay showcase has been released, offering a deep dive into the game’s mechanics and world‑building. No firm release date has been announced, but further details and developer updates will be shared via the official website and social channels.",
+      "releaseDate": "2026-12-14",
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocikv.jpg",
+      "platforms": [
+        "Android",
+        "PC (Microsoft Windows)",
+        "iOS",
+        "PlayStation 5"
+      ],
+      "genres": [
+        "Role-playing (RPG)",
+        "Adventure"
+      ],
+      "gameModes": [
+        "Single player"
+      ],
+      "screenshots": [],
+      "trailerUrl": null,
+      "trailerVideoId": null,
+      "developers": [],
+      "publishers": [],
+      "websites": []
+    },
+    {
+      "id": 152268,
+      "name": "SacriFire",
+      "slug": "sacrifire",
+      "summary": "A modern JRPG-inspired game with a unique battle system, rich story, fantastic visuals and music by Motoi Sakuraba.",
+      "releaseDate": "2026-12-31",
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc0wz.jpg",
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One",
+        "Nintendo Switch"
+      ],
+      "genres": [
+        "Role-playing (RPG)",
+        "Adventure",
+        "Indie"
+      ],
+      "gameModes": [
+        "Single player"
+      ],
+      "screenshots": [],
+      "trailerUrl": null,
+      "trailerVideoId": null,
+      "developers": [],
+      "publishers": [],
+      "websites": []
+    },
+    {
+      "id": 322835,
+      "name": "Haunted by Femboy",
+      "slug": "haunted-by-femboy",
+      "summary": "In this choice-based NSFW visual novel after inheriting a strange house from your parents, you stumble upon an ancient book and accidentally summon a mischievous femboy ghost. Now bound to your home, the ghost becomes your roommate, and it's up to you to find the missing pages of the book while navigating your unusual new life together.",
+      "releaseDate": "2026-12-31",
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coa6o1.jpg",
+      "platforms": [
+        "PC (Microsoft Windows)"
+      ],
+      "genres": [
+        "Simulator",
+        "Visual Novel"
+      ],
+      "gameModes": [
+        "Single player"
+      ],
+      "screenshots": [],
+      "trailerUrl": null,
+      "trailerVideoId": null,
+      "developers": [],
+      "publishers": [],
+      "websites": []
+    },
+    {
+      "id": 336164,
+      "name": "Dark Mass",
+      "slug": "dark-mass",
+      "summary": "Dark Mass is a fully underwater horror game. Explore the ruins of a sunken manor and flee from a curse trapped within for centuries. Your choices will decide if you escape or join the lost souls of the abyss.",
+      "releaseDate": "2026-12-31",
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9k1k.jpg",
+      "platforms": [
+        "Xbox Series X|S",
+        "PC (Microsoft Windows)",
+        "PlayStation 5"
+      ],
+      "genres": [
+        "Simulator",
+        "Adventure",
+        "Indie"
+      ],
+      "gameModes": [
+        "Single player"
+      ],
+      "screenshots": [],
+      "trailerUrl": null,
+      "trailerVideoId": null,
+      "developers": [],
+      "publishers": [],
+      "websites": []
+    },
+    {
+      "id": 372154,
+      "name": "Bellum",
+      "slug": "bellum",
+      "summary": "Bellum is the next evolution of platoon-scale tactical shooters, built in Unreal Engine 5 and shaped by die-hard fans who demanded more from the genre. Set in a fractured Africa of the 2030s, players are thrust into counter-insurgency campaigns where global powers engage in proxy wars across dense jungles, open savannas, and broken urban sprawl. Our unique limited-life system captures the tension of immersive milsim operations while keeping every match accessible, focused, and intense.",
+      "releaseDate": "2026-12-31",
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coan5y.jpg",
+      "platforms": [
+        "PC (Microsoft Windows)"
+      ],
+      "genres": [
+        "Shooter",
+        "Strategy",
+        "Tactical",
+        "Indie"
+      ],
+      "gameModes": [
+        "Multiplayer",
+        "Co-operative"
+      ],
+      "screenshots": [],
+      "trailerUrl": null,
+      "trailerVideoId": null,
+      "developers": [],
+      "publishers": [],
+      "websites": []
+    },
+    {
+      "id": 378225,
+      "name": "Armatus",
+      "slug": "armatus",
+      "summary": "ARMATUS is a third-person roguelite shooter set in the demon-infested ruins of Paris. As the last supernatural warrior of an ancient order, armed with powerful firearms and incredible celestial powers, scour the city in search of a lost gateway to heaven - the Sunless Gate.",
+      "releaseDate": "2027-01-07",
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coave0.jpg",
+      "platforms": [
+        "Xbox Series X|S",
+        "Nintendo Switch 2",
+        "PC (Microsoft Windows)",
+        "PlayStation 5"
+      ],
+      "genres": [
+        "Role-playing (RPG)",
+        "Adventure"
+      ],
+      "gameModes": [
+        "Single player"
+      ],
+      "screenshots": [],
+      "trailerUrl": null,
+      "trailerVideoId": null,
+      "developers": [],
+      "publishers": [],
+      "websites": []
+    }
+  ]
+}

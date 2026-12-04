@@ -1,0 +1,4 @@
+{
+  "error": "A search query is required",
+  "code": "bad_request"
+}

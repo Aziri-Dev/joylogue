@@ -1,0 +1,25 @@
+{
+  "playtimes": [
+    {
+      "completionistSeconds": 623880,
+      "gameId": 119133,
+      "mainPlusExtrasSeconds": 420631,
+      "mainStorySeconds": 156960,
+      "submissions": 28
+    },
+    {
+      "completionistSeconds": 582484,
+      "gameId": 1942,
+      "mainPlusExtrasSeconds": 258675,
+      "mainStorySeconds": 135227,
+      "submissions": 43
+    },
+    {
+      "completionistSeconds": 542700,
+      "gameId": 113112,
+      "mainPlusExtrasSeconds": 253600,
+      "mainStorySeconds": 139240,
+      "submissions": 13
+    }
+  ]
+}

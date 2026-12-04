@@ -1,0 +1,139 @@
+{
+  "games": [
+    {
+      "id": 113112,
+      "name": "Hades",
+      "slug": "hades--1",
+      "summary": "A rogue-lite hack and slash dungeon crawler in which Zagreus, son of Hades the Greek god of the dead, attempts to escape his home and his oppressive father by fighting the souls of the dead through the various layers of the ever-shifting underworld, while getting to know and forging relationships with its inhabitants.",
+      "releaseDate": "2020-09-17",
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob9kr.jpg",
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "iOS",
+        "PlayStation 5",
+        "Mac",
+        "Xbox One",
+        "Nintendo Switch"
+      ],
+      "genres": [
+        "Role-playing (RPG)",
+        "Hack and slash/Beat 'em up",
+        "Adventure",
+        "Indie"
+      ],
+      "gameModes": [
+        "Single player"
+      ],
+      "screenshots": [],
+      "trailerUrl": null,
+      "trailerVideoId": null,
+      "developers": [],
+      "publishers": [],
+      "websites": []
+    },
+    {
+      "id": 80529,
+      "name": "Hades",
+      "slug": "hades",
+      "summary": "A South Korean-made first person shooter (potentially the first ever from that country).",
+      "releaseDate": "1995-05-01",
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4rs3.jpg",
+      "platforms": [
+        "PC (Microsoft Windows)"
+      ],
+      "genres": [
+        "Shooter"
+      ],
+      "gameModes": [
+        "Single player"
+      ],
+      "screenshots": [],
+      "trailerUrl": null,
+      "trailerVideoId": null,
+      "developers": [],
+      "publishers": [],
+      "websites": []
+    },
+    {
+      "id": 228525,
+      "name": "Hades II",
+      "slug": "hades-ii",
+      "summary": "Battle beyond the Underworld using dark sorcery to take on the Titan of Time in this bewitching sequel to the award-winning rogue-like dungeon crawler.",
+      "releaseDate": "2025-09-25",
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaknx.jpg",
+      "platforms": [
+        "Xbox Series X|S",
+        "Nintendo Switch 2",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Mac",
+        "Nintendo Switch"
+      ],
+      "genres": [
+        "Role-playing (RPG)",
+        "Hack and slash/Beat 'em up",
+        "Adventure",
+        "Indie"
+      ],
+      "gameModes": [
+        "Single player"
+      ],
+      "screenshots": [],
+      "trailerUrl": null,
+      "trailerVideoId": null,
+      "developers": [],
+      "publishers": [],
+      "websites": []
+    },
+    {
+      "id": 134619,
+      "name": "Hades 2",
+      "slug": "hades-2",
+      "summary": "Hades 2 is a first-person shooter developed by Espaço Informática, a Brazilian company. Espaço Informática placed Hades 2 in the public domain and offered a Freeware download of the game on 20 September 2009 to celebrate the project's 10th anniversary. On the game's opening screen, users can select to play the game in English or Portuguese. The distribution package includes a Portuguese-language manual in Firefox Document format.\n\nHades 2 was Espaço Informática's biggest hit, selling over 50,000 copies in Brazil with additional distribution in Europe.",
+      "releaseDate": "2001-12-31",
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobwrj.jpg",
+      "platforms": [
+        "PC (Microsoft Windows)"
+      ],
+      "genres": [
+        "Shooter"
+      ],
+      "gameModes": [
+        "Single player"
+      ],
+      "screenshots": [],
+      "trailerUrl": null,
+      "trailerVideoId": null,
+      "developers": [],
+      "publishers": [],
+      "websites": []
+    },
+    {
+      "id": 30655,
+      "name": "Hade",
+      "slug": "hade",
+      "summary": "Hade is a minimalist logic game with severely difficult puzzles softened by relaxing ambient music.",
+      "releaseDate": "2016-12-02",
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coadxj.jpg",
+      "platforms": [
+        "PC (Microsoft Windows)"
+      ],
+      "genres": [
+        "Puzzle",
+        "Strategy",
+        "Indie"
+      ],
+      "gameModes": [
+        "Single player"
+      ],
+      "screenshots": [],
+      "trailerUrl": null,
+      "trailerVideoId": null,
+      "developers": [],
+      "publishers": [],
+      "websites": []
+    }
+  ]
+}

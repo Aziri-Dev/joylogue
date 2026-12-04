@@ -1,0 +1,204 @@
+{
+  "games": [
+    {
+      "id": 228525,
+      "name": "Hades II",
+      "slug": "hades-ii",
+      "summary": "Battle beyond the Underworld using dark sorcery to take on the Titan of Time in this bewitching sequel to the award-winning rogue-like dungeon crawler.",
+      "releaseDate": "2025-09-25",
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaknx.jpg",
+      "platforms": [
+        "Xbox Series X|S",
+        "Nintendo Switch 2",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Mac",
+        "Nintendo Switch"
+      ],
+      "genres": [
+        "Role-playing (RPG)",
+        "Hack and slash/Beat 'em up",
+        "Adventure",
+        "Indie"
+      ],
+      "gameModes": [
+        "Single player"
+      ],
+      "screenshots": [
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/scka7e.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/scka7f.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/scka7g.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/scka7h.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/scka7i.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/scka7j.jpg"
+      ],
+      "trailerUrl": null,
+      "trailerVideoId": null,
+      "developers": [],
+      "publishers": [],
+      "websites": [],
+      "artworkUrl": "https://images.igdb.com/igdb/image/upload/t_720p/ar5m4s.jpg"
+    },
+    {
+      "id": 208417,
+      "name": "Ravenswatch",
+      "slug": "ravenswatch",
+      "summary": "Fallen heroes of old folk tales and legends: you are on the verge of a crucial battle against the Nightmare invading and corrupting your world. A roguelike action game from the creators of Curse of the Dead Gods, playable solo or in online co-op.",
+      "releaseDate": "2024-09-26",
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/codunx.jpg",
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "Nintendo Switch 2",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One",
+        "Nintendo Switch"
+      ],
+      "genres": [
+        "Role-playing (RPG)",
+        "Hack and slash/Beat 'em up",
+        "Adventure"
+      ],
+      "gameModes": [
+        "Single player",
+        "Multiplayer",
+        "Co-operative"
+      ],
+      "screenshots": [
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sclqux.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc14xpg.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc14xph.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc14xpi.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc14xpj.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc14xpk.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sclqv1.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sclquz.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sclqv3.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sclqv0.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sclqv2.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sclquy.jpg"
+      ],
+      "trailerUrl": null,
+      "trailerVideoId": null,
+      "developers": [],
+      "publishers": [],
+      "websites": [],
+      "artworkUrl": "https://images.igdb.com/igdb/image/upload/t_720p/ar1r77.jpg"
+    },
+    {
+      "id": 125373,
+      "name": "Curse of the Dead Gods",
+      "slug": "curse-of-the-dead-gods",
+      "summary": "You seek untold riches, eternal life, divine powers - it leads to this accursed temple, a seemingly-infinite labyrinth of bottomless pits, deadly traps, and monsters.\n\nYour greed will lead you to death, but that is not an escape. Rise to fight again. Delve deeper again. Defy the malignant deities that linger in this place. Battle through hordes of enemies in dark, cavernous passages filled with traps and secrets of all sorts - fire-spewing statues, explosives, hidden spikes, and worse.\n\nCollect mystical Relics and an arsenal of weapons to make yourself unstoppable. Corruption builds in you with every step - encourage or ignore it, but each powerful curse can be a double-edged sword.\n\n- A skill-based roguelike exploring a cruel, dark temple made of endless rooms and corridors\n- Swords, spears, bows, guns - wield these and many more\n- Unique curses influence each attempt, putting a twist on every action\n- Dozens of enemies, with powerful champions and deadly bosses to face off against",
+      "releaseDate": "2021-02-23",
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1zv7.jpg",
+      "platforms": [
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "Xbox One",
+        "Nintendo Switch"
+      ],
+      "genres": [
+        "Role-playing (RPG)",
+        "Simulator",
+        "Adventure",
+        "Indie"
+      ],
+      "gameModes": [
+        "Single player"
+      ],
+      "screenshots": [
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc7m7n.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc7m7p.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc7m7r.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc7m7m.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc7m7k.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc7m7s.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc7m7l.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc7m7o.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc7m7t.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc7m7q.jpg"
+      ],
+      "trailerUrl": null,
+      "trailerVideoId": null,
+      "developers": [],
+      "publishers": [],
+      "websites": [],
+      "artworkUrl": "https://images.igdb.com/igdb/image/upload/t_720p/ar6nj.jpg"
+    },
+    {
+      "id": 274368,
+      "name": "Realm of Ink",
+      "slug": "realm-of-ink",
+      "summary": "Realm of Ink is an Ink-style action Roguelite game. You, the heroine, unexpectedly discover that you are just a fictional character within the short story collection Realm of Ink when hunting the Fox. Only by defeating the mysterious Book Spirit can you be liberated from the realm.",
+      "releaseDate": "2026-05-26",
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobycc.jpg",
+      "platforms": [
+        "Xbox Series X|S",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Nintendo Switch"
+      ],
+      "genres": [
+        "Role-playing (RPG)",
+        "Strategy",
+        "Hack and slash/Beat 'em up",
+        "Adventure",
+        "Indie"
+      ],
+      "gameModes": [
+        "Single player"
+      ],
+      "screenshots": [
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/scp95t.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/scp95o.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/scp961.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/scp95x.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/scp95i.jpg"
+      ],
+      "trailerUrl": null,
+      "trailerVideoId": null,
+      "developers": [],
+      "publishers": [],
+      "websites": [],
+      "artworkUrl": "https://images.igdb.com/igdb/image/upload/t_720p/ar5r07.jpg"
+    },
+    {
+      "id": 136879,
+      "name": "Black Myth: Wukong",
+      "slug": "black-myth-wukong",
+      "summary": "Black Myth: Wukong is an action role-playing game developed by Game Science, inspired by the classical Chinese novel Journey to the West. Players control the Destined One, a staff-wielding monkey protagonist, through mostly linear levels interspersed with expansive areas. The game features Soulslike elements, a flexible skill system, and boss encounters of varying intensity. It was the first installment in the Black Myth series and is widely regarded as the first AAA game from the Chinese video game industry.",
+      "releaseDate": "2024-08-20",
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8h3y.jpg",
+      "platforms": [
+        "Xbox Series X|S",
+        "PC (Microsoft Windows)",
+        "PlayStation 5"
+      ],
+      "genres": [
+        "Role-playing (RPG)",
+        "Hack and slash/Beat 'em up",
+        "Adventure"
+      ],
+      "gameModes": [
+        "Single player"
+      ],
+      "screenshots": [
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc8i9c.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc8i9d.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc8i9e.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/scto8u.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/scto8t.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc8i9f.jpg",
+        "https://images.igdb.com/igdb/image/upload/t_screenshot_big/sc8i9g.jpg"
+      ],
+      "trailerUrl": null,
+      "trailerVideoId": null,
+      "developers": [],
+      "publishers": [],
+      "websites": [],
+      "artworkUrl": "https://images.igdb.com/igdb/image/upload/t_720p/ar4owr.jpg"
+    }
+  ]
+}

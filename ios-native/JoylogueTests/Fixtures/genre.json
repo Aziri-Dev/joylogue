@@ -1,0 +1,126 @@
+{
+  "games": [
+    {
+      "id": 1020,
+      "name": "Grand Theft Auto V",
+      "slug": "grand-theft-auto-v",
+      "summary": "Grand Theft Auto V is a vast open world game set in Los Santos, a sprawling sun-soaked metropolis struggling to stay afloat in an era of economic uncertainty and cheap reality TV. The game blends storytelling and gameplay in new ways as players repeatedly jump in and out of the lives of the game’s three lead characters, playing all sides of the game’s interwoven story.",
+      "releaseDate": "2013-09-17",
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2lbd.jpg",
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 3",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox 360",
+        "Xbox One"
+      ],
+      "genres": [
+        "Shooter",
+        "Racing",
+        "Adventure"
+      ],
+      "gameModes": [
+        "Single player",
+        "Multiplayer",
+        "Co-operative"
+      ],
+      "screenshots": [],
+      "trailerUrl": null,
+      "trailerVideoId": null,
+      "developers": [],
+      "publishers": [],
+      "websites": []
+    },
+    {
+      "id": 1942,
+      "name": "The Witcher 3: Wild Hunt",
+      "slug": "the-witcher-3-wild-hunt",
+      "summary": "The Witcher 3: Wild Hunt is an open-world action role-playing game developed by CD Projekt Red.\n\nSet in a dark fantasy world, the game follows Geralt of Rivia, a monster hunter searching for his adopted daughter, Ciri, while navigating political conflicts and supernatural threats. Gameplay features exploration, combat, character progression, and branching narratives shaped by player choices. Widely acclaimed for its writing, world-building, and depth, it is considered one of the most influential RPGs of its generation.",
+      "releaseDate": "2015-05-19",
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaarl.jpg",
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "Nintendo Switch 2",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One",
+        "Nintendo Switch"
+      ],
+      "genres": [
+        "Role-playing (RPG)",
+        "Adventure"
+      ],
+      "gameModes": [
+        "Single player"
+      ],
+      "screenshots": [],
+      "trailerUrl": null,
+      "trailerVideoId": null,
+      "developers": [],
+      "publishers": [],
+      "websites": []
+    },
+    {
+      "id": 72,
+      "name": "Portal 2",
+      "slug": "portal-2",
+      "summary": "Sequel to the acclaimed Portal (2007), Portal 2 pits the protagonist of the original game, Chell, and her new robot friend, Wheatley, against more puzzles conceived by GLaDOS, an A.I. with the sole purpose of testing the Portal Gun's mechanics and taking revenge on Chell for the events of Portal. As a result of several interactions and revelations, Chell once again pushes to escape Aperture Science Labs.",
+      "releaseDate": "2011-04-18",
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rs4.jpg",
+      "platforms": [
+        "PlayStation 3",
+        "Linux",
+        "PC (Microsoft Windows)",
+        "Mac",
+        "Xbox 360",
+        "Nintendo Switch"
+      ],
+      "genres": [
+        "Platform",
+        "Puzzle",
+        "Adventure"
+      ],
+      "gameModes": [
+        "Single player",
+        "Multiplayer",
+        "Co-operative",
+        "Split screen"
+      ],
+      "screenshots": [],
+      "trailerUrl": null,
+      "trailerVideoId": null,
+      "developers": [],
+      "publishers": [],
+      "websites": []
+    },
+    {
+      "id": 472,
+      "name": "The Elder Scrolls V: Skyrim",
+      "slug": "the-elder-scrolls-v-skyrim",
+      "summary": "Skyrim reimagines and revolutionizes the open-world fantasy epic, bringing to life a complete virtual world open for you to explore any way you choose. Play any type of character you can imagine, and do whatever you want; the legendary freedom of choice, storytelling, and adventure of The Elder Scrolls is realized like never before.",
+      "releaseDate": "2011-11-10",
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocs1l.jpg",
+      "platforms": [
+        "PlayStation 3",
+        "PC (Microsoft Windows)",
+        "Xbox 360"
+      ],
+      "genres": [
+        "Role-playing (RPG)",
+        "Adventure"
+      ],
+      "gameModes": [
+        "Single player"
+      ],
+      "screenshots": [],
+      "trailerUrl": null,
+      "trailerVideoId": null,
+      "developers": [],
+      "publishers": [],
+      "websites": []
+    }
+  ]
+}
