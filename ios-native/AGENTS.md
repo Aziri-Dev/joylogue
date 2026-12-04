@@ -1,0 +1,129 @@
+# Joylogue (native SwiftUI demo) – agent rules
+
+## 1. Scope (read first)
+
+- This folder is a **separate Swift 6 / SwiftUI demo app**. The Expo rules in `../AGENTS.md` and
+  `../CLAUDE.md` **do not apply here**.
+- **Never create, modify or delete files outside `ios-native/`.** Reading Expo files (the
+  specification) is fine. Start Claude sessions with `ios-native/` as the working directory.
+- Simulator only. Not for production: no App Store, no extensions, no accounts, no sync.
+- No data migrations. When the SwiftData model changes, delete the app or launch with `-resetStore`.
+- Languages: **English + German** only.
+- The source of truth for scope and milestones is `../docs/swift-rewrite-plan.md`. Build milestones
+  in order (M0 → M4) and don't start features from a later milestone.
+
+Toolchain: Xcode 27.2, iOS SDK 27.2, deployment target iOS 26.0, Swift 6 language mode, strict
+concurrency `complete`, default actor isolation `MainActor`.
+
+## 2. Layers and the ViewModel pattern
+
+```
+View (SwiftUI, no I/O) → ViewModel (@Observable, @MainActor, protocol + Impl + Preview)
+   → Repository (protocol; hides the source; caches) → Service (URLSession, SwiftData)
+```
+
+- **Views never `import SwiftData` and never use `URLSession`.** They hold presentation state only
+  (focus, presented sheets, namespaces). Check G enforces this.
+- Every screen follows this shape:
+
+  ```swift
+  @MainActor protocol RatingViewModel: Observable {
+      var state: LoadState<RatingScreen> { get }
+      func save() async
+  }
+  @MainActor @Observable final class RatingViewModelImpl: RatingViewModel { init(library: LibraryRepository, gameID: Int) … }
+  @MainActor @Observable final class RatingViewModelPreview: RatingViewModel { /* fixtures */ }
+
+  struct RatingSheet<VM: RatingViewModel>: View { @State var viewModel: VM … }
+  ```
+
+  Views are generic over the protocol (not `any`), so Observation works and previews need no store
+  and no network.
+- `LoadState<T>` (`.loading`, `.loaded(T)`, `.empty`, `.failed(UserFacingError)`) drives skeleton,
+  empty and error states on every screen.
+- Repositories return `Sendable` value types and never expose `@Model` objects.
+- DTOs are `Sendable`. A failed side effect (e.g. badge evaluation) never fails the write.
+- SDK 27 note: `@State` is a macro. Don't give a `@State` property an initial value **and** assign it
+  in `init`; see the `swiftui-whats-new-27` skill (`references/state-macro.md`).
+
+## 3. Folders and naming
+
+- `Joylogue/App/` composition root, router, deep links, launch arguments, configuration.
+- `Joylogue/Features/<Feature>/` holds `<Feature>View.swift`, `<Feature>ViewModel.swift` (protocol,
+  `Impl`, `Preview`) and feature-only helpers.
+- `Joylogue/Shared/` only for code used by two or more features (`Domain/`, `Repositories/`,
+  `DesignSystem/`, `Accessibility/`, `Tips/`).
+- `Joylogue/Services/` for `Networking/`, `Persistence/`, `NetworkMonitor`, …
+- One primary type per file; the file is named after the type.
+- The Xcode project uses **file-system-synchronized folders**: adding a Swift file needs no project
+  edit. Don't add files to `project.pbxproj` by hand.
+
+## 4. Accessibility on every view (plan §3.6)
+
+- Dynamic Type: text styles only (`JLFont`); check at `.accessibility5`; never limit titles to one
+  line; use `ViewThatFits` / stacked layouts at accessibility sizes.
+- VoiceOver: labels describe the action and never contain "button" or "image"; combine related
+  elements with `.accessibilityElement(children: .combine)`; headings get `.isHeader`; decorative
+  images are hidden; sliders and rating controls get `accessibilityValue` and adjustable actions.
+- Contrast per plan §3.1 in both appearances. Never use color alone (icon + label).
+- Touch targets ≥ 44×44 pt. Every gesture has a tap alternative.
+- Respect `@Environment(\.accessibilityReduceMotion)`.
+- Every interactive control gets an `accessibilityIdentifier` from `A11yID`.
+
+## 5. Design tokens only
+
+Use `JLColor`, `JLFont`, `JLSpacing`, `JLRadius`. No hex colors, `Color(red:…)` or fixed font sizes
+inside `Features/`. New colors are added as color sets (Any/Dark) and checked with
+`tools/contrast-check.py`.
+
+## 6. Previews
+
+Every screen has `#Preview`s for **filled, empty, error and AX5**
+(`.dynamicTypeSize(.accessibility5)`), backed by its `…ViewModelPreview`. Previews must compile.
+
+## 7. Strings
+
+Every user-facing string, including accessibility labels, lives in `Resources/Localizable.xcstrings`
+with **en and de**. Prefer `LocalizedStringResource` for strings carried by non-view types. Run
+`tools/check-localizations.sh` (no key without German). Imported Expo keys come from
+`tools/import-locales.mjs`; re-running it keeps keys the app added itself.
+
+## 8. Secrets policy
+
+- `TWITCH_CLIENT_ID` / `TWITCH_CLIENT_SECRET` exist only as Supabase function secrets. Never set,
+  read back, print or log them; never put them in the app, an xcconfig, Info.plist or Swift.
+  The function reads them only with `Deno.env.get()`.
+- Never print, store or use the Supabase `service_role` / `sb_secret_…` key.
+- Only the public anon key goes into `Config/*.xcconfig` (it is public by design).
+- Don't read `../.env.local`. `tools/secret-scan.sh` must pass.
+
+## 9. Allowed singletons
+
+`NetworkMonitor.shared`, `RatingManager.shared`, `NotificationManager.shared` [Could]. Everything
+else is injected through `AppDependencies`, which swaps in stubs under `-uiTesting` / `-stubNetwork`.
+
+## 10. Verification (plan §5), run from `ios-native/`
+
+```bash
+PRIMARY='platform=iOS Simulator,name=iPhone 17 Pro,OS=27.2'
+MINOS='platform=iOS Simulator,name=iPhone 17e,OS=26.3'
+xcodebuild -project Joylogue.xcodeproj -scheme "Joylogue Dev" -destination "$PRIMARY" build test   # A + B (+ D/E)
+xcodebuild -project Joylogue.xcodeproj -scheme "Joylogue" -configuration Release -destination "$MINOS" build  # F
+deno fmt --check supabase/functions && deno lint supabase/functions \
+  && deno check supabase/functions/*/index.ts && deno test supabase/functions/tests/              # C
+tools/smoke-proxy.sh                                                                              # C (curl)
+tools/secret-scan.sh                                                                              # G
+grep -rlE 'import SwiftData|URLSession' Joylogue/Features --include='*View.swift'                 # G (must print nothing)
+tools/check-localizations.sh                                                                      # H
+git -C .. status --short -- . ':!ios-native'                                                      # J (must print nothing)
+```
+
+## 11. Reference feature
+
+`Features/Rating/` (built in M1) is the reference: small, complete, and covering every graded axis
+(layers, previews, accessibility, localization, tests). Copy its shape for new features.
+
+## 12. Apple Xcode agent skills
+
+Use the skills exported with `xcrun agent skills export ~/.agents/skills` (Xcode 27.2), especially
+`swiftui-specialist`, `swiftui-whats-new-27`, `modernize-tests` and `device-interaction`.

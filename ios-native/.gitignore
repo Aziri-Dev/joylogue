@@ -1,0 +1,16 @@
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+.build/
+build/
+
+# Secrets / local env (never commit)
+.env*
+
+# Supabase CLI
+supabase/.temp/
+supabase/.branches/
+
+# macOS
+.DS_Store
