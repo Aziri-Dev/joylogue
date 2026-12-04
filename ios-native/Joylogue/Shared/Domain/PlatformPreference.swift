@@ -23,7 +23,7 @@ nonisolated enum PlatformPreference: String, CaseIterable, Codable, Hashable, Se
     var systemImage: String {
         switch self {
         case .playstation, .xbox, .nintendo: "gamecontroller.fill"
-        case .pc: "desktopcomputer"
+        case .pc: "pc"
         case .mobile: "iphone"
         }
     }

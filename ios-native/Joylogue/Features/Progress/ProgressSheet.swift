@@ -20,12 +20,6 @@ struct ProgressSheet<ViewModel: ProgressViewModel>: View {
                 .background(JLColor.background)
                 .navigationTitle("Progress")
                 .navigationBarTitleDisplayMode(.inline)
-                .toolbar {
-                    ToolbarItem(placement: .confirmationAction) {
-                        Button("Done") { dismiss() }
-                            .accessibilityIdentifier(A11yID.Progress.done)
-                    }
-                }
         }
         .presentationDetents([.medium, .large], selection: $detent)
         .presentationDragIndicator(.visible)
@@ -97,6 +91,16 @@ struct ProgressSheet<ViewModel: ProgressViewModel>: View {
                 .accessibilityValue(Text("\(screen.progress) percent"))
                 .accessibilityIdentifier(A11yID.Progress.stepper)
                 .frame(maxWidth: 340)
+                // In the content rather than the sheet's toolbar: glass toolbar text buttons
+                // fail the contrast and Dynamic Type audits.
+                Button {
+                    dismiss()
+                } label: {
+                    Text("Done").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.jlPrimary)
+                .frame(maxWidth: 340)
+                .accessibilityIdentifier(A11yID.Progress.done)
             }
             .padding(JLSpacing.large)
             .frame(maxWidth: .infinity)

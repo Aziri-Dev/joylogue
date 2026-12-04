@@ -9,6 +9,8 @@ import SwiftUI
 struct RatingSheet<ViewModel: RatingViewModel>: View {
     @State private var viewModel: ViewModel
     @Environment(\.dismiss) private var dismiss
+    /// Opens fully so every action is on screen; can be dragged down to medium.
+    @State private var detent: PresentationDetent = .large
 
     init(viewModel: ViewModel) {
         self.viewModel = viewModel
@@ -21,9 +23,8 @@ struct RatingSheet<ViewModel: RatingViewModel>: View {
                 .background(JLColor.background)
                 .navigationTitle("Rate game")
                 .navigationBarTitleDisplayMode(.inline)
-                .toolbar { toolbar }
         }
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.medium, .large], selection: $detent)
         .presentationDragIndicator(.visible)
         .task { await viewModel.load() }
         .hapticFeedback(viewModel.haptic)
@@ -56,15 +57,7 @@ struct RatingSheet<ViewModel: RatingViewModel>: View {
                     .foregroundStyle(JLColor.textPrimary)
                     .accessibilityAddTraits(.isHeader)
                 HalfStarRatingControl(rating: $viewModel.selection, isEnabled: !viewModel.isSaving)
-                if viewModel.canRemove {
-                    Button("Remove rating", role: .destructive) {
-                        Task { if await viewModel.removeRating() { dismiss() } }
-                    }
-                    .font(JLFont.callout)
-                    .foregroundStyle(JLColor.danger)
-                    .frame(minHeight: JLLayout.minTouchTarget)
-                    .accessibilityIdentifier(A11yID.Rating.remove)
-                }
+                actions
             }
             .padding(JLSpacing.large)
             .frame(maxWidth: JLLayout.maxContentWidth)
@@ -72,18 +65,33 @@ struct RatingSheet<ViewModel: RatingViewModel>: View {
         }
     }
 
-    @ToolbarContentBuilder
-    private var toolbar: some ToolbarContent {
-        ToolbarItem(placement: .cancellationAction) {
-            Button("Cancel", role: .cancel) { dismiss() }
-        }
-        ToolbarItem(placement: .confirmationAction) {
-            Button("Save") {
+    /// Save, Remove rating and Cancel live in the content rather than the sheet's toolbar: glass
+    /// toolbar text buttons fail the contrast and Dynamic Type audits.
+    private var actions: some View {
+        VStack(spacing: JLSpacing.xSmall) {
+            Button {
                 Task { if await viewModel.save() { dismiss() } }
+            } label: {
+                Text("Save").frame(maxWidth: .infinity)
             }
+            .buttonStyle(.jlPrimary)
             .disabled(!viewModel.canSave)
             .accessibilityIdentifier(A11yID.Rating.done)
+
+            if viewModel.canRemove {
+                Button("Remove rating", role: .destructive) {
+                    Task { if await viewModel.removeRating() { dismiss() } }
+                }
+                .buttonStyle(.jlSecondary)
+                .accessibilityIdentifier(A11yID.Rating.remove)
+            }
+
+            Button("Cancel", role: .cancel) { dismiss() }
+                .buttonStyle(.jlSecondary)
+                .accessibilityIdentifier(A11yID.Rating.cancel)
         }
+        .frame(maxWidth: 340)
+        .padding(.top, JLSpacing.xSmall)
     }
 }
 

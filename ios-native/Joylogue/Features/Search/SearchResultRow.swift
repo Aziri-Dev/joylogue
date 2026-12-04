@@ -57,7 +57,7 @@ struct SearchResultRow: View {
     @ViewBuilder
     private var metadata: some View {
         let year = game.releaseDate?.formatted(Date.FormatStyle(timeZone: .gmt).year())
-        let platforms = game.platforms.prefix(2).formatted()
+        let platforms = game.platforms.prefix(2).formatted(.list(type: .and, width: .narrow))
         let extra = max(game.platforms.count - 2, 0)
         VStack(alignment: .leading, spacing: 2) {
             if let year {
@@ -78,17 +78,9 @@ struct SearchResultRow: View {
     @ViewBuilder
     private var trailing: some View {
         if let status {
-            Label {
-                Text(status.label)
-            } icon: {
-                Image(systemName: status.systemImage)
-            }
-            .labelStyle(.iconOnly)
-            .font(JLFont.body)
-            .foregroundStyle(JLColor.accent)
-            .frame(minWidth: JLLayout.minTouchTarget, minHeight: JLLayout.minTouchTarget)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text("\(game.name): \(Text(status.label))"))
+            // Icon and label, never the icon alone.
+            StatusPill(status: status)
+                .accessibilityLabel(Text("\(game.name): \(Text(status.label))"))
         } else {
             Button(action: onAdd) {
                 if isAdding {

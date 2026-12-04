@@ -47,9 +47,7 @@ struct GameProgressSection: View {
                     .foregroundStyle(JLColor.textPrimary)
                 Spacer()
                 Button("Update", action: onUpdate)
-                    .font(JLFont.callout)
-                    .foregroundStyle(JLColor.accent)
-                    .frame(minWidth: JLLayout.minTouchTarget, minHeight: JLLayout.minTouchTarget)
+                    .buttonStyle(.jlSecondary)
                     .accessibilityHint(Text("Opens the progress control"))
                     .accessibilityIdentifier(A11yID.GameDetail.updateProgress)
             }
@@ -212,9 +210,7 @@ struct GameDescriptionSection: View {
             Button(isExpanded ? "Read less" : "Read more") {
                 isExpanded.toggle()
             }
-            .font(JLFont.callout)
-            .foregroundStyle(JLColor.accent)
-            .frame(minHeight: JLLayout.minTouchTarget)
+            .buttonStyle(.jlSecondary)
             .accessibilityIdentifier(A11yID.GameDetail.readMore)
         }
     }

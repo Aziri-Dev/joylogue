@@ -22,6 +22,21 @@ struct ScreenFactory {
         )
     }
 
+    func backlog(namespace: Namespace.ID) -> some View {
+        BacklogView(
+            viewModel: BacklogViewModelImpl(library: dependencies.library),
+            namespace: namespace,
+            onSearch: { router.show(.search) },
+            onOpenGame: { game in router.push(.game(id: game.id, preview: game)) },
+            onOpenProgress: { router.present(.progress(gameID: $0)) },
+            onOpenCollection: { router.push(.collection(status: $0)) }
+        )
+    }
+
+    func onboarding(onFinished: @escaping () -> Void) -> some View {
+        OnboardingView(viewModel: OnboardingViewModelImpl(preferences: dependencies.preferences), onFinished: onFinished)
+    }
+
     @ViewBuilder
     func destination(for route: AppRoute, namespace: Namespace.ID) -> some View {
         switch route {
@@ -39,8 +54,12 @@ struct ScreenFactory {
                 onOpenRating: { router.present(.rating(gameID: $0)) },
                 onRemoved: { router.pop() }
             )
-        case .collection:
-            EmptyView()
+        case .collection(let status):
+            StatusCollectionView(
+                viewModel: StatusCollectionViewModelImpl(status: status, library: dependencies.library, toasts: dependencies.toasts),
+                namespace: namespace,
+                onOpenGame: { game in router.push(.game(id: game.id, preview: game)) }
+            )
         }
     }
 

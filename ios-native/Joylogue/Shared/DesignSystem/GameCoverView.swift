@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// A game cover (plan §3.4): cached image at the right IGDB size, a placeholder with the
-/// initial and a controller symbol, continuous corners, a hairline and a soft shadow.
+/// A game cover (plan §3.4): cached image at the right IGDB size, a placeholder with a
+/// controller symbol, continuous corners, a hairline (on artwork) and a soft shadow.
 ///
 /// Hidden from VoiceOver by default because a title is always next to it; pass
 /// `isAccessibilityElement: true` for a standalone cover ("Cover of Hades").
@@ -18,15 +18,17 @@ struct GameCoverView: View {
             .overlay {
                 CachedAsyncImage(url: IGDBImage.url(url, size: size)) { image in
                     image.resizable().scaledToFill()
+                        .overlay {
+                            // The hairline separates artwork from the background; the
+                            // placeholder doesn't need it.
+                            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                                .strokeBorder(JLColor.hairline, lineWidth: 1)
+                        }
                 } placeholder: {
                     placeholder
                 }
             }
             .clipShape(.rect(cornerRadius: cornerRadius, style: .continuous))
-            .overlay {
-                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                    .strokeBorder(JLColor.hairline, lineWidth: 1)
-            }
             .shadow(color: JLColor.coverScrim.opacity(0.35), radius: 8, y: 4)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text("Cover of \(title)"))
@@ -34,19 +36,20 @@ struct GameCoverView: View {
             .accessibilityHidden(!isAccessibilityElement)
     }
 
+    /// A controller glyph sized to the cover. Deliberately no text: a decorative letter would be
+    /// text that can't follow Dynamic Type.
     private var placeholder: some View {
-        ZStack {
-            JLColor.surfaceElevated
-            VStack(spacing: JLSpacing.xxSmall) {
-                Text(verbatim: String(title.first.map(String.init) ?? "?").uppercased())
-                    .font(JLFont.title)
+        GeometryReader { proxy in
+            ZStack {
+                JLColor.surfaceElevated
+                Image(systemName: "gamecontroller.fill")
+                    .resizable()
+                    .scaledToFit()
                     .foregroundStyle(JLColor.textSecondary)
-                Image(systemName: "gamecontroller")
-                    .font(JLFont.caption)
-                    .foregroundStyle(JLColor.textTertiary)
+                    .frame(width: proxy.size.width * 0.36)
             }
-            .minimumScaleFactor(0.5)
         }
+        .accessibilityHidden(true)
     }
 }
 

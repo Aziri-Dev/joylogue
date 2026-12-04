@@ -68,6 +68,7 @@ enum A11yID {
         static let control = "rating.control"
         static let remove = "rating.remove"
         static let done = "rating.done"
+        static let cancel = "rating.cancel"
         static func star(_ index: Int) -> String { "rating.star.\(index)" }
     }
 

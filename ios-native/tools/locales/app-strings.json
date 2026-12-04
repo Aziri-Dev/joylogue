@@ -250,6 +250,16 @@
       "en": "You have reached 100% progress.",
       "de": "Du hast 100 % Fortschritt erreicht.",
       "comment": "Message of the Mark as completed? alert. Same text as the imported Expo key, which the importer stores with an escaped percent sign."
+    },
+    "Dismisses the message": {
+      "en": "Dismisses the message",
+      "de": "Schließt die Meldung",
+      "comment": "Accessibility hint of a toast."
+    },
+    "Remove %@": {
+      "en": "Remove %@",
+      "de": "%@ entfernen",
+      "comment": "Accessibility label of the delete badge on a cover in Edit mode."
     }
   }
 }

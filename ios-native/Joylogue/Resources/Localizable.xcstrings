@@ -2590,6 +2590,24 @@
         }
       }
     },
+    "Dismisses the message" : {
+      "comment" : "Accessibility hint of a toast.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schließt die Meldung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dismisses the message"
+          }
+        }
+      }
+    },
     "Display name" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6940,6 +6958,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reload Joylogue"
+          }
+        }
+      }
+    },
+    "Remove %@" : {
+      "comment" : "Accessibility label of the delete badge on a cover in Edit mode.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ entfernen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove %@"
           }
         }
       }
