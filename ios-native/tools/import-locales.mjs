@@ -149,7 +149,8 @@ function xcstrings(object) {
 
 writeFileSync(catalogPath, xcstrings({ sourceLanguage: "en", strings, version: "1.0" }));
 
-// InfoPlist.xcstrings: localized Home Screen name.
+// InfoPlist.xcstrings: localized Home Screen name and bundle name (Xcode extracts
+// CFBundleName when the project is opened, so it is listed here with both languages).
 writeFileSync(
   infoPlistCatalogPath,
   xcstrings({
@@ -157,6 +158,11 @@ writeFileSync(
     strings: {
       CFBundleDisplayName: {
         comment: "Home Screen name of the app.",
+        extractionState: "manual",
+        localizations: { en: unit(DISPLAY_NAME.en), de: unit(DISPLAY_NAME.de) },
+      },
+      CFBundleName: {
+        comment: "Bundle name",
         extractionState: "manual",
         localizations: { en: unit(DISPLAY_NAME.en), de: unit(DISPLAY_NAME.de) },
       },
