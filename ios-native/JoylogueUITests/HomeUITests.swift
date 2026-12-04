@@ -88,10 +88,12 @@ nonisolated final class SettingsUITests: XCTestCase {
         let reset = app.buttons["settings.reset"]
         reset.scrollIntoView(in: app)
         reset.tap()
-        let confirm = app.buttons["settings.reset.confirm"].firstMatch
-        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        // The confirmation dialog reports its button twice; tap the one that is on screen.
+        let confirmations = app.buttons.matching(identifier: "settings.reset.confirm")
+        XCTAssertTrue(confirmations.firstMatch.waitForExistence(timeout: 5))
+        let confirm = confirmations.allElementsBoundByIndex.first { $0.isHittable } ?? confirmations.firstMatch
         confirm.tap()
-        XCTAssertTrue(app.element("settings.version").waitForExistence(timeout: 5))
+        XCTAssertTrue(waitUntil { !confirmations.firstMatch.exists }, "The dialog closes")
 
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(app.staticTexts["home.pick.title"].waitForExistence(timeout: 5), "The demo backlog is back")
