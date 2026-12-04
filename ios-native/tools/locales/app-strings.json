@@ -225,6 +225,31 @@
       "en": "Unable to remove game",
       "de": "Spiel konnte nicht entfernt werden",
       "comment": "Error toast when removing a game failed."
+    },
+    "%@ of 5 stars, %@": {
+      "en": "%1$@ of 5 stars, %2$@",
+      "de": "%1$@ von 5 Sternen, %2$@",
+      "comment": "Accessibility value of the rating control: rating, then its label (e.g. 3.5 of 5 stars, Great)."
+    },
+    "%@ · %@": {
+      "en": "%1$@ · %2$@",
+      "de": "%1$@ · %2$@",
+      "comment": "Caption under the rating stars: rating, then its label (e.g. 4.5 · Masterpiece)."
+    },
+    "Done": {
+      "en": "Done",
+      "de": "Fertig",
+      "comment": "Closes a sheet."
+    },
+    "Swipe up or down to adjust": {
+      "en": "Swipe up or down to adjust",
+      "de": "Zum Anpassen nach oben oder unten wischen",
+      "comment": "Accessibility hint of adjustable controls (rating, progress)."
+    },
+    "You have reached 100% progress.": {
+      "en": "You have reached 100% progress.",
+      "de": "Du hast 100 % Fortschritt erreicht.",
+      "comment": "Message of the Mark as completed? alert. Same text as the imported Expo key, which the importer stores with an escaped percent sign."
     }
   }
 }

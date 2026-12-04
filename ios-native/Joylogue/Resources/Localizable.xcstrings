@@ -121,6 +121,24 @@
         }
       }
     },
+    "%@ of 5 stars, %@" : {
+      "comment" : "Accessibility value of the rating control: rating, then its label (e.g. 3.5 of 5 stars, Great).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ von 5 Sternen, %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ of 5 stars, %2$@"
+          }
+        }
+      }
+    },
     "%@ out of 5 stars" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -151,6 +169,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ unlocked"
+          }
+        }
+      }
+    },
+    "%@ · %@" : {
+      "comment" : "Caption under the rating stars: rating, then its label (e.g. 4.5 · Masterpiece).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@"
           }
         }
       }
@@ -2567,6 +2603,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Display name"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "comment" : "Closes a sheet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
           }
         }
       }
@@ -8647,6 +8701,24 @@
         }
       }
     },
+    "Swipe up or down to adjust" : {
+      "comment" : "Accessibility hint of adjustable controls (rating, progress).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum Anpassen nach oben oder unten wischen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swipe up or down to adjust"
+          }
+        }
+      }
+    },
     "TONIGHT'S PICK" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -10155,6 +10227,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "You can try again later in Settings."
+          }
+        }
+      }
+    },
+    "You have reached 100% progress." : {
+      "comment" : "Message of the Mark as completed? alert. Same text as the imported Expo key, which the importer stores with an escaped percent sign.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du hast 100 % Fortschritt erreicht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have reached 100% progress."
           }
         }
       }

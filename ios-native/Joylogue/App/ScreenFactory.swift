@@ -47,8 +47,13 @@ struct ScreenFactory {
     @ViewBuilder
     func sheet(_ sheet: AppSheet) -> some View {
         switch sheet {
-        case .progress, .rating:
-            EmptyView()
+        case .progress(let gameID):
+            ProgressSheet(
+                viewModel: ProgressViewModelImpl(library: dependencies.library, toasts: dependencies.toasts, gameID: gameID),
+                onRate: { router.present(.rating(gameID: gameID)) }
+            )
+        case .rating(let gameID):
+            RatingSheet(viewModel: RatingViewModelImpl(library: dependencies.library, toasts: dependencies.toasts, gameID: gameID))
         }
     }
 }
