@@ -1,5 +1,6 @@
 import StoreKit
 import SwiftUI
+import TipKit
 
 /// Home · Backlog · Search, with the system (Liquid Glass) tab bar. Each tab owns a zoom
 /// namespace shared by its covers (sources) and its pushed detail screens (destinations).
@@ -70,6 +71,9 @@ struct RootView: View {
         .sheet(item: $router.sheet) { factory.sheet($0) }
         .fullScreenCover(isPresented: $showsOnboarding) {
             factory.onboarding { showsOnboarding = false }
+        }
+        .onChange(of: showsOnboarding, initial: true) { _, isShowing in
+            ShuffleTip.isOnboardingFinished = !isShowing
         }
         .onChange(of: ratingManager.pendingRequest) { _, request in
             if request != nil { requestReview() }

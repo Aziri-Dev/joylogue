@@ -72,20 +72,26 @@ struct OnboardingCoverWall: View {
     }
 
     var body: some View {
-        TimelineView(.animation(paused: reduceMotion)) { context in
-            HStack(alignment: .top, spacing: JLSpacing.xSmall) {
-                ForEach(Array(columns.enumerated()), id: \.offset) { index, games in
-                    CoverColumn(
-                        games: games,
-                        period: index == 1 || reduceMotion ? nil : 28 + Double(index) * 3,
-                        date: context.date
-                    )
+        GeometryReader { proxy in
+            let columnWidth = (proxy.size.width + 40 - JLSpacing.xSmall * 2) / 3
+            TimelineView(.animation(paused: reduceMotion)) { context in
+                HStack(alignment: .top, spacing: JLSpacing.xSmall) {
+                    ForEach(Array(columns.enumerated()), id: \.offset) { index, games in
+                        CoverColumn(
+                            games: games,
+                            width: columnWidth,
+                            period: index == 1 || reduceMotion ? nil : 28 + Double(index) * 3,
+                            date: context.date
+                        )
+                    }
                 }
+                .frame(width: proxy.size.width + 40, height: proxy.size.height, alignment: .top)
+                .offset(x: -20)
+                .rotationEffect(.degrees(-2))
+                .scaleEffect(1.05)
             }
-            .padding(.horizontal, -20)
-            .rotationEffect(.degrees(-2))
-            .scaleEffect(1.05)
         }
+        .clipped()
         .overlay(JLColor.coverScrim.opacity(0.3))
     }
 }
@@ -93,6 +99,7 @@ struct OnboardingCoverWall: View {
 /// One column, repeated twice so it can loop seamlessly.
 private struct CoverColumn: View {
     let games: [Game]
+    let width: CGFloat
     /// Seconds per cycle, or `nil` for a still column.
     let period: Double?
     let date: Date
@@ -105,14 +112,18 @@ private struct CoverColumn: View {
                 .onGeometryChange(for: CGFloat.self) { $0.size.height + JLSpacing.xSmall } action: { setHeight = $0 }
             if period != nil { covers }
         }
+        // Covers keep their width and the column overflows (clipped by the wall) instead of
+        // shrinking to fit the height.
+        .fixedSize(horizontal: false, vertical: true)
         .offset(y: offset)
-        .frame(maxWidth: .infinity)
+        .frame(width: width, alignment: .top)
     }
 
     private var covers: some View {
         VStack(spacing: JLSpacing.xSmall) {
             ForEach(games) { game in
                 GameCoverView(title: game.name, url: game.coverURL, cornerRadius: JLRadius.medium)
+                    .frame(width: width)
             }
         }
     }

@@ -18,8 +18,16 @@ enum JoylogueTips {
     }
 }
 
-/// Shown on Tonight's Pick's Shuffle button until it is used.
+/// Shown on Tonight's Pick's Shuffle button until it is used, and only once onboarding is over
+/// (Home sits under the onboarding cover, and its popover would show on top of it).
 struct ShuffleTip: Tip {
+    @Parameter
+    static var isOnboardingFinished: Bool = false
+
+    var rules: [Rule] {
+        #Rule(Self.$isOnboardingFinished) { $0 }
+    }
+
     var title: Text { Text("Not feeling it?") }
     var message: Text? { Text("Shuffle to cycle through your Want to play games.") }
     var image: Image? { Image(systemName: "shuffle") }
