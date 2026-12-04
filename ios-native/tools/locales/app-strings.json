@@ -1,0 +1,95 @@
+{
+  "_comment": "Strings added by the Swift app that don't exist in the Expo catalog. Merged by tools/import-locales.mjs. Every entry needs en and de.",
+  "strings": {
+    "Your backlog is empty": {
+      "en": "Your backlog is empty",
+      "de": "Dein Backlog ist leer",
+      "comment": "Backlog tab empty state title."
+    },
+    "You're offline": {
+      "en": "You're offline",
+      "de": "Du bist offline",
+      "comment": "Error title when there is no internet connection."
+    },
+    "Check your connection, then try again.": {
+      "en": "Check your connection, then try again.",
+      "de": "Prüfe deine Verbindung und versuche es dann erneut.",
+      "comment": "Error message when there is no internet connection."
+    },
+    "This is taking too long": {
+      "en": "This is taking too long",
+      "de": "Das dauert zu lange",
+      "comment": "Error title when a request timed out."
+    },
+    "The request timed out. Try again in a moment.": {
+      "en": "The request timed out. Try again in a moment.",
+      "de": "Die Anfrage hat zu lange gedauert. Versuche es gleich noch einmal.",
+      "comment": "Error message when a request timed out."
+    },
+    "Too many requests": {
+      "en": "Too many requests",
+      "de": "Zu viele Anfragen",
+      "comment": "Error title when the game database rate-limits the app."
+    },
+    "Game data is busy right now. Try again in a moment.": {
+      "en": "Game data is busy right now. Try again in a moment.",
+      "de": "Die Spieldaten sind gerade ausgelastet. Versuche es gleich noch einmal.",
+      "comment": "Error message when the game database rate-limits the app."
+    },
+    "Something went wrong": {
+      "en": "Something went wrong",
+      "de": "Etwas ist schiefgelaufen",
+      "comment": "Generic server error title."
+    },
+    "We couldn't load game data. Try again in a moment.": {
+      "en": "We couldn't load game data. Try again in a moment.",
+      "de": "Die Spieldaten konnten nicht geladen werden. Versuche es gleich noch einmal.",
+      "comment": "Generic server error message."
+    },
+    "Not found": {
+      "en": "Not found",
+      "de": "Nicht gefunden",
+      "comment": "Error title when a game no longer exists."
+    },
+    "This game is no longer available.": {
+      "en": "This game is no longer available.",
+      "de": "Dieses Spiel ist nicht mehr verfügbar.",
+      "comment": "Error message when a game no longer exists."
+    },
+    "Design tokens": {
+      "en": "Design tokens",
+      "de": "Design-Tokens",
+      "comment": "Title of the developer screen listing colors, fonts, spacing and radii."
+    },
+    "Colors": {
+      "en": "Colors",
+      "de": "Farben",
+      "comment": "Design tokens screen section header."
+    },
+    "Typography": {
+      "en": "Typography",
+      "de": "Typografie",
+      "comment": "Design tokens screen section header."
+    },
+    "Spacing": {
+      "en": "Spacing",
+      "de": "Abstände",
+      "comment": "Design tokens screen section header."
+    },
+    "Radius": {
+      "en": "Radius",
+      "de": "Eckenradius",
+      "comment": "Design tokens screen section header."
+    },
+    "Light": {
+      "en": "Light",
+      "de": "Hell",
+      "comment": "Label under a color swatch shown in light appearance."
+    },
+    "Dark": {
+      "en": "Dark",
+      "de": "Dunkel",
+      "comment": "Label under a color swatch shown in dark appearance."
+    }
+  }
+}
