@@ -4,6 +4,8 @@ import XCTest
 nonisolated final class AccessibilityAuditTests: XCTestCase {
     @MainActor func testHomeAuditDark() throws { try auditHome(appearance: .dark) }
     @MainActor func testHomeAuditLight() throws { try auditHome(appearance: .light) }
+    @MainActor func testBrowseAuditDark() throws { try auditBrowse(appearance: .dark) }
+    @MainActor func testBrowseAuditLight() throws { try auditBrowse(appearance: .light) }
     @MainActor func testSettingsAuditDark() throws { try auditSettings(appearance: .dark) }
     @MainActor func testSettingsAuditLight() throws { try auditSettings(appearance: .light) }
     @MainActor func testDetailExtrasAuditDark() throws { try auditDetailExtras(appearance: .dark) }
@@ -24,8 +26,11 @@ nonisolated final class AccessibilityAuditTests: XCTestCase {
         for tab in ["Home", "Backlog", "Search"] {
             tabBar.buttons[tab].tap()
             XCTAssertTrue(tabBar.buttons[tab].isSelected, "\(tab) should be selected")
-            if tab == "Search" { waitForSearchField(app) }
-            try audit(app, "\(tab) (empty)")
+            if tab == "Search" {
+                waitForSearchField(app)
+                app.nudgeUp()
+            }
+            try audit(app, "\(tab) (empty)", scrolled: tab == "Search")
         }
     }
 
@@ -128,6 +133,28 @@ nonisolated final class AccessibilityAuditTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["screenshots.position"].waitForExistence(timeout: 5))
         try audit(app, "Screenshot viewer")
         app.buttons["screenshots.close"].tap()
+    }
+
+    /// Browse (genres scrolled into view), a genre's games and the platform list.
+    @MainActor
+    private func auditBrowse(appearance: UITestApp.Appearance) throws {
+        continueAfterFailure = false
+        let app = UITestApp.launch(appearance: appearance, seed: .empty)
+        app.tabBars.firstMatch.buttons["Search"].tap()
+        waitForSearchField(app)
+        XCTAssertTrue(app.element("browse.screen").waitForExistence(timeout: 5))
+        let genre = app.buttons["browse.genre.36"]
+        genre.scrollIntoView(in: app)
+        app.nudgeUp()
+        try audit(app, "Browse (genres)", scrolled: true)
+        app.buttons["browse.genre.12"].tap()
+        XCTAssertTrue(app.buttons["browse.row.1942"].waitForExistence(timeout: 5))
+        try audit(app, "Browse results")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.swipeDown()
+        app.buttons["browse.allPlatforms"].tap()
+        XCTAssertTrue(app.buttons["browse.platform.playstation-5"].waitForExistence(timeout: 5))
+        try audit(app, "Platform list")
     }
 
     /// Settings, top and bottom.

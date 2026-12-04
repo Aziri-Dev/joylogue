@@ -27,7 +27,7 @@ nonisolated final class RootTabsUITests: XCTestCase {
         let searchButton = app.buttons["home.emptyState.search"]
         XCTAssertTrue(searchButton.waitForExistence(timeout: 5))
         searchButton.tap()
-        XCTAssertTrue(app.staticTexts["Find your next game"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("browse.screen").waitForExistence(timeout: 5), "Under two characters, Search browses")
     }
 
     @MainActor

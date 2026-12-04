@@ -9,6 +9,10 @@ enum AppRoute: Hashable {
     /// "See all" behind a Home rail.
     case feed(HomeFeed)
     case settings
+    /// A genre's or platform's games.
+    case browse(BrowseTarget)
+    /// Every platform.
+    case platformList
 }
 
 /// Sheets presented over the whole app.

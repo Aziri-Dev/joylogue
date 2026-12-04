@@ -122,6 +122,16 @@ enum A11yID {
         static func platform(_ preference: PlatformPreference) -> String { "onboarding.platform.\(preference.rawValue)" }
     }
 
+    enum Browse {
+        static let screen = "browse.screen"
+        static let allPlatforms = "browse.allPlatforms"
+        static let results = "browse.results"
+        static let platformList = "browse.platformList"
+        static func platform(_ slug: String) -> String { "browse.platform.\(slug)" }
+        static func genre(_ id: Int) -> String { "browse.genre.\(id)" }
+        static func row(_ gameID: Int) -> String { "browse.row.\(gameID)" }
+    }
+
     enum Settings {
         static let screen = "settings.screen"
         static let language = "settings.language"

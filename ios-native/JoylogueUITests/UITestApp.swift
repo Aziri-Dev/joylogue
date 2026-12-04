@@ -51,6 +51,15 @@ extension XCUIElement {
         if swipes > 0 { container.nudgeDown() }
     }
 
+    /// Drags the content up by `points` without momentum. On the Search tab the search drawer
+    /// settles after the content is laid out and shifts it without refreshing its accessibility
+    /// frames; a small scroll refreshes them.
+    @MainActor
+    func nudgeUp(_ points: CGFloat = 32) {
+        let middle = coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        middle.press(forDuration: 0.1, thenDragTo: middle.withOffset(CGVector(dx: 0, dy: -points)), withVelocity: .slow, thenHoldForDuration: 0.4)
+    }
+
     /// Drags the content down by `points` without momentum (see `scrollIntoView`).
     @MainActor
     func nudgeDown(_ points: CGFloat = 24) {

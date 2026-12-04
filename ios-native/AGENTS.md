@@ -31,9 +31,21 @@ over it:
 - **Primary buttons** use the opaque `.jlPrimary` style, not `.glassProminent` (glass failed the
   contrast audit). Glass stays on the tab bar and toolbars.
 - **Empty/error states** use `StateView`, not `ContentUnavailableView` (it failed the Dynamic Type audit).
-- **Search field** is on the Search tab with `.navigationBarDrawer(displayMode: .always)`; the
-  audit ignores only `.textClipped` on the system search field. The search-results audit runs after
-  submitting the query (the keyboard and UIKit's in-field clear button are then gone).
+- **Search field** is on the Search tab with `.navigationBarDrawer(displayMode: .always)`. The
+  search-results audit runs after submitting the query (the keyboard and UIKit's in-field clear
+  button are then gone). Under two characters the Search tab shows **Browse** (platforms, genres).
+- **Accessibility-audit exceptions** (`AccessibilityAuditTests.isKnownSystemIssue`, each caused by
+  system UI, not our views): `.textClipped` on the system search field; `.contrast` on our text
+  while it overlaps the navigation or tab bar (the iOS 26 scroll-edge fade is measured, not our
+  colors); contrast findings without an element (text behind a bar that XCUITest can't resolve);
+  on scrolled audits also element-less Dynamic Type / clipping findings (rows behind the bar). At
+  the very end of a scroll view SwiftUI's accessibility frames lag behind what is drawn, so the
+  last position of Detail and Settings is audited without `.contrast` (same tokens pass above).
+  Scrolled audits use momentum-free drags (`alignBelowNavigationBar`, `nudgeDown`) and wait 1.5 s.
+- **UI-test mode** keeps the tab bar expanded (`.tabBarMinimizeBehavior(.never)` under
+  `-uiTesting`): when it minimizes at the end of a scroll, frames go stale and taps miss. It also
+  hides TipKit tips and disables the review prompt. Toasts are not in the XCUITest hierarchy;
+  assert their effect (they are VoiceOver announcements too).
 - **No lazy grids for audited text.** `LazyVGrid` keeps the row heights it measured first, so its
   text fails the Dynamic Type audit. Small fixed sets and the status collection use a non-lazy
   `Grid` (3 → 2 → 1 columns); long lists use `List`.
@@ -56,7 +68,32 @@ over it:
   swapped/wrong), matching the recorded fixtures.
 - **Extra launch arguments** `-simulateOffline` (offline demo) and `-onboarding` (gate in UI tests);
   see README.
-- **Review prompt** (`RatingManager`, §2.6) is deferred to M2 with Settings.
+- **Review prompt** (`RatingManager.shared`, M2): after a *completed* game is rated, never on the
+  first launch, never in a session that showed a failure toast, at most once per app version.
+- **Home (M2)**: Tonight's Pick puts the opaque `.jlPrimary` "Start playing" and a glass Shuffle
+  circle in one `GlassEffectContainer`; Start playing announces "Now playing …" with a toast.
+  "Because you liked" is one card (like Expo), with its text on the surface below the artwork.
+  Rails fit whole cards (3 per width, 5 on regular width) with view-aligned scrolling, so no
+  title is half off screen. "Popular on your platforms" [Could] is not built.
+- **Settings** is pushed from a gear on the Home toolbar (not a sheet). Appearance applies live
+  (`AppAppearance`); a `-appearance` launch argument still wins. "Show tips again" resets TipKit at
+  the next launch (TipKit can only reset before `Tips.configure()`). "Reset demo data" replaces
+  the library with the demo backlog and resets the pick and the checklist.
+- **Onboarding (M2)**: welcome (cover wall) → platforms → first game → "Played it already?".
+  "Skip for now" on every step finishes onboarding for good and keeps platforms already saved;
+  a rating saves the first game as Completed, no rating as Want to play.
+- **Game detail**: the trailer is a YouTube thumbnail that links out (Expo plays it inline); website
+  links open in the browser. The description shows a complete excerpt with Read more instead of a
+  five-line clamp (truncated text fails the Dynamic Type audit).
+- **Browse** (Search tab, under two characters) is a plain `List` with one row per line of
+  platform cards or genre pills (two per row, one at accessibility sizes). A `ScrollView` under the
+  search drawer keeps accessibility frames offset by the drawer's height; one big row can't grow
+  with Dynamic Type; a text-only row becomes a cell-sized element that fails the audit.
+- **Feeds and browse lists** have an in-screen search (feeds) or none (browse results) but no
+  Show/Sort filter menus from Expo.
+- **Demo backlog**: Red Dead Redemption 2 and It Takes Two were saved 16 and 21 days ago (Expo: 6
+  and 9) so "Still on your wishlist" shows in the demo. Under `-stubNetwork` Quick wins stays
+  hidden (the fixtures have no playtimes for the demo's want-to-play games).
 
 ## 2. Layers and the ViewModel pattern
 

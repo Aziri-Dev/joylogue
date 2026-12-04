@@ -18,7 +18,9 @@ struct ScreenFactory {
             ),
             query: query,
             namespace: namespace,
-            onOpenGame: { game in router.push(.game(id: game.id, preview: game)) }
+            onOpenGame: { game in router.push(.game(id: game.id, preview: game)) },
+            onBrowse: { router.push(.browse($0)) },
+            onOpenPlatformList: { router.push(.platformList) }
         )
     }
 
@@ -96,6 +98,14 @@ struct ScreenFactory {
                 namespace: namespace,
                 onOpenGame: { game in router.push(.game(id: game.id, preview: game)) }
             )
+        case .browse(let target):
+            BrowseResultsView(
+                viewModel: BrowseResultsViewModelImpl(target: target, catalog: dependencies.catalog),
+                namespace: namespace,
+                onOpenGame: { game in router.push(.game(id: game.id, preview: game)) }
+            )
+        case .platformList:
+            PlatformListView(onOpen: { router.push(.browse($0)) })
         case .settings:
             SettingsView(
                 viewModel: SettingsViewModelImpl(

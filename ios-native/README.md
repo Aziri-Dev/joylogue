@@ -46,7 +46,7 @@ public by design. The Twitch credentials and the Supabase secret/service-role ke
 
 | Argument | Effect |
 |---|---|
-| `-uiTesting` | UI-test mode: fresh in-memory store, `-stubNetwork`, a separate preferences suite, no onboarding gate |
+| `-uiTesting` | UI-test mode: fresh in-memory store, `-stubNetwork`, a separate preferences suite, no onboarding gate, tips hidden, no review prompt, tab bar never minimizes |
 | `-stubNetwork` | IGDB answers come from the bundled fixtures (`FixtureIGDBService`); cover images are not loaded |
 | `-simulateOffline` | Every IGDB request fails as offline and the offline banner shows (demo/screenshots of the offline state) |
 | `-seed empty\|demo` | Replaces the library with nothing or the 12-game demo backlog (`PreviewFixtures`) before the first screen |
@@ -77,7 +77,11 @@ If a simulator is missing, create it, e.g.
 UI tests launch with `-uiTesting -stubNetwork -disableAnimations -seed <empty|demo>` and
 `-AppleLocale en_US` (see `JoylogueUITests/UITestApp.swift`): `CoreLoopUITests` (search → add →
 Playing → progress 100 → complete → rate 4.5 → Completed → remove by swipe and through Edit),
-`OnboardingUITests`, `RootTabsUITests` and `AccessibilityAuditTests` (every M1 screen, light and dark).
+`OnboardingUITests` (skip; the full flow to Completed), `RootTabsUITests`, `HomeUITests`
+(`testTonightsPick`: shuffle wraps, the pick survives a relaunch, Start playing moves on),
+`SettingsUITests`, `GameDetailExtrasUITests` (screenshot viewer), `BrowseUITests` and
+`AccessibilityAuditTests` (every M1 and M2 screen, light and dark; the tolerated system findings
+are listed in AGENTS.md).
 
 **Screenshot tour (opt-in).** `ScreenshotTourTests` captures every M1 screen in dark, light and AX5,
 the offline state (`-simulateOffline`) and the core loop against the live proxy:

@@ -2,18 +2,30 @@ import SwiftUI
 
 /// Search tab (`Tab(role: .search)`): minimum 2 characters, 300 ms debounce through
 /// `.task(id:)`, 12 results per page with infinite scrolling, filters in a toolbar menu, quick add.
+/// Under two characters it shows Browse (platforms and genres).
 /// The query lives in `AppRouter` so other screens (and M3 link import) can prefill it.
 struct SearchView<ViewModel: SearchViewModel>: View {
     @State private var viewModel: ViewModel
     @Binding var query: String
     let namespace: Namespace.ID
     let onOpenGame: (Game) -> Void
+    var onBrowse: (BrowseTarget) -> Void = { _ in }
+    var onOpenPlatformList: () -> Void = {}
 
-    init(viewModel: ViewModel, query: Binding<String>, namespace: Namespace.ID, onOpenGame: @escaping (Game) -> Void) {
+    init(
+        viewModel: ViewModel,
+        query: Binding<String>,
+        namespace: Namespace.ID,
+        onOpenGame: @escaping (Game) -> Void,
+        onBrowse: @escaping (BrowseTarget) -> Void = { _ in },
+        onOpenPlatformList: @escaping () -> Void = {}
+    ) {
         self.viewModel = viewModel
         _query = query
         self.namespace = namespace
         self.onOpenGame = onOpenGame
+        self.onBrowse = onBrowse
+        self.onOpenPlatformList = onOpenPlatformList
     }
 
     var body: some View {
@@ -39,14 +51,8 @@ struct SearchView<ViewModel: SearchViewModel>: View {
     private var content: some View {
         switch viewModel.phase {
         case .idle:
-            StateView(
-                title: "Find your next game",
-                message: "Search by title, then add it directly to your backlog.",
-                systemImage: "magnifyingglass",
-                iconColor: JLColor.accent
-            ) { EmptyView() }
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier(A11yID.Search.emptyState)
+            // Fewer than two characters: browse by platform and genre.
+            BrowseView(onOpen: onBrowse, onOpenPlatformList: onOpenPlatformList)
         case .results(.loading):
             SearchSkeletonList()
         case .results(.failed(let error)):
