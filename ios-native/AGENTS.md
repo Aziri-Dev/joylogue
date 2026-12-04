@@ -38,6 +38,8 @@ over it:
   toolbar: glass toolbar text buttons in sheets failed the contrast and Dynamic Type audits.
   Disabled `.jlPrimary` uses `textSecondary` on `surfaceElevated` instead of fading.
 - **Text buttons** use `.jlSecondary` (accent text, ≥ 44 pt hit area).
+- **Offline banner** is shown inside each screen's content (`.jlOfflineBanner`, below the
+  navigation bar and search field), not as an inset on the `TabView`, which covered the search field.
 - **Rating** edits a draft and writes it with Save (plus Remove rating / Cancel) instead of saving
   on the first tap like Expo, so VoiceOver users can adjust in half steps before committing.
 - **Progress** asks "Mark as completed?" only when crossing from below 100 to 100 on a game that
@@ -99,7 +101,9 @@ View (SwiftUI, no I/O) → ViewModel (@Observable, @MainActor, protocol + Impl +
 ## 4. Accessibility on every view (plan §3.6)
 
 - Dynamic Type: text styles only (`JLFont`); check at `.accessibility5`; never limit titles to one
-  line; use `ViewThatFits` / stacked layouts at accessibility sizes.
+  line; switch to stacked layouts at accessibility sizes with `dynamicTypeSize.isAccessibilitySize`
+  and `AnyLayout` (text inside `ViewThatFits` failed the Dynamic Type audit). Decorative glyphs are
+  images, never `Text`.
 - VoiceOver: labels describe the action and never contain "button" or "image"; combine related
   elements with `.accessibilityElement(children: .combine)`; headings get `.isHeader`; decorative
   images are hidden; sliders and rating controls get `accessibilityValue` and adjustable actions.
