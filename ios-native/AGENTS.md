@@ -40,7 +40,7 @@ over it:
   colors); contrast findings without an element (text behind a bar that XCUITest can't resolve);
   on scrolled audits also element-less Dynamic Type / clipping findings (rows behind the bar). At
   the very end of a scroll view SwiftUI's accessibility frames lag behind what is drawn, so the
-  last position of Detail and Settings is audited without `.contrast` (same tokens pass above).
+  last position of Detail, Settings and Browse is audited without `.contrast` (same tokens pass above).
   Scrolled audits use momentum-free drags (`alignBelowNavigationBar`, `nudgeDown`) and wait 1.5 s.
 - **UI-test mode** keeps the tab bar expanded (`.tabBarMinimizeBehavior(.never)` under
   `-uiTesting`): when it minimizes at the end of a scroll, frames go stale and taps miss. It also
