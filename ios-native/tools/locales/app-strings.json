@@ -90,6 +90,141 @@
       "en": "Dark",
       "de": "Dunkel",
       "comment": "Label under a color swatch shown in dark appearance."
+    },
+    "%@ +%lld": {
+      "en": "%1$@ +%2$lld",
+      "de": "%1$@ +%2$lld",
+      "comment": "Search row platforms: the first two platforms, then how many more."
+    },
+    "%@: %@": {
+      "en": "%1$@: %2$@",
+      "de": "%1$@: %2$@",
+      "comment": "Accessibility label of a tracked search result: game name, then its status."
+    },
+    "%lld percent": {
+      "en": "%lld percent",
+      "de": "%lld Prozent",
+      "comment": "Accessibility value of a progress control."
+    },
+    "Completed on %@": {
+      "en": "Completed on %@",
+      "de": "Abgeschlossen am %@",
+      "comment": "Progress card subtitle with the completion date."
+    },
+    "Cover of %@": {
+      "en": "Cover of %@",
+      "de": "Cover von %@",
+      "comment": "Accessibility label of a standalone game cover."
+    },
+    "Filters active": {
+      "en": "Filters active",
+      "de": "Filter aktiv",
+      "comment": "Accessibility value of a filter menu with active filters."
+    },
+    "No filters": {
+      "en": "No filters",
+      "de": "Keine Filter",
+      "comment": "Accessibility value of a filter menu without active filters."
+    },
+    "Rough": {
+      "en": "Rough",
+      "de": "Holprig",
+      "comment": "Rating label for 0.5 to 1 stars."
+    },
+    "Okay": {
+      "en": "Okay",
+      "de": "Okay",
+      "comment": "Rating label for 1.5 to 2 stars."
+    },
+    "Good": {
+      "en": "Good",
+      "de": "Gut",
+      "comment": "Rating label for 2.5 to 3 stars."
+    },
+    "Great": {
+      "en": "Great",
+      "de": "Großartig",
+      "comment": "Rating label for 3.5 to 4 stars."
+    },
+    "Instagram": {
+      "en": "Instagram",
+      "de": "Instagram",
+      "comment": "Source platform name."
+    },
+    "TikTok": {
+      "en": "TikTok",
+      "de": "TikTok",
+      "comment": "Source platform name."
+    },
+    "YouTube": {
+      "en": "YouTube",
+      "de": "YouTube",
+      "comment": "Source platform name."
+    },
+    "Nintendo": {
+      "en": "Nintendo",
+      "de": "Nintendo",
+      "comment": "Preferred platform name."
+    },
+    "PC": {
+      "en": "PC",
+      "de": "PC",
+      "comment": "Preferred platform name."
+    },
+    "PlayStation": {
+      "en": "PlayStation",
+      "de": "PlayStation",
+      "comment": "Preferred platform name."
+    },
+    "Xbox": {
+      "en": "Xbox",
+      "de": "Xbox",
+      "comment": "Preferred platform name."
+    },
+    "Its status, progress and rating will be deleted.": {
+      "en": "Its status, progress and rating will be deleted.",
+      "de": "Status, Fortschritt und Bewertung werden gelöscht.",
+      "comment": "Message of the remove-from-backlog confirmation."
+    },
+    "Loading": {
+      "en": "Loading",
+      "de": "Wird geladen",
+      "comment": "Accessibility label of a loading placeholder."
+    },
+    "Loading more games": {
+      "en": "Loading more games",
+      "de": "Weitere Spiele werden geladen",
+      "comment": "Accessibility label of the spinner at the end of search results."
+    },
+    "Not started yet": {
+      "en": "Not started yet",
+      "de": "Noch nicht begonnen",
+      "comment": "Progress card subtitle when the game was never played."
+    },
+    "Opens game details": {
+      "en": "Opens game details",
+      "de": "Öffnet die Spieldetails",
+      "comment": "Accessibility hint of a search result."
+    },
+    "Remove from backlog": {
+      "en": "Remove from backlog",
+      "de": "Aus dem Backlog entfernen",
+      "comment": "Destructive action on game detail and in collections."
+    },
+    "Removed from backlog": {
+      "en": "Removed from backlog",
+      "de": "Aus dem Backlog entfernt",
+      "comment": "Toast after a game was removed."
+    },
+    "Reset filters": {
+      "en": "Reset filters",
+      "de": "Filter zurücksetzen",
+      "comment": "Button that clears every filter."
+    },
+    "Unable to remove game": {
+      "en": "Unable to remove game",
+      "de": "Spiel konnte nicht entfernt werden",
+      "comment": "Error toast when removing a game failed."
     }
   }
 }

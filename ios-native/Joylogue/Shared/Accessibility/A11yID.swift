@@ -2,6 +2,8 @@
 enum A11yID {
     enum Root {
         static let tabView = "root.tabView"
+        static let offlineBanner = "root.offlineBanner"
+        static let toast = "root.toast"
     }
 
     enum Home {
@@ -12,10 +14,68 @@ enum A11yID {
     enum Backlog {
         static let emptyState = "backlog.emptyState"
         static let searchButton = "backlog.emptyState.search"
+        static let screen = "backlog.screen"
+        static let playingNow = "backlog.playingNow"
+        static let playingNowSeeAll = "backlog.playingNow.seeAll"
+        static let allGames = "backlog.allGames"
+        static func playingCard(_ gameID: Int) -> String { "backlog.playing.\(gameID)" }
+        static func playingProgress(_ gameID: Int) -> String { "backlog.playing.\(gameID).progress" }
+        static func statusCard(_ status: BacklogStatus) -> String { "backlog.status.\(status.rawValue)" }
+    }
+
+    enum Collection {
+        static let screen = "collection.screen"
+        static let viewMenu = "collection.viewMenu"
+        static let filterMenu = "collection.filterMenu"
+        static let sortMenu = "collection.sortMenu"
+        static let editButton = "collection.edit"
+        static let emptyState = "collection.emptyState"
+        static func item(_ gameID: Int) -> String { "collection.item.\(gameID)" }
+        static func delete(_ gameID: Int) -> String { "collection.item.\(gameID).delete" }
     }
 
     enum Search {
         static let emptyState = "search.emptyState"
+        static let results = "search.results"
+        static let filterMenu = "search.filterMenu"
+        static let loadMore = "search.loadMore"
+        static func row(_ gameID: Int) -> String { "search.row.\(gameID)" }
+        static func add(_ gameID: Int) -> String { "search.row.\(gameID).add" }
+    }
+
+    enum GameDetail {
+        static let screen = "detail.screen"
+        static let saveButton = "detail.save"
+        static let statusMenu = "detail.statusMenu"
+        static let rateButton = "detail.rate"
+        static let progressCard = "detail.progress"
+        static let updateProgress = "detail.progress.update"
+        static let sourceRow = "detail.source"
+        static let readMore = "detail.description.readMore"
+        static let removeButton = "detail.remove"
+        static let confirmRemove = "detail.remove.confirm"
+    }
+
+    enum Progress {
+        static let sheet = "progress.sheet"
+        static let arc = "progress.arc"
+        static let stepper = "progress.stepper"
+        static let done = "progress.done"
+    }
+
+    enum Rating {
+        static let sheet = "rating.sheet"
+        static let control = "rating.control"
+        static let remove = "rating.remove"
+        static let done = "rating.done"
+        static func star(_ index: Int) -> String { "rating.star.\(index)" }
+    }
+
+    enum Onboarding {
+        static let screen = "onboarding.screen"
+        static let skip = "onboarding.skip"
+        static let `continue` = "onboarding.continue"
+        static func platform(_ preference: PlatformPreference) -> String { "onboarding.platform.\(preference.rawValue)" }
     }
 
     enum StateView {

@@ -1,0 +1,238 @@
+import SwiftUI
+
+/// "Saved from YouTube · Open original post" (`game-source-row.tsx`).
+struct GameSourceRow: View {
+    let source: GameSource
+
+    var body: some View {
+        Link(destination: source.url) {
+            HStack(spacing: JLSpacing.medium) {
+                Image(systemName: "link")
+                    .foregroundStyle(JLColor.accent)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Saved from \(source.name)")
+                        .font(JLFont.callout)
+                        .foregroundStyle(JLColor.textPrimary)
+                    Text("Open original post")
+                        .font(JLFont.caption)
+                        .jlSecondaryText()
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "arrow.up.right")
+                    .foregroundStyle(JLColor.textSecondary)
+                    .accessibilityHidden(true)
+            }
+            .padding(JLSpacing.medium)
+            .frame(minHeight: JLLayout.minTouchTarget)
+            .background(JLColor.surface, in: .rect(cornerRadius: JLRadius.medium, style: .continuous))
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityHint(Text("Opens the original post in its app or browser"))
+        .accessibilityIdentifier(A11yID.GameDetail.sourceRow)
+    }
+}
+
+/// "Progress" header with Update, and a card with the percentage and a bar. 100 % shows the
+/// success color plus a checkmark and "Completed" (never color alone).
+struct GameProgressSection: View {
+    let entry: BacklogEntry
+    let onUpdate: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: JLSpacing.xSmall) {
+            HStack {
+                Text("Progress")
+                    .jlRailHeading()
+                    .foregroundStyle(JLColor.textPrimary)
+                Spacer()
+                Button("Update", action: onUpdate)
+                    .font(JLFont.callout)
+                    .foregroundStyle(JLColor.accent)
+                    .frame(minWidth: JLLayout.minTouchTarget, minHeight: JLLayout.minTouchTarget)
+                    .accessibilityHint(Text("Opens the progress control"))
+                    .accessibilityIdentifier(A11yID.GameDetail.updateProgress)
+            }
+            Button(action: onUpdate) {
+                card
+            }
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text("Update game progress"))
+            .accessibilityValue(Text("\(entry.progressPercent) percent"))
+            .accessibilityHint(Text("Opens the progress control"))
+            .accessibilityIdentifier(A11yID.GameDetail.progressCard)
+        }
+    }
+
+    private var isComplete: Bool { entry.progressPercent >= 100 }
+
+    private var card: some View {
+        VStack(alignment: .leading, spacing: JLSpacing.xSmall) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(entry.progressPercent, format: .percent.scale(1))
+                    .font(JLFont.title)
+                    .monospacedDigit()
+                    .foregroundStyle(JLColor.textPrimary)
+                Spacer()
+                if isComplete {
+                    Label("Completed", systemImage: "checkmark.circle.fill")
+                        .font(JLFont.callout)
+                        .foregroundStyle(JLColor.success)
+                }
+            }
+            ProgressView(value: Double(min(entry.progressPercent, 100)), total: 100)
+                .tint(isComplete ? JLColor.success : JLColor.accent)
+            subtitle
+                .font(JLFont.caption)
+                .jlSecondaryText()
+        }
+        .padding(JLSpacing.medium)
+        .background(JLColor.surface, in: .rect(cornerRadius: JLRadius.medium, style: .continuous))
+        .contentShape(.rect)
+    }
+
+    @ViewBuilder
+    private var subtitle: some View {
+        if let completedAt = entry.completedAt, entry.status == .completed {
+            Text("Completed on \(completedAt.formatted(date: .abbreviated, time: .omitted))")
+        } else if let startedAt = entry.startedAt {
+            Text("Playing since \(startedAt.formatted(date: .abbreviated, time: .omitted))")
+        } else {
+            Text("Not started yet")
+        }
+    }
+}
+
+/// Release date, developers, publishers, platforms, genres and game modes.
+struct GameDetailsSection: View {
+    let detail: GameDetail
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    var body: some View {
+        let rows = self.rows
+        if !rows.isEmpty {
+            VStack(alignment: .leading, spacing: JLSpacing.xSmall) {
+                Text("Details")
+                    .jlRailHeading()
+                    .foregroundStyle(JLColor.textPrimary)
+                VStack(spacing: 0) {
+                    ForEach(rows) { row in
+                        DetailRow(row: row, stacks: dynamicTypeSize.isAccessibilitySize)
+                        if row.id != rows.last?.id {
+                            Divider().overlay(JLColor.hairline)
+                        }
+                    }
+                }
+                .padding(.horizontal, JLSpacing.medium)
+                .background(JLColor.surface, in: .rect(cornerRadius: JLRadius.medium, style: .continuous))
+            }
+        }
+    }
+
+    struct Row: Identifiable {
+        let id: String
+        let label: LocalizedStringResource
+        let systemImage: String
+        let value: String
+    }
+
+    private var rows: [Row] {
+        var rows: [Row] = []
+        let game = detail.game
+        if let date = game.releaseDate {
+            rows.append(Row(id: "release", label: "Release date", systemImage: "calendar",
+                            value: date.formatted(Date.FormatStyle(date: .long, time: .omitted, timeZone: .gmt))))
+        }
+        if !detail.developers.isEmpty {
+            rows.append(Row(id: "developers", label: detail.developers.count > 1 ? "Developers" : "Developer",
+                            systemImage: "hammer", value: detail.developers.formatted()))
+        }
+        if !detail.publishers.isEmpty {
+            rows.append(Row(id: "publishers", label: detail.publishers.count > 1 ? "Publishers" : "Publisher",
+                            systemImage: "building.2", value: detail.publishers.formatted()))
+        }
+        if !game.platforms.isEmpty {
+            rows.append(Row(id: "platforms", label: "Platforms", systemImage: "gamecontroller", value: game.platforms.formatted()))
+        }
+        if !game.genres.isEmpty {
+            rows.append(Row(id: "genres", label: "Genres", systemImage: "tag", value: game.genres.formatted()))
+        }
+        if !game.gameModes.isEmpty {
+            rows.append(Row(id: "modes", label: "Game modes", systemImage: "person.2", value: game.gameModes.formatted()))
+        }
+        return rows
+    }
+
+    private struct DetailRow: View {
+        let row: Row
+        let stacks: Bool
+
+        var body: some View {
+            let layout = stacks
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: JLSpacing.xxSmall))
+                : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: JLSpacing.medium))
+            layout {
+                Label {
+                    Text(row.label)
+                } icon: {
+                    Image(systemName: row.systemImage)
+                }
+                .font(JLFont.callout)
+                .jlSecondaryText()
+                if !stacks { Spacer(minLength: JLSpacing.xSmall) }
+                Text(verbatim: row.value)
+                    .font(JLFont.callout)
+                    .foregroundStyle(JLColor.textPrimary)
+                    .multilineTextAlignment(stacks ? .leading : .trailing)
+            }
+            .padding(.vertical, JLSpacing.xSmall + JLSpacing.xxSmall)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .combine)
+        }
+    }
+}
+
+/// The summary, clamped to five lines with "Read more" / "Read less".
+struct GameDescriptionSection: View {
+    let summary: String
+    @State private var isExpanded = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: JLSpacing.xSmall) {
+            Text("Description")
+                .jlRailHeading()
+                .foregroundStyle(JLColor.textPrimary)
+            Text(verbatim: summary)
+                .font(JLFont.body)
+                .foregroundStyle(JLColor.textPrimary)
+                .lineLimit(isExpanded ? nil : 5)
+                .fixedSize(horizontal: false, vertical: true)
+            Button(isExpanded ? "Read less" : "Read more") {
+                isExpanded.toggle()
+            }
+            .font(JLFont.callout)
+            .foregroundStyle(JLColor.accent)
+            .frame(minHeight: JLLayout.minTouchTarget)
+            .accessibilityIdentifier(A11yID.GameDetail.readMore)
+        }
+    }
+}
+
+/// Placeholder sections while the detail loads.
+struct GameDetailSkeleton: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: JLSpacing.medium) {
+            Text(verbatim: "Details placeholder")
+                .font(JLFont.railHeading)
+            Text(verbatim: String(repeating: "Loading the game description. ", count: 6))
+                .font(JLFont.body)
+        }
+        .padding(.horizontal, JLSpacing.medium)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .redacted(reason: .placeholder)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Loading"))
+    }
+}

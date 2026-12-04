@@ -1,0 +1,17 @@
+import Foundation
+
+/// Pushed destinations inside a tab's `NavigationStack`.
+enum AppRoute: Hashable {
+    /// Game detail. `preview` shows the title and cover while the detail loads.
+    case game(id: Int, preview: Game?)
+    /// A status collection, or every game when `status` is `nil`.
+    case collection(status: BacklogStatus?)
+}
+
+/// Sheets presented over the whole app.
+enum AppSheet: Hashable, Identifiable {
+    case progress(gameID: Int)
+    case rating(gameID: Int)
+
+    var id: Self { self }
+}

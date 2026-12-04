@@ -1,13 +1,26 @@
 import SwiftUI
+import UIKit
 
 @main
 struct JoylogueApp: App {
-    @State private var dependencies = AppDependencies.make()
+    @State private var dependencies: AppDependencies
+
+    init() {
+        let dependencies = AppDependencies.make()
+        if dependencies.launchArguments.disablesAnimations {
+            UIView.setAnimationsEnabled(false)
+        }
+        self.dependencies = dependencies
+    }
 
     var body: some Scene {
         WindowGroup {
             content
                 .preferredColorScheme(colorScheme)
+                .environment(\.imagePipeline, dependencies.launchArguments.usesStubNetwork ? .disabled : .default)
+                .transaction { transaction in
+                    if dependencies.launchArguments.disablesAnimations { transaction.disablesAnimations = true }
+                }
                 .task { dependencies.networkMonitor.start() }
         }
     }
@@ -18,10 +31,10 @@ struct JoylogueApp: App {
         if dependencies.launchArguments.showsDesignTokens {
             NavigationStack { DesignTokensView() }
         } else {
-            RootView(router: dependencies.router)
+            RootView(dependencies: dependencies)
         }
         #else
-        RootView(router: dependencies.router)
+        RootView(dependencies: dependencies)
         #endif
     }
 

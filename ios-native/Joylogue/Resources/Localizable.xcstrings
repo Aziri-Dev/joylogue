@@ -1,6 +1,24 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ +%lld" : {
+      "comment" : "Search row platforms: the first two platforms, then how many more.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ +%2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ +%2$lld"
+          }
+        }
+      }
+    },
     "%@ added to your backlog" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -205,6 +223,24 @@
         }
       }
     },
+    "%@: %@" : {
+      "comment" : "Accessibility label of a tracked search result: game name, then its status.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@"
+          }
+        }
+      }
+    },
     "%lld OF %lld" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -392,6 +428,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld of %2$lld completed"
+          }
+        }
+      }
+    },
+    "%lld percent" : {
+      "comment" : "Accessibility value of a progress control.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Prozent"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld percent"
           }
         }
       }
@@ -1986,6 +2040,24 @@
         }
       }
     },
+    "Completed on %@" : {
+      "comment" : "Progress card subtitle with the completion date.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abgeschlossen am %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Completed on %@"
+          }
+        }
+      }
+    },
     "Completionist" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2169,6 +2241,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Couldn’t load more. Retry"
+          }
+        }
+      }
+    },
+    "Cover of %@" : {
+      "comment" : "Accessibility label of a standalone game cover.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cover von %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cover of %@"
           }
         }
       }
@@ -2698,6 +2788,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Filter people"
+          }
+        }
+      }
+    },
+    "Filters active" : {
+      "comment" : "Accessibility value of a filter menu with active filters.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filter aktiv"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filters active"
           }
         }
       }
@@ -3349,6 +3457,42 @@
         }
       }
     },
+    "Good" : {
+      "comment" : "Rating label for 2.5 to 3 stars.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gut"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Good"
+          }
+        }
+      }
+    },
+    "Great" : {
+      "comment" : "Rating label for 3.5 to 4 stars.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Großartig"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Great"
+          }
+        }
+      }
+    },
     "Grid" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3570,6 +3714,24 @@
         }
       }
     },
+    "Instagram" : {
+      "comment" : "Source platform name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instagram"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instagram"
+          }
+        }
+      }
+    },
     "Invalid game" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3583,6 +3745,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Invalid game"
+          }
+        }
+      }
+    },
+    "Its status, progress and rating will be deleted." : {
+      "comment" : "Message of the remove-from-backlog confirmation.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status, Fortschritt und Bewertung werden gelöscht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Its status, progress and rating will be deleted."
           }
         }
       }
@@ -3996,6 +4176,24 @@
         }
       }
     },
+    "Loading" : {
+      "comment" : "Accessibility label of a loading placeholder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird geladen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loading"
+          }
+        }
+      }
+    },
     "Loading Shared..." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4043,6 +4241,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Loading games…"
+          }
+        }
+      }
+    },
+    "Loading more games" : {
+      "comment" : "Accessibility label of the spinner at the end of search results.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weitere Spiele werden geladen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loading more games"
           }
         }
       }
@@ -4353,6 +4569,24 @@
         }
       }
     },
+    "Nintendo" : {
+      "comment" : "Preferred platform name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nintendo"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nintendo"
+          }
+        }
+      }
+    },
     "No badges available." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4383,6 +4617,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No current RevenueCat offering is available. You can continue and try again later."
+          }
+        }
+      }
+    },
+    "No filters" : {
+      "comment" : "Accessibility value of a filter menu without active filters.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Filter"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No filters"
           }
         }
       }
@@ -4660,6 +4912,24 @@
         }
       }
     },
+    "Not started yet" : {
+      "comment" : "Progress card subtitle when the game was never played.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nicht begonnen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not started yet"
+          }
+        }
+      }
+    },
     "Not tracked" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4843,6 +5113,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Official website"
+          }
+        }
+      }
+    },
+    "Okay" : {
+      "comment" : "Rating label for 1.5 to 2 stars.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Okay"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Okay"
           }
         }
       }
@@ -5085,6 +5373,24 @@
         }
       }
     },
+    "Opens game details" : {
+      "comment" : "Accessibility hint of a search result.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet die Spieldetails"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens game details"
+          }
+        }
+      }
+    },
     "Opens platform selection" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5285,6 +5591,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Other links"
+          }
+        }
+      }
+    },
+    "PC" : {
+      "comment" : "Preferred platform name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PC"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PC"
           }
         }
       }
@@ -5540,6 +5864,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Platforms not updated"
+          }
+        }
+      }
+    },
+    "PlayStation" : {
+      "comment" : "Preferred platform name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PlayStation"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PlayStation"
           }
         }
       }
@@ -6565,6 +6907,24 @@
         }
       }
     },
+    "Remove from backlog" : {
+      "comment" : "Destructive action on game detail and in collections.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus dem Backlog entfernen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove from backlog"
+          }
+        }
+      }
+    },
     "Remove rating" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6578,6 +6938,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remove rating"
+          }
+        }
+      }
+    },
+    "Removed from backlog" : {
+      "comment" : "Toast after a game was removed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus dem Backlog entfernt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Removed from backlog"
           }
         }
       }
@@ -6697,6 +7075,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reset demo"
+          }
+        }
+      }
+    },
+    "Reset filters" : {
+      "comment" : "Button that clears every filter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filter zurücksetzen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset filters"
           }
         }
       }
@@ -6918,6 +7314,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Roll Credits"
+          }
+        }
+      }
+    },
+    "Rough" : {
+      "comment" : "Rating label for 0.5 to 1 stars.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Holprig"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rough"
           }
         }
       }
@@ -8406,6 +8820,24 @@
         }
       }
     },
+    "TikTok" : {
+      "comment" : "Source platform name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TikTok"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TikTok"
+          }
+        }
+      }
+    },
     "Title" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8982,6 +9414,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unable to read the shared link."
+          }
+        }
+      }
+    },
+    "Unable to remove game" : {
+      "comment" : "Error toast when removing a game failed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spiel konnte nicht entfernt werden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unable to remove game"
           }
         }
       }
@@ -9623,6 +10073,24 @@
         }
       }
     },
+    "Xbox" : {
+      "comment" : "Preferred platform name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xbox"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xbox"
+          }
+        }
+      }
+    },
     "YOU" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9739,6 +10207,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "You're offline"
+          }
+        }
+      }
+    },
+    "YouTube" : {
+      "comment" : "Source platform name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YouTube"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YouTube"
           }
         }
       }
