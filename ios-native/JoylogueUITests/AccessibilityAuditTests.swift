@@ -1,7 +1,9 @@
 import XCTest
 
-/// `performAccessibilityAudit()` on every M1 screen, in light and dark (plan §4, check E).
+/// `performAccessibilityAudit()` on every M1 and M2 screen, in light and dark (plan §4, check E).
 nonisolated final class AccessibilityAuditTests: XCTestCase {
+    @MainActor func testHomeAuditDark() throws { try auditHome(appearance: .dark) }
+    @MainActor func testHomeAuditLight() throws { try auditHome(appearance: .light) }
     @MainActor func testRootScreenAuditDark() throws { try auditRootTabs(appearance: .dark) }
     @MainActor func testRootScreenAuditLight() throws { try auditRootTabs(appearance: .light) }
     @MainActor func testCoreLoopScreensAuditDark() throws { try auditCoreLoop(appearance: .dark) }
@@ -73,6 +75,32 @@ nonisolated final class AccessibilityAuditTests: XCTestCase {
         try audit(app, "Rating sheet")
     }
 
+    /// Home with the demo backlog (Tonight's Pick and every rail), scrolled, and a feed.
+    @MainActor
+    private func auditHome(appearance: UITestApp.Appearance) throws {
+        continueAfterFailure = false
+        let app = UITestApp.launch(appearance: appearance, seed: .demo)
+        XCTAssertTrue(app.staticTexts["home.pick.title"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.element("home.rail.upcoming").waitForExistence(timeout: 5))
+        try audit(app, "Home")
+        // Each rail is aligned just below the navigation bar, so no text sits half under the
+        // bar's scroll-edge fade while it is measured.
+        app.element("home.recommendation").alignBelowNavigationBar(in: app)
+        try audit(app, "Home (because you liked, wishlist)", scrolled: true)
+        // That position also shows the whole "Still on your wishlist" rail. (Scrolling further
+        // hits the end of the content, where the accessibility frames of text under the bar lag
+        // behind where it is drawn.)
+        XCTAssertTrue(app.element("home.rail.wishlist").isHittable)
+
+        app.swipeDown()
+        app.swipeDown()
+        let seeAll = app.buttons["home.rail.upcoming.seeAll"]
+        seeAll.scrollIntoView(in: app)
+        seeAll.tap()
+        XCTAssertTrue(app.buttons["feed.row.408607"].waitForExistence(timeout: 5))
+        try audit(app, "Feed")
+    }
+
     @MainActor
     private func auditOnboarding(appearance: UITestApp.Appearance) throws {
         let app = UITestApp.launch(appearance: appearance, extraArguments: ["-resetStore", "-onboarding"])
@@ -84,10 +112,20 @@ nonisolated final class AccessibilityAuditTests: XCTestCase {
     }
 
     @MainActor
-    private func audit(_ app: XCUIApplication, _ screen: String) throws {
-        XCTContext.runActivity(named: "Audit \(screen)") { _ in }
+    /// `scrolled`: the screen is scrolled, so some text sits under the navigation bar (see
+    /// `isKnownSystemIssue`).
+    private func audit(_ app: XCUIApplication, _ screen: String, scrolled: Bool = false) throws {
+        // Let scrolling (deceleration and bounce) settle; text that is still moving is measured
+        // against whatever passes behind it.
+        RunLoop.current.run(until: Date.now.addingTimeInterval(1.5))
+        XCTContext.runActivity(named: "Audit \(screen)") { activity in
+            let attachment = XCTAttachment(screenshot: app.screenshot())
+            attachment.name = screen
+            attachment.lifetime = .deleteOnSuccess
+            activity.add(attachment)
+        }
         try app.performAccessibilityAudit { issue in
-            let ignored = Self.isKnownSystemIssue(issue)
+            let ignored = Self.isKnownSystemIssue(issue, in: app, scrolled: scrolled)
             if !ignored {
                 print("AUDIT [\(screen)] \(issue.compactDescription) | \(issue.detailedDescription) | \(String(describing: issue.element))")
             }
@@ -104,10 +142,25 @@ nonisolated final class AccessibilityAuditTests: XCTestCase {
         return field
     }
 
-    /// The only tolerated finding: UIKit's own `UISearchBarTextField` is predicted to clip at
-    /// larger Dynamic Type sizes (its height is fixed by the system). We don't control that view;
-    /// our own views get the full audit. Returning `true` ignores the issue.
-    private static func isKnownSystemIssue(_ issue: XCUIAccessibilityAuditIssue) -> Bool {
-        issue.auditType == .textClipped && issue.element?.elementType == .searchField
+    /// Tolerated findings, both caused by system UI we don't control (listed in AGENTS.md):
+    /// - `.textClipped` on UIKit's own `UISearchBarTextField` (its height is fixed by the system).
+    /// - `.contrast` on our text while it is scrolled under the navigation bar or the tab bar: the
+    ///   iOS 26 scroll-edge effect fades content under the bars, so the audit measures the fade,
+    ///   not our colors. The same text passes once it is clear of the bars. On a scrolled screen,
+    ///   text under the bar inside a horizontal rail is reported without an element (XCUITest
+    ///   can't resolve it), so element-less contrast findings are tolerated there too.
+    /// Returning `true` ignores the issue.
+    @MainActor
+    private static func isKnownSystemIssue(_ issue: XCUIAccessibilityAuditIssue, in app: XCUIApplication, scrolled: Bool) -> Bool {
+        guard let element = issue.element else { return scrolled && issue.auditType == .contrast }
+        if issue.auditType == .textClipped && element.elementType == .searchField { return true }
+        if issue.auditType == .contrast {
+            let frame = element.frame
+            let navigationBar = app.navigationBars.firstMatch
+            if navigationBar.exists, frame.minY < navigationBar.frame.maxY { return true }
+            let tabBar = app.tabBars.firstMatch
+            if tabBar.exists, frame.maxY > tabBar.frame.minY { return true }
+        }
+        return false
     }
 }

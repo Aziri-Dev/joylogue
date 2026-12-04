@@ -82,6 +82,26 @@ actor SwiftDataLibraryRepository: LibraryRepository {
         }
     }
 
+    func replaceAll(with entries: [BacklogEntry]) throws {
+        do {
+            try modelContext.delete(model: BacklogItemRecord.self)
+            try modelContext.delete(model: GameRecord.self)
+            let date = now()
+            for entry in entries {
+                let game = GameRecord(game: entry.game, updatedAt: date)
+                modelContext.insert(game)
+                let item = BacklogItemRecord(entry: entry, game: game)
+                modelContext.insert(item)
+                game.backlogItem = item
+            }
+        } catch {
+            modelContext.rollback()
+            throw LibraryError.storage
+        }
+        try persist()
+        broadcaster.send(.reset)
+    }
+
     // MARK: - Private
 
     private func mutate(gameID: Int, _ change: (inout BacklogEntry, Date) -> Void) throws -> BacklogEntry {

@@ -6,6 +6,7 @@ extension HapticEvent.Kind {
         case .success: .success
         case .selection: .selection
         case .startPlaying: .impact(weight: .medium)
+        case .shuffle: .impact(flexibility: .soft)
         case .detent: .alignment
         case .removed: .impact(weight: .heavy)
         case .failure: .error

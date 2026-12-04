@@ -72,6 +72,8 @@ final class GameDetailViewModelImpl: GameDetailViewModel {
             switch change {
             case .saved(let id), .updated(let id), .removed(let id):
                 guard id == gameID else { continue }
+            case .reset:
+                break
             }
             await refreshEntry()
         }

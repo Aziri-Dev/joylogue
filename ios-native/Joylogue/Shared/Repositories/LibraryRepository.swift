@@ -24,6 +24,8 @@ nonisolated protocol LibraryRepository: Sendable {
     func updateProgress(gameID: Int, current: Int) async throws -> BacklogEntry
     @discardableResult
     func updateRating(gameID: Int, to rating: Rating?) async throws -> BacklogEntry
+    /// Replaces the whole library with `entries` (Settings → Reset demo data).
+    func replaceAll(with entries: [BacklogEntry]) async throws
     /// A new stream of changes for each caller.
     func changes() -> AsyncStream<LibraryChange>
 }

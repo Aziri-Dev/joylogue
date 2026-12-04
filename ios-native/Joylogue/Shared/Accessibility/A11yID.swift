@@ -7,8 +7,29 @@ enum A11yID {
     }
 
     enum Home {
+        static let screen = "home.screen"
         static let emptyState = "home.emptyState"
         static let searchButton = "home.emptyState.search"
+        static let settingsButton = "home.settings"
+        static let pick = "home.pick"
+        static let pickTitle = "home.pick.title"
+        static let pickCover = "home.pick.cover"
+        static let startPlaying = "home.pick.start"
+        static let shuffle = "home.pick.shuffle"
+        static let gettingStarted = "home.gettingStarted"
+        static let gettingStartedHide = "home.gettingStarted.hide"
+        static func gettingStartedStep(_ index: Int) -> String { "home.gettingStarted.step.\(index)" }
+        static let recommendation = "home.recommendation"
+        static let recommendationAdd = "home.recommendation.add"
+        static func rail(_ id: String) -> String { "home.rail.\(id)" }
+        static func railSeeAll(_ id: String) -> String { "home.rail.\(id).seeAll" }
+        static func railItem(_ id: String, _ gameID: Int) -> String { "home.rail.\(id).\(gameID)" }
+    }
+
+    enum Feed {
+        static let screen = "feed.screen"
+        static let list = "feed.list"
+        static func row(_ gameID: Int) -> String { "feed.row.\(gameID)" }
     }
 
     enum Backlog {

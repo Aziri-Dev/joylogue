@@ -9,19 +9,38 @@ nonisolated final class FakeCatalog: GameCatalogRepository {
         var detail: GameDetail?
         var failure: UserFacingError?
         var searches: [(query: String, offset: Int)] = []
+        var upcoming: [Game] = []
+        var recommendations: [GameRecommendation] = []
+        var playtimes: [Int: GameDetail.Playtime] = [:]
+        var browse: [Game] = []
+        var requestedPlaytimeIDs: [[Int]] = []
+        var recommendationSeeds: [Int] = []
     }
 
     private let state = Mutex(State())
 
-    init(pages: [Int: [Game]] = [:], detail: GameDetail? = nil) {
+    init(
+        pages: [Int: [Game]] = [:],
+        detail: GameDetail? = nil,
+        upcoming: [Game] = [],
+        recommendations: [GameRecommendation] = [],
+        playtimes: [Int: GameDetail.Playtime] = [:],
+        browse: [Game] = []
+    ) {
         state.withLock {
             $0.pages = pages
             $0.detail = detail
+            $0.upcoming = upcoming
+            $0.recommendations = recommendations
+            $0.playtimes = playtimes
+            $0.browse = browse
         }
     }
 
     var searches: [(query: String, offset: Int)] { state.withLock { $0.searches } }
     var searchedQueries: [String] { searches.map(\.query) }
+    var requestedPlaytimeIDs: [[Int]] { state.withLock { $0.requestedPlaytimeIDs } }
+    var recommendationSeeds: [Int] { state.withLock { $0.recommendationSeeds } }
 
     func fail(with error: UserFacingError?) { state.withLock { $0.failure = error } }
 
@@ -41,11 +60,41 @@ nonisolated final class FakeCatalog: GameCatalogRepository {
         return detail
     }
 
-    func browseGenre(id: Int, query: String?, limit: Int, offset: Int) async throws -> [Game] { [] }
-    func browsePlatform(slug: String, query: String?, limit: Int, offset: Int) async throws -> [Game] { [] }
-    func upcoming(limit: Int, days: Int) async throws -> [Game] { [] }
-    func recommendations(id: Int, limit: Int) async throws -> [Game] { [] }
-    func playtimes(ids: [Int]) async throws -> [Int: GameDetail.Playtime] { [:] }
+    func browseGenre(id: Int, query: String?, limit: Int, offset: Int) async throws -> [Game] {
+        try page(of: \.browse, limit: limit, offset: offset)
+    }
+
+    func browsePlatform(slug: String, query: String?, limit: Int, offset: Int) async throws -> [Game] {
+        try page(of: \.browse, limit: limit, offset: offset)
+    }
+
+    func upcoming(limit: Int, days: Int) async throws -> [Game] {
+        try page(of: \.upcoming, limit: limit, offset: 0)
+    }
+
+    func recommendations(id: Int, limit: Int) async throws -> [GameRecommendation] {
+        let (items, failure) = state.withLock { state in
+            state.recommendationSeeds.append(id)
+            return (state.recommendations, state.failure)
+        }
+        if let failure { throw failure }
+        return Array(items.prefix(limit))
+    }
+
+    func playtimes(ids: [Int]) async throws -> [Int: GameDetail.Playtime] {
+        let (playtimes, failure) = state.withLock { state in
+            state.requestedPlaytimeIDs.append(ids)
+            return (state.playtimes, state.failure)
+        }
+        if let failure { throw failure }
+        return playtimes.filter { ids.contains($0.key) }
+    }
+
+    private func page(of keyPath: KeyPath<State, [Game]>, limit: Int, offset: Int) throws -> [Game] {
+        let (games, failure) = state.withLock { ($0[keyPath: keyPath], $0.failure) }
+        if let failure { throw failure }
+        return Array(games.dropFirst(offset).prefix(limit))
+    }
 
     /// `count` games with ids `start…`, alternating PC and Xbox platforms.
     static func games(_ start: Int, count: Int) -> [Game] {

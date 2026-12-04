@@ -1,0 +1,33 @@
+import SwiftUI
+import TipKit
+
+/// Feature discovery with TipKit (plan §1.3 #33, §2.6). Configured once at launch
+/// (`JoylogueTips.configure`); hidden under `-uiTesting`; Settings → "Show tips again" resets the
+/// store at the next launch. The "paste a link" tip arrives with link import in M3.
+enum JoylogueTips {
+    /// Call once before the first view appears.
+    @MainActor
+    static func configure(isUITesting: Bool, preferences: any PreferencesRepository) {
+        if preferences.resetsTipsOnLaunch {
+            // `resetDatastore()` only works before `configure()`.
+            try? Tips.resetDatastore()
+            preferences.resetsTipsOnLaunch = false
+        }
+        if isUITesting { Tips.hideAllTipsForTesting() }
+        try? Tips.configure([.displayFrequency(.immediate)])
+    }
+}
+
+/// Shown on Tonight's Pick's Shuffle button until it is used.
+struct ShuffleTip: Tip {
+    var title: Text { Text("Not feeling it?") }
+    var message: Text? { Text("Shuffle to cycle through your Want to play games.") }
+    var image: Image? { Image(systemName: "shuffle") }
+}
+
+/// Shown on a status collection: covers have a context menu for changing the status.
+struct StatusMenuTip: Tip {
+    var title: Text { Text("Change status faster") }
+    var message: Text? { Text("Touch and hold a cover to change its status.") }
+    var image: Image? { Image(systemName: "hand.tap") }
+}

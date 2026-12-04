@@ -22,6 +22,7 @@ nonisolated extension GameDetail {
             game: Game(dto: dto),
             screenshots: dto.screenshots ?? [],
             trailerURL: dto.trailerUrl,
+            trailerVideoID: dto.trailerVideoId,
             developers: dto.developers ?? [],
             publishers: dto.publishers ?? [],
             websites: (dto.websites ?? []).map { Website(type: $0.type, url: $0.url) },

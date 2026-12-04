@@ -6,6 +6,8 @@ nonisolated enum LibraryChange: Equatable, Sendable {
     case saved(gameID: Int)
     case updated(gameID: Int)
     case removed(gameID: Int)
+    /// The whole library was replaced (Settings → Reset demo data).
+    case reset
 }
 
 /// Fans one change out to every subscriber. Each `stream()` call returns a new stream that ends

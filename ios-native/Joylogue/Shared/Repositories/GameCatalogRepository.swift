@@ -8,7 +8,7 @@ nonisolated protocol GameCatalogRepository: Sendable {
     func browseGenre(id: Int, query: String?, limit: Int, offset: Int) async throws -> [Game]
     func browsePlatform(slug: String, query: String?, limit: Int, offset: Int) async throws -> [Game]
     func upcoming(limit: Int, days: Int) async throws -> [Game]
-    func recommendations(id: Int, limit: Int) async throws -> [Game]
+    func recommendations(id: Int, limit: Int) async throws -> [GameRecommendation]
     func playtimes(ids: [Int]) async throws -> [Int: GameDetail.Playtime]
 }
 
@@ -69,9 +69,9 @@ actor GameCatalogRepositoryImpl: GameCatalogRepository {
         }
     }
 
-    func recommendations(id: Int, limit: Int) async throws -> [Game] {
+    func recommendations(id: Int, limit: Int) async throws -> [GameRecommendation] {
         try await cached("recommendations|\(id)|\(limit)", ttl: TTL.recommendations) {
-            try await $0.recommendations(id: id, limit: limit).map { Game(dto: $0.game) }
+            try await $0.recommendations(id: id, limit: limit).map { GameRecommendation(game: Game(dto: $0.game), artworkURL: $0.artworkUrl) }
         }
     }
 

@@ -260,6 +260,61 @@
       "en": "Remove %@",
       "de": "%@ entfernen",
       "comment": "Accessibility label of the delete badge on a cover in Edit mode."
+    },
+    "%@ h": {
+      "en": "%@ h",
+      "de": "%@ Std.",
+      "comment": "Main story length in hours on a quick win (e.g. 4.5 h)."
+    },
+    "%@ h · %@": {
+      "en": "%@ h · %@",
+      "de": "%1$@ Std. · %2$@",
+      "comment": "Quick win caption: hours and genre."
+    },
+    "~%lld h": {
+      "en": "~%lld h",
+      "de": "~%lld Std.",
+      "comment": "Approximate main story length on Tonight's Pick."
+    },
+    "Change status faster": {
+      "en": "Change status faster",
+      "de": "Status schneller ändern",
+      "comment": "Tip title: long-press a cover."
+    },
+    "Touch and hold a cover to change its status.": {
+      "en": "Touch and hold a cover to change its status.",
+      "de": "Halte ein Cover gedrückt, um seinen Status zu ändern.",
+      "comment": "Tip message: long-press a cover."
+    },
+    "Not feeling it?": {
+      "en": "Not feeling it?",
+      "de": "Keine Lust darauf?",
+      "comment": "Tip title on the Tonight's Pick shuffle button."
+    },
+    "Shuffle to cycle through your Want to play games.": {
+      "en": "Shuffle to cycle through your Want to play games.",
+      "de": "Mische, um durch deine Will-ich-spielen-Spiele zu blättern.",
+      "comment": "Tip message on the Tonight's Pick shuffle button."
+    },
+    "Hide the checklist": {
+      "en": "Hide the checklist",
+      "de": "Checkliste ausblenden",
+      "comment": "Accessibility label of Hide on the Getting Started card."
+    },
+    "Not done": {
+      "en": "Not done",
+      "de": "Nicht erledigt",
+      "comment": "Accessibility value of an unchecked Getting Started step."
+    },
+    "Now playing %@": {
+      "en": "Now playing %@",
+      "de": "Du spielst jetzt %@",
+      "comment": "Toast and announcement after Start playing on Tonight's Pick."
+    },
+    "System": {
+      "en": "System",
+      "de": "System",
+      "comment": "Appearance option that follows the system setting."
     }
   }
 }

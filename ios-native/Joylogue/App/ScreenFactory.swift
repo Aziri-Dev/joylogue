@@ -22,6 +22,23 @@ struct ScreenFactory {
         )
     }
 
+    func home(namespace: Namespace.ID) -> some View {
+        HomeView(
+            viewModel: HomeViewModelImpl(
+                library: dependencies.library,
+                catalog: dependencies.catalog,
+                preferences: dependencies.preferences,
+                toasts: dependencies.toasts
+            ),
+            namespace: namespace,
+            onSearch: { router.show(.search) },
+            onOpenGame: { game in router.push(.game(id: game.id, preview: game)) },
+            onOpenCollection: { router.push(.collection(status: $0)) },
+            onOpenFeed: { router.push(.feed($0)) },
+            onOpenSettings: {}
+        )
+    }
+
     func backlog(namespace: Namespace.ID) -> some View {
         BacklogView(
             viewModel: BacklogViewModelImpl(library: dependencies.library),
@@ -57,6 +74,17 @@ struct ScreenFactory {
         case .collection(let status):
             StatusCollectionView(
                 viewModel: StatusCollectionViewModelImpl(status: status, library: dependencies.library, toasts: dependencies.toasts),
+                namespace: namespace,
+                onOpenGame: { game in router.push(.game(id: game.id, preview: game)) }
+            )
+        case .feed(let feed):
+            FeedView(
+                viewModel: FeedViewModelImpl(
+                    feed: feed,
+                    catalog: dependencies.catalog,
+                    library: dependencies.library,
+                    preferences: dependencies.preferences
+                ),
                 namespace: namespace,
                 onOpenGame: { game in router.push(.game(id: game.id, preview: game)) }
             )

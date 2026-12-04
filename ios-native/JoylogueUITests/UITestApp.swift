@@ -49,6 +49,36 @@ extension XCUIElement {
     }
 }
 
+extension XCUIApplication {
+    /// Scrolls the content up by about `fraction` of the screen height with a drag that holds at
+    /// the end, so there is no momentum and no bounce (audits measure settled content).
+    @MainActor
+    func dragUp(_ fraction: CGFloat = 0.5) {
+        let start = coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8))
+        let end = coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8 - fraction))
+        start.press(forDuration: 0.1, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.4)
+    }
+}
+
+extension XCUIElement {
+    /// Drags the scroll content (without momentum) until this element's top sits just below the
+    /// navigation bar, so no text is left half under the bar's scroll-edge effect.
+    @MainActor
+    func alignBelowNavigationBar(in app: XCUIApplication) {
+        let barBottom = app.navigationBars.firstMatch.frame.maxY
+        for _ in 0..<3 where exists {
+            let distance = frame.minY - barBottom - 8
+            guard abs(distance) > 4 else { return }
+            let window = app.windows.firstMatch.frame
+            let startY = min(window.maxY - 120, max(barBottom + 40, frame.minY))
+            let endY = startY - distance
+            let start = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: window.midX, dy: startY))
+            let end = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: window.midX, dy: max(endY, barBottom + 1)))
+            start.press(forDuration: 0.1, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.4)
+        }
+    }
+}
+
 extension XCTestCase {
     /// Polls `condition` on the main actor until it holds or `timeout` passes.
     @MainActor

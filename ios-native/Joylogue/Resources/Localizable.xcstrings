@@ -87,6 +87,42 @@
         }
       }
     },
+    "%@ h" : {
+      "comment" : "Main story length in hours on a quick win (e.g. 4.5 h).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Std."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ h"
+          }
+        }
+      }
+    },
+    "%@ h · %@" : {
+      "comment" : "Quick win caption: hours and genre.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ Std. · %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ h · %@"
+          }
+        }
+      }
+    },
     "%@ has not made any games visible." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1611,6 +1647,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Change a game’s status and it will appear here."
+          }
+        }
+      }
+    },
+    "Change status faster" : {
+      "comment" : "Tip title: long-press a cover.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status schneller ändern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change status faster"
           }
         }
       }
@@ -3616,6 +3670,24 @@
         }
       }
     },
+    "Hide the checklist" : {
+      "comment" : "Accessibility label of Hide on the Getting Started card.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checkliste ausblenden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide the checklist"
+          }
+        }
+      }
+    },
     "Highest rated" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4932,6 +5004,42 @@
         }
       }
     },
+    "Not done" : {
+      "comment" : "Accessibility value of an unchecked Getting Started step.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht erledigt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not done"
+          }
+        }
+      }
+    },
+    "Not feeling it?" : {
+      "comment" : "Tip title on the Tonight's Pick shuffle button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Lust darauf?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not feeling it?"
+          }
+        }
+      }
+    },
     "Not found" : {
       "comment" : "Error title when a game no longer exists.",
       "extractionState" : "manual",
@@ -5168,6 +5276,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Notify me when it launches"
+          }
+        }
+      }
+    },
+    "Now playing %@" : {
+      "comment" : "Toast and announcement after Start playing on Tonight's Pick.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du spielst jetzt %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Now playing %@"
           }
         }
       }
@@ -8344,6 +8470,24 @@
         }
       }
     },
+    "Shuffle to cycle through your Want to play games." : {
+      "comment" : "Tip message on the Tonight's Pick shuffle button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mische, um durch deine Will-ich-spielen-Spiele zu blättern."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shuffle to cycle through your Want to play games."
+          }
+        }
+      }
+    },
     "Skip for now" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8755,6 +8899,24 @@
         }
       }
     },
+    "System" : {
+      "comment" : "Appearance option that follows the system setting.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System"
+          }
+        }
+      }
+    },
     "TONIGHT'S PICK" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9045,6 +9207,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Too many requests"
+          }
+        }
+      }
+    },
+    "Touch and hold a cover to change its status." : {
+      "comment" : "Tip message: long-press a cover.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halte ein Cover gedrückt, um seinen Status zu ändern."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touch and hold a cover to change its status."
           }
         }
       }
@@ -11039,6 +11219,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "unlocked"
+          }
+        }
+      }
+    },
+    "~%lld h" : {
+      "comment" : "Approximate main story length on Tonight's Pick.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "~%lld Std."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "~%lld h"
           }
         }
       }

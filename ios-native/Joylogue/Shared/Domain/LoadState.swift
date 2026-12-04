@@ -16,6 +16,16 @@ nonisolated enum LoadState<Value> {
     var error: UserFacingError? {
         if case .failed(let error) = self { error } else { nil }
     }
+
+    /// The same state with its loaded value transformed.
+    func map<T>(_ transform: (Value) -> T) -> LoadState<T> {
+        switch self {
+        case .loading: .loading
+        case .loaded(let value): .loaded(transform(value))
+        case .empty: .empty
+        case .failed(let error): .failed(error)
+        }
+    }
 }
 
 extension LoadState: Equatable where Value: Equatable {}

@@ -11,6 +11,8 @@ nonisolated struct HapticEvent: Equatable, Sendable {
         case selection
         /// Start playing.
         case startPlaying
+        /// Tonight's Pick shuffle.
+        case shuffle
         /// Progress detents at 25/50/75/100 %.
         case detent
         /// Removed from the backlog.

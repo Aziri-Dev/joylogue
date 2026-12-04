@@ -7,6 +7,7 @@ struct JoylogueApp: App {
 
     init() {
         let dependencies = AppDependencies.make()
+        JoylogueTips.configure(isUITesting: dependencies.launchArguments.isUITesting, preferences: dependencies.preferences)
         if dependencies.launchArguments.disablesAnimations {
             UIView.setAnimationsEnabled(false)
         }

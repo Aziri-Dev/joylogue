@@ -6,6 +6,8 @@ enum AppRoute: Hashable {
     case game(id: Int, preview: Game?)
     /// A status collection, or every game when `status` is `nil`.
     case collection(status: BacklogStatus?)
+    /// "See all" behind a Home rail.
+    case feed(HomeFeed)
 }
 
 /// Sheets presented over the whole app.

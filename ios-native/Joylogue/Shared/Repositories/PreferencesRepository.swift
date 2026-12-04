@@ -9,12 +9,44 @@ nonisolated enum OnboardingStatus: String, Sendable, Equatable {
     var isFinished: Bool { self != .notStarted }
 }
 
-/// Small settings that aren't relational (plan §2.3 `onboarding_state`).
+/// Settings → Appearance. Dark is the default (plan §3.1).
+nonisolated enum AppearancePreference: String, CaseIterable, Sendable, Identifiable {
+    case dark, system, light
+
+    var id: String { rawValue }
+
+    var label: LocalizedStringResource {
+        switch self {
+        case .dark: "Dark"
+        case .system: "System"
+        case .light: "Light"
+        }
+    }
+}
+
+/// The Getting Started checklist on Home (`components/getting-started.tsx`, without the social
+/// "Find a friend" step). Steps stay checked once done; the card hides for good when both are
+/// done or when it is dismissed.
+nonisolated struct GettingStartedProgress: Equatable, Sendable {
+    var hasSavedGame = false
+    var hasPickedGame = false
+    var isDismissed = false
+
+    var isComplete: Bool { hasSavedGame && hasPickedGame }
+}
+
+/// Small settings that aren't relational (plan §2.3 `onboarding_state`, `widget_state`).
 @MainActor
 protocol PreferencesRepository: AnyObject {
     var onboardingStatus: OnboardingStatus { get set }
     var selectedPlatforms: [PlatformPreference] { get set }
-    /// Clears every preference (`-resetStore`, Settings → Reset demo data).
+    /// Tonight's Pick, kept across launches.
+    var tonightPickGameID: Int? { get set }
+    var gettingStarted: GettingStartedProgress { get set }
+    var appearance: AppearancePreference { get set }
+    /// Set by Settings → "Show tips again"; the TipKit store is reset at the next launch.
+    var resetsTipsOnLaunch: Bool { get set }
+    /// Clears every preference (`-resetStore`).
     func reset()
 }
 
@@ -24,6 +56,17 @@ final class UserDefaultsPreferencesRepository: PreferencesRepository {
     enum Keys {
         static let onboardingStatus = "onboarding.status"
         static let selectedPlatforms = "preferences.selectedPlatforms"
+        static let tonightPick = "home.tonightPickGameID"
+        static let gettingStartedSaved = "home.gettingStarted.saved"
+        static let gettingStartedPicked = "home.gettingStarted.picked"
+        static let gettingStartedDismissed = "home.gettingStarted.dismissed"
+        static let appearance = "preferences.appearance"
+        static let resetsTips = "tips.resetOnLaunch"
+
+        static let all = [
+            onboardingStatus, selectedPlatforms, tonightPick, gettingStartedSaved, gettingStartedPicked,
+            gettingStartedDismissed, appearance, resetsTips,
+        ]
     }
 
     private let defaults: UserDefaults
@@ -46,9 +89,38 @@ final class UserDefaultsPreferencesRepository: PreferencesRepository {
         }
     }
 
+    var tonightPickGameID: Int? {
+        get { defaults.object(forKey: Keys.tonightPick) as? Int }
+        set { defaults.set(newValue, forKey: Keys.tonightPick) }
+    }
+
+    var gettingStarted: GettingStartedProgress {
+        get {
+            GettingStartedProgress(
+                hasSavedGame: defaults.bool(forKey: Keys.gettingStartedSaved),
+                hasPickedGame: defaults.bool(forKey: Keys.gettingStartedPicked),
+                isDismissed: defaults.bool(forKey: Keys.gettingStartedDismissed)
+            )
+        }
+        set {
+            defaults.set(newValue.hasSavedGame, forKey: Keys.gettingStartedSaved)
+            defaults.set(newValue.hasPickedGame, forKey: Keys.gettingStartedPicked)
+            defaults.set(newValue.isDismissed, forKey: Keys.gettingStartedDismissed)
+        }
+    }
+
+    var appearance: AppearancePreference {
+        get { defaults.string(forKey: Keys.appearance).flatMap(AppearancePreference.init(rawValue:)) ?? .dark }
+        set { defaults.set(newValue.rawValue, forKey: Keys.appearance) }
+    }
+
+    var resetsTipsOnLaunch: Bool {
+        get { defaults.bool(forKey: Keys.resetsTips) }
+        set { defaults.set(newValue, forKey: Keys.resetsTips) }
+    }
+
     func reset() {
-        defaults.removeObject(forKey: Keys.onboardingStatus)
-        defaults.removeObject(forKey: Keys.selectedPlatforms)
+        for key in Keys.all { defaults.removeObject(forKey: key) }
     }
 }
 
@@ -57,14 +129,29 @@ final class UserDefaultsPreferencesRepository: PreferencesRepository {
 final class InMemoryPreferencesRepository: PreferencesRepository {
     var onboardingStatus: OnboardingStatus
     var selectedPlatforms: [PlatformPreference]
+    var tonightPickGameID: Int?
+    var gettingStarted: GettingStartedProgress
+    var appearance: AppearancePreference = .dark
+    var resetsTipsOnLaunch = false
 
-    init(onboardingStatus: OnboardingStatus = .skipped, selectedPlatforms: [PlatformPreference] = []) {
+    init(
+        onboardingStatus: OnboardingStatus = .skipped,
+        selectedPlatforms: [PlatformPreference] = [],
+        tonightPickGameID: Int? = nil,
+        gettingStarted: GettingStartedProgress = GettingStartedProgress()
+    ) {
         self.onboardingStatus = onboardingStatus
         self.selectedPlatforms = selectedPlatforms
+        self.tonightPickGameID = tonightPickGameID
+        self.gettingStarted = gettingStarted
     }
 
     func reset() {
         onboardingStatus = .notStarted
         selectedPlatforms = []
+        tonightPickGameID = nil
+        gettingStarted = GettingStartedProgress()
+        appearance = .dark
+        resetsTipsOnLaunch = false
     }
 }

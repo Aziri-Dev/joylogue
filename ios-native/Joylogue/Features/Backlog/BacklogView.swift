@@ -87,36 +87,6 @@ struct BacklogView<ViewModel: BacklogViewModel>: View {
     }
 }
 
-/// A section heading with a "see all" chevron; reads "{title}, see all" as one control.
-struct SectionHeader: View {
-    let title: LocalizedStringResource
-    let seeAllLabel: LocalizedStringResource
-    let identifier: String
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            HStack(spacing: JLSpacing.xSmall) {
-                Text(title)
-                    .font(JLFont.railHeading)
-                    .foregroundStyle(JLColor.textPrimary)
-                Image(systemName: "chevron.right")
-                    .font(JLFont.callout.weight(.semibold))
-                    .foregroundStyle(JLColor.textSecondary)
-                    .accessibilityHidden(true)
-                Spacer(minLength: 0)
-            }
-            .frame(minHeight: JLLayout.minTouchTarget)
-            .contentShape(.rect)
-        }
-        .buttonStyle(.plain)
-        .padding(.horizontal, JLSpacing.medium)
-        .accessibilityLabel(Text(seeAllLabel))
-        .accessibilityAddTraits(.isHeader)
-        .accessibilityIdentifier(identifier)
-    }
-}
-
 #Preview("Filled") {
     NavigationStack {
         BacklogView(viewModel: BacklogViewModelPreview.demo, namespace: nil, onSearch: {}, onOpenGame: { _ in }, onOpenProgress: { _ in }, onOpenCollection: { _ in })

@@ -17,6 +17,8 @@ nonisolated struct GameDetail: Hashable, Sendable {
     var game: Game
     var screenshots: [URL]
     var trailerURL: URL?
+    /// YouTube video id of the trailer (for its thumbnail).
+    var trailerVideoID: String?
     var developers: [String]
     var publishers: [String]
     var websites: [Website]
@@ -26,6 +28,7 @@ nonisolated struct GameDetail: Hashable, Sendable {
         game: Game,
         screenshots: [URL] = [],
         trailerURL: URL? = nil,
+        trailerVideoID: String? = nil,
         developers: [String] = [],
         publishers: [String] = [],
         websites: [Website] = [],
@@ -34,6 +37,7 @@ nonisolated struct GameDetail: Hashable, Sendable {
         self.game = game
         self.screenshots = screenshots
         self.trailerURL = trailerURL
+        self.trailerVideoID = trailerVideoID
         self.developers = developers
         self.publishers = publishers
         self.websites = websites

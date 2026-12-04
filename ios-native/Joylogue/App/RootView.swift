@@ -27,7 +27,7 @@ struct RootView: View {
         TabView(selection: $router.selectedTab) {
             Tab("Home", systemImage: "house", value: AppTab.home) {
                 NavigationStack(path: $router.homePath) {
-                    HomeView(onSearch: { router.show(.search) })
+                    factory.home(namespace: homeZoom)
                         .jlOfflineBanner(isOffline)
                         .navigationDestination(for: AppRoute.self) { destination($0, homeZoom) }
                 }
