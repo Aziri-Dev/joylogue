@@ -21,7 +21,7 @@ folders, so new files in `Joylogue/`, `JoylogueTests/` or `JoylogueUITests/` nee
 Config/            Shared.xcconfig (all targets), Joylogue.xcconfig (app target)
 Joylogue/          App/, Features/, Shared/, Services/, Resources/ (see AGENTS.md §3)
 JoylogueTests/     Swift Testing + Fixtures/*.json recorded from the proxy
-JoylogueUITests/   XCUITest: tabs + accessibility audit (light and dark)
+JoylogueUITests/   XCUITest: core loop, onboarding, tabs, accessibility audits, screenshot tour
 supabase/          Edge Function igdb around functions/_shared/
 tools/             import-locales.mjs, check-localizations.sh, contrast-check.py,
                    secret-scan.sh, smoke-proxy.sh
@@ -46,12 +46,17 @@ public by design. The Twitch credentials and the Supabase secret/service-role ke
 
 | Argument | Effect |
 |---|---|
-| `-uiTesting` | UI-test mode; implies `-stubNetwork` |
-| `-stubNetwork` | IGDB answers come from the bundled fixtures (`FixtureIGDBService`) |
+| `-uiTesting` | UI-test mode: fresh in-memory store, `-stubNetwork`, a separate preferences suite, no onboarding gate |
+| `-stubNetwork` | IGDB answers come from the bundled fixtures (`FixtureIGDBService`); cover images are not loaded |
+| `-simulateOffline` | Every IGDB request fails as offline and the offline banner shows (demo/screenshots of the offline state) |
+| `-seed empty\|demo` | Replaces the library with nothing or the 12-game demo backlog (`PreviewFixtures`) before the first screen |
+| `-resetStore` | Deletes the on-disk store and resets the preferences (onboarding, platforms) |
+| `-disableAnimations` | Turns UIKit and SwiftUI animations off (UI tests) |
+| `-onboarding` | Under `-uiTesting`, shows the onboarding gate (UI tests of the gate) |
 | `-appearance dark\|light\|system` | Overrides the default dark appearance |
 | `-designTokens` | Debug builds: shows the design-token catalog instead of the app |
 
-M1 adds `-seed empty|demo`, `-resetStore` and `-disableAnimations`.
+Example: `xcrun simctl launch booted com.andyaziri.joylogue -seed demo -stubNetwork`.
 
 ## Build, run, test
 
@@ -68,6 +73,20 @@ xcodebuild -project Joylogue.xcodeproj -scheme "Joylogue" -destination "$PRIMARY
 
 If a simulator is missing, create it, e.g.
 `xcrun simctl create "iPhone 17e" com.apple.CoreSimulator.SimDeviceType.iPhone-17e com.apple.CoreSimulator.SimRuntime.iOS-26-3`.
+
+UI tests launch with `-uiTesting -stubNetwork -disableAnimations -seed <empty|demo>` and
+`-AppleLocale en_US` (see `JoylogueUITests/UITestApp.swift`): `CoreLoopUITests` (search → add →
+Playing → progress 100 → complete → rate 4.5 → Completed → remove by swipe and through Edit),
+`OnboardingUITests`, `RootTabsUITests` and `AccessibilityAuditTests` (every M1 screen, light and dark).
+
+**Screenshot tour (opt-in).** `ScreenshotTourTests` captures every M1 screen in dark, light and AX5,
+the offline state (`-simulateOffline`) and the core loop against the live proxy:
+
+```bash
+TEST_RUNNER_SCREENSHOTS=1 xcodebuild -project Joylogue.xcodeproj -scheme "Joylogue" \
+  -destination "$PRIMARY" -only-testing:JoylogueUITests/ScreenshotTourTests test -resultBundlePath /tmp/tour.xcresult
+xcrun xcresulttool export attachments --path /tmp/tour.xcresult --output-path /tmp/tour
+```
 
 **Live test (opt-in).** `LiveIGDBTests` calls the real `igdb` search and only runs when
 `RUN_LIVE_TESTS=1` reaches the test process. `xcodebuild` forwards `TEST_RUNNER_`-prefixed variables:

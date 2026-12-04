@@ -29,7 +29,29 @@ over it:
   contrast audit). Glass stays on the tab bar and toolbars.
 - **Empty/error states** use `StateView`, not `ContentUnavailableView` (it failed the Dynamic Type audit).
 - **Search field** is on the Search tab with `.navigationBarDrawer(displayMode: .always)`; the
-  audit ignores only `.textClipped` on the system search field.
+  audit ignores only `.textClipped` on the system search field. The search-results audit runs after
+  submitting the query (the keyboard and UIKit's in-field clear button are then gone).
+- **No lazy grids for audited text.** `LazyVGrid` keeps the row heights it measured first, so its
+  text fails the Dynamic Type audit. Small fixed sets and the status collection use a non-lazy
+  `Grid` (3 → 2 → 1 columns); long lists use `List`.
+- **Sheet actions live in the sheet's content** (`.jlPrimary` / `.jlSecondary` buttons), not in its
+  toolbar: glass toolbar text buttons in sheets failed the contrast and Dynamic Type audits.
+  Disabled `.jlPrimary` uses `textSecondary` on `surfaceElevated` instead of fading.
+- **Text buttons** use `.jlSecondary` (accent text, ≥ 44 pt hit area).
+- **Rating** edits a draft and writes it with Save (plus Remove rating / Cancel) instead of saving
+  on the first tap like Expo, so VoiceOver users can adjust in half steps before committing.
+- **Progress** asks "Mark as completed?" only when crossing from below 100 to 100 on a game that
+  isn't completed yet.
+- **Shelf** is a `List` of game-case rows (native swipe-to-delete and Edit on iOS 26); the Grid
+  removes through Edit mode and the cover context menu. Playing Now cards are full width
+  (view-aligned) so no card is ever half off screen.
+- **Cover placeholder** is image-only (no decorative letter), and the hairline is drawn only over
+  loaded artwork.
+- **Demo backlog** (`PreviewFixtures`): Hades is IGDB 113112 and Hades II 228525 (Expo had them
+  swapped/wrong), matching the recorded fixtures.
+- **Extra launch arguments** `-simulateOffline` (offline demo) and `-onboarding` (gate in UI tests);
+  see README.
+- **Review prompt** (`RatingManager`, §2.6) is deferred to M2 with Settings.
 
 ## 2. Layers and the ViewModel pattern
 
