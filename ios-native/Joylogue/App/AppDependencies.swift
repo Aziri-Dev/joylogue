@@ -1,42 +1,94 @@
 import Foundation
+import SwiftData
 
-/// Composition root. Builds every service once and hands it down. Under `-uiTesting` or
-/// `-stubNetwork` the IGDB service is replaced with a fixture-backed stub, so UI tests never
-/// touch the network.
+/// Composition root. Builds every service and repository once and hands them down.
+///
+/// - `-uiTesting` ⇒ fresh in-memory store, fixture network, a separate preferences suite.
+/// - `-stubNetwork` ⇒ fixture network. `-simulateOffline` ⇒ every request fails as offline.
+/// - `-seed empty|demo` ⇒ replaces the library before the first screen appears.
+/// - `-resetStore` ⇒ wipes the on-disk store and the preferences first.
 @MainActor
 final class AppDependencies {
+    static let uiTestingDefaultsSuite = "com.andyaziri.joylogue.uitesting"
+
     let launchArguments: LaunchArguments
     let igdb: any IGDBService
     let router: AppRouter
     let networkMonitor: NetworkMonitor
+    let modelContainer: ModelContainer
+    let library: any LibraryRepository
+    let catalog: any GameCatalogRepository
+    let preferences: any PreferencesRepository
+    let toasts: ToastCenter
 
     init(
         launchArguments: LaunchArguments,
         igdb: any IGDBService,
+        modelContainer: ModelContainer = ModelContainerFactory.makeInMemory(),
+        preferences: any PreferencesRepository = InMemoryPreferencesRepository(),
         router: AppRouter = AppRouter(),
-        networkMonitor: NetworkMonitor = .shared
+        networkMonitor: NetworkMonitor = .shared,
+        toasts: ToastCenter = ToastCenter()
     ) {
         self.launchArguments = launchArguments
         self.igdb = igdb
+        self.modelContainer = modelContainer
+        self.library = SwiftDataLibraryRepository(modelContainer: modelContainer)
+        self.catalog = GameCatalogRepositoryImpl(service: igdb)
+        self.preferences = preferences
         self.router = router
         self.networkMonitor = networkMonitor
+        self.toasts = toasts
     }
 
     static func make(launchArguments: LaunchArguments = .current) -> AppDependencies {
         let igdb: any IGDBService
-        if launchArguments.usesStubNetwork {
+        if launchArguments.simulatesOffline {
+            igdb = OfflineIGDBService()
+            NetworkMonitor.shared.simulateOffline()
+        } else if launchArguments.usesStubNetwork {
             igdb = FixtureIGDBService(bundle: .main)
         } else {
             igdb = IGDBProxyService(configuration: .current, client: HTTPClient())
         }
-        return AppDependencies(launchArguments: launchArguments, igdb: igdb)
+
+        let defaults = launchArguments.isUITesting
+            ? (UserDefaults(suiteName: uiTestingDefaultsSuite) ?? .standard)
+            : .standard
+        let preferences = UserDefaultsPreferencesRepository(defaults: defaults)
+        if launchArguments.resetsStore { preferences.reset() }
+
+        let container = ModelContainerFactory.make(
+            launchArguments.usesInMemoryStore
+                ? .inMemory
+                : .onDisk(url: ModelContainerFactory.defaultStoreURL, reset: launchArguments.resetsStore)
+        )
+        if let seed = launchArguments.seed {
+            try? ModelContainerFactory.seed(seed == .demo ? PreviewFixtures.demoBacklog() : [], into: container)
+        }
+
+        return AppDependencies(
+            launchArguments: launchArguments,
+            igdb: igdb,
+            modelContainer: container,
+            preferences: preferences
+        )
     }
 
-    /// Dependencies for SwiftUI previews: fixtures only, no network.
-    static func preview() -> AppDependencies {
-        AppDependencies(
+    /// Dependencies for SwiftUI previews: fixtures only, in-memory store, no network.
+    static func preview(seed: LaunchArguments.Seed = .demo) -> AppDependencies {
+        let container = ModelContainerFactory.makeInMemory()
+        try? ModelContainerFactory.seed(seed == .demo ? PreviewFixtures.demoBacklog() : [], into: container)
+        return AppDependencies(
             launchArguments: LaunchArguments([]),
-            igdb: FixtureIGDBService(bundle: .main)
+            igdb: FixtureIGDBService(bundle: .main),
+            modelContainer: container
         )
+    }
+
+    /// Whether the onboarding gate should be shown at launch.
+    var showsOnboarding: Bool {
+        if launchArguments.isUITesting && !launchArguments.showsOnboardingInUITests { return false }
+        return !preferences.onboardingStatus.isFinished
     }
 }

@@ -1,8 +1,8 @@
 import Network
 import Observation
 
-/// Reachability via `NWPathMonitor`. M0 stub: publishes `isConnected`; the offline banner and
-/// repository integration arrive in M1. One of the allowed singletons (AGENTS.md §9).
+/// Reachability via `NWPathMonitor`. Drives the offline banner. One of the allowed singletons
+/// (AGENTS.md §9).
 @MainActor
 @Observable
 final class NetworkMonitor {
@@ -12,9 +12,16 @@ final class NetworkMonitor {
     private(set) var isExpensive = false
 
     @ObservationIgnored private var monitor: NWPathMonitor?
+    @ObservationIgnored private var isSimulatingOffline = false
+
+    /// `-simulateOffline`: report offline regardless of the real path.
+    func simulateOffline() {
+        isSimulatingOffline = true
+        isConnected = false
+    }
 
     func start() {
-        guard monitor == nil else { return }
+        guard monitor == nil, !isSimulatingOffline else { return }
         let monitor = NWPathMonitor()
         monitor.pathUpdateHandler = { @Sendable [weak self] path in
             let connected = path.status == .satisfied

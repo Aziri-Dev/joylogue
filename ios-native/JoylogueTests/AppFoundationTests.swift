@@ -53,6 +53,27 @@ struct LaunchArgumentsTests {
         #expect(LaunchArguments(["app", "-appearance"]).appearance == nil)
     }
 
+    @Test func `parses the M1 launch arguments`() {
+        let arguments = LaunchArguments(["app", "-uiTesting", "-seed", "demo", "-resetStore", "-disableAnimations", "-onboarding"])
+        #expect(arguments.seed == .demo)
+        #expect(arguments.resetsStore)
+        #expect(arguments.disablesAnimations)
+        #expect(arguments.usesInMemoryStore)
+        #expect(arguments.showsOnboardingInUITests)
+        #expect(LaunchArguments(["app", "-seed", "empty"]).seed == .empty)
+        #expect(LaunchArguments(["app", "-seed", "lots"]).seed == nil)
+        #expect(!LaunchArguments(["app"]).usesInMemoryStore)
+        #expect(LaunchArguments(["app", "-simulateOffline"]).simulatesOffline)
+    }
+
+    @Test func `-uiTesting with -seed demo starts with the demo backlog in memory`() async throws {
+        let dependencies = AppDependencies.make(launchArguments: LaunchArguments(["app", "-uiTesting", "-seed", "demo"]))
+        #expect(try await dependencies.library.entries().count == 12)
+        #expect(!dependencies.showsOnboarding)
+        let empty = AppDependencies.make(launchArguments: LaunchArguments(["app", "-uiTesting", "-seed", "empty"]))
+        #expect(try await empty.library.entries().isEmpty)
+    }
+
     @Test func `-stubNetwork swaps in the fixture service`() async throws {
         let dependencies = AppDependencies.make(launchArguments: LaunchArguments(["app", "-stubNetwork"]))
         #expect(dependencies.igdb is FixtureIGDBService)
