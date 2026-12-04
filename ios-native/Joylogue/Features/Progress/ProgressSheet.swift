@@ -6,6 +6,7 @@ struct ProgressSheet<ViewModel: ProgressViewModel>: View {
     @State private var viewModel: ViewModel
     let onRate: () -> Void
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var detent: PresentationDetent = .large
 
     init(viewModel: ViewModel, onRate: @escaping () -> Void) {
@@ -66,6 +67,35 @@ struct ProgressSheet<ViewModel: ProgressViewModel>: View {
         }
     }
 
+    /// The tap alternative to dragging: ±5 %. At accessibility sizes the value sits above the
+    /// buttons so neither is squeezed.
+    private func stepper(_ screen: ProgressScreen) -> some View {
+        let label = Text("\(screen.progress) percent")
+            .font(JLFont.callout)
+            .foregroundStyle(JLColor.textPrimary)
+        let control = Stepper(value: Binding(
+            get: { screen.progress },
+            set: { value in Task { await viewModel.commit(value) } }
+        ), in: 0...100, step: 5) {
+            label
+        }
+        .disabled(viewModel.isSaving)
+        .accessibilityLabel(Text("Game progress"))
+        .accessibilityValue(Text("\(screen.progress) percent"))
+        .accessibilityIdentifier(A11yID.Progress.stepper)
+        return Group {
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: JLSpacing.xSmall) {
+                    label.accessibilityHidden(true)
+                    control.labelsHidden()
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                control
+            }
+        }
+    }
+
     private func loaded(_ screen: ProgressScreen) -> some View {
         ScrollView {
             VStack(spacing: JLSpacing.large) {
@@ -78,19 +108,8 @@ struct ProgressSheet<ViewModel: ProgressViewModel>: View {
                     Task { await viewModel.commit(value) }
                 }
                 .frame(maxWidth: 340)
-                Stepper(value: Binding(
-                    get: { screen.progress },
-                    set: { value in Task { await viewModel.commit(value) } }
-                ), in: 0...100, step: 5) {
-                    Text("\(screen.progress) percent")
-                        .font(JLFont.callout)
-                        .foregroundStyle(JLColor.textPrimary)
-                }
-                .disabled(viewModel.isSaving)
-                .accessibilityLabel(Text("Game progress"))
-                .accessibilityValue(Text("\(screen.progress) percent"))
-                .accessibilityIdentifier(A11yID.Progress.stepper)
-                .frame(maxWidth: 340)
+                stepper(screen)
+                    .frame(maxWidth: 340)
                 // In the content rather than the sheet's toolbar: glass toolbar text buttons
                 // fail the contrast and Dynamic Type audits.
                 Button {

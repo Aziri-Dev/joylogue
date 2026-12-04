@@ -24,6 +24,21 @@ struct OfflineBanner: View {
     }
 }
 
+extension View {
+    /// Shows `OfflineBanner` at the top of this screen's content, below its navigation bar and
+    /// search field, while `isOffline` is true.
+    func jlOfflineBanner(_ isOffline: Bool) -> some View {
+        safeAreaInset(edge: .top, spacing: 0) {
+            if isOffline {
+                OfflineBanner()
+                    .padding(.vertical, JLSpacing.xxSmall)
+                    .frame(maxWidth: .infinity)
+                    .transition(.opacity)
+            }
+        }
+    }
+}
+
 #Preview("Banners") {
     VStack(spacing: JLSpacing.medium) {
         OfflineBanner()

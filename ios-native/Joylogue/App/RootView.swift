@@ -28,31 +28,27 @@ struct RootView: View {
             Tab("Home", systemImage: "house", value: AppTab.home) {
                 NavigationStack(path: $router.homePath) {
                     HomeView(onSearch: { router.show(.search) })
-                        .navigationDestination(for: AppRoute.self) { factory.destination(for: $0, namespace: homeZoom) }
+                        .jlOfflineBanner(isOffline)
+                        .navigationDestination(for: AppRoute.self) { destination($0, homeZoom) }
                 }
             }
             Tab("Backlog", systemImage: "books.vertical", value: AppTab.backlog) {
                 NavigationStack(path: $router.backlogPath) {
                     factory.backlog(namespace: backlogZoom)
-                        .navigationDestination(for: AppRoute.self) { factory.destination(for: $0, namespace: backlogZoom) }
+                        .jlOfflineBanner(isOffline)
+                        .navigationDestination(for: AppRoute.self) { destination($0, backlogZoom) }
                 }
             }
             Tab(value: AppTab.search, role: .search) {
                 NavigationStack(path: $router.searchPath) {
                     factory.search(query: $router.searchQuery, namespace: searchZoom)
-                        .navigationDestination(for: AppRoute.self) { factory.destination(for: $0, namespace: searchZoom) }
+                        .jlOfflineBanner(isOffline)
+                        .navigationDestination(for: AppRoute.self) { destination($0, searchZoom) }
                 }
             }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
         .tint(JLColor.accent)
-        .safeAreaInset(edge: .top, spacing: 0) {
-            if !networkMonitor.isConnected {
-                OfflineBanner()
-                    .padding(.bottom, JLSpacing.xxSmall)
-                    .transition(.move(edge: .top).combined(with: .opacity))
-            }
-        }
         .overlay(alignment: .top) {
             if let toast = toasts.current {
                 ToastBanner(toast: toast) { toasts.dismiss(toast.id) }
@@ -68,6 +64,13 @@ struct RootView: View {
             factory.onboarding { showsOnboarding = false }
         }
         .accessibilityIdentifier(A11yID.Root.tabView)
+    }
+
+    private var isOffline: Bool { !networkMonitor.isConnected }
+
+    private func destination(_ route: AppRoute, _ namespace: Namespace.ID) -> some View {
+        factory.destination(for: route, namespace: namespace)
+            .jlOfflineBanner(isOffline)
     }
 }
 

@@ -39,17 +39,21 @@ struct GameProgressSection: View {
     let entry: BacklogEntry
     let onUpdate: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// Side by side normally; stacked at accessibility sizes so nothing breaks mid-word.
+    private var row: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: JLSpacing.xSmall) {
-            HStack {
-                Text("Progress")
-                    .jlRailHeading()
-                    .foregroundStyle(JLColor.textPrimary)
-                Spacer()
-                Button("Update", action: onUpdate)
-                    .buttonStyle(.jlSecondary)
-                    .accessibilityHint(Text("Opens the progress control"))
-                    .accessibilityIdentifier(A11yID.GameDetail.updateProgress)
+            row {
+                heading
+                if !dynamicTypeSize.isAccessibilitySize { Spacer() }
+                updateButton
             }
             Button(action: onUpdate) {
                 card
@@ -65,19 +69,25 @@ struct GameProgressSection: View {
 
     private var isComplete: Bool { entry.progressPercent >= 100 }
 
+    private var heading: some View {
+        Text("Progress")
+            .jlRailHeading()
+            .foregroundStyle(JLColor.textPrimary)
+    }
+
+    private var updateButton: some View {
+        Button("Update", action: onUpdate)
+            .buttonStyle(.jlSecondary)
+            .accessibilityHint(Text("Opens the progress control"))
+            .accessibilityIdentifier(A11yID.GameDetail.updateProgress)
+    }
+
     private var card: some View {
         VStack(alignment: .leading, spacing: JLSpacing.xSmall) {
-            HStack(alignment: .firstTextBaseline) {
-                Text(entry.progressPercent, format: .percent.scale(1))
-                    .font(JLFont.title)
-                    .monospacedDigit()
-                    .foregroundStyle(JLColor.textPrimary)
-                Spacer()
-                if isComplete {
-                    Label("Completed", systemImage: "checkmark.circle.fill")
-                        .font(JLFont.callout)
-                        .foregroundStyle(JLColor.success)
-                }
+            row {
+                percent
+                if !dynamicTypeSize.isAccessibilitySize { Spacer() }
+                completedLabel
             }
             ProgressView(value: Double(min(entry.progressPercent, 100)), total: 100)
                 .tint(isComplete ? JLColor.success : JLColor.accent)
@@ -88,6 +98,22 @@ struct GameProgressSection: View {
         .padding(JLSpacing.medium)
         .background(JLColor.surface, in: .rect(cornerRadius: JLRadius.medium, style: .continuous))
         .contentShape(.rect)
+    }
+
+    private var percent: some View {
+        Text(entry.progressPercent, format: .percent.scale(1))
+            .font(JLFont.title)
+            .monospacedDigit()
+            .foregroundStyle(JLColor.textPrimary)
+    }
+
+    @ViewBuilder
+    private var completedLabel: some View {
+        if isComplete {
+            Label("Completed", systemImage: "checkmark.circle.fill")
+                .font(JLFont.callout)
+                .foregroundStyle(JLColor.success)
+        }
     }
 
     @ViewBuilder

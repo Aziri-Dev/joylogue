@@ -22,6 +22,33 @@ struct ProgressArcControl: View {
     private var isComplete: Bool { displayed >= 100 }
 
     var body: some View {
+        VStack(spacing: JLSpacing.medium) {
+            ring
+            // Below the ring, not inside it, so it never wraps at large text sizes.
+            if isComplete {
+                Label("Completed", systemImage: "checkmark.circle.fill")
+                    .font(JLFont.callout)
+                    .foregroundStyle(JLColor.success)
+            }
+        }
+        .sensoryFeedback(trigger: displayed) { old, new in
+            Self.feedback(from: old, to: new)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Game progress"))
+        .accessibilityValue(Text("\(displayed) percent"))
+        .accessibilityAdjustableAction { direction in
+            guard isEnabled else { return }
+            switch direction {
+            case .increment: onCommit(min(100, value + 5))
+            case .decrement: onCommit(max(0, value - 5))
+            @unknown default: break
+            }
+        }
+        .accessibilityIdentifier(A11yID.Progress.arc)
+    }
+
+    private var ring: some View {
         GeometryReader { proxy in
             let size = min(proxy.size.width, proxy.size.height)
             let radius = (size - Self.lineWidth) / 2 - JLSpacing.medium
@@ -44,21 +71,6 @@ struct ProgressArcControl: View {
         }
         .aspectRatio(1, contentMode: .fit)
         .animation(reduceMotion || draft != nil ? nil : .snappy(duration: 0.25), value: value)
-        .sensoryFeedback(trigger: displayed) { old, new in
-            Self.feedback(from: old, to: new)
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("Game progress"))
-        .accessibilityValue(Text("\(displayed) percent"))
-        .accessibilityAdjustableAction { direction in
-            guard isEnabled else { return }
-            switch direction {
-            case .increment: onCommit(min(100, value + 5))
-            case .decrement: onCommit(max(0, value - 5))
-            @unknown default: break
-            }
-        }
-        .accessibilityIdentifier(A11yID.Progress.arc)
     }
 
     private func thumb(radius: CGFloat) -> some View {
@@ -71,20 +83,13 @@ struct ProgressArcControl: View {
     }
 
     private var centerLabel: some View {
-        VStack(spacing: JLSpacing.xxSmall) {
-            Text(displayed, format: .percent.scale(1))
-                .jlMetricFont()
-                .monospacedDigit()
-                .foregroundStyle(JLColor.textPrimary)
-                .minimumScaleFactor(0.5)
-                .lineLimit(1)
-            if isComplete {
-                Label("Completed", systemImage: "checkmark.circle.fill")
-                    .font(JLFont.callout)
-                    .foregroundStyle(JLColor.success)
-            }
-        }
-        .padding(JLSpacing.xLarge)
+        Text(displayed, format: .percent.scale(1))
+            .jlMetricFont()
+            .monospacedDigit()
+            .foregroundStyle(JLColor.textPrimary)
+            .minimumScaleFactor(0.5)
+            .lineLimit(1)
+            .padding(JLSpacing.xLarge)
     }
 
     private func scrub(center: CGPoint, radius: CGFloat) -> some Gesture {

@@ -26,7 +26,7 @@ nonisolated final class ScreenshotTourTests: XCTestCase {
         let field = app.searchFields.firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         field.tap()
-        field.typeText("Hades")
+        field.typeText("Hades\n")
         XCTAssertTrue(app.buttons["stateView.retry"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.element("root.offlineBanner").exists)
         snap(app, "offline-search")
@@ -102,15 +102,16 @@ nonisolated final class ScreenshotTourTests: XCTestCase {
         let field = app.searchFields.firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         field.tap()
-        field.typeText("Hades")
+        field.typeText("Hades\n")
         XCTAssertTrue(app.buttons["search.row.113112"].waitForExistence(timeout: 5))
         snap(app, "\(prefix)-search")
 
         app.buttons["search.row.113112"].tap()
         XCTAssertTrue(app.buttons["detail.statusMenu"].waitForExistence(timeout: 5))
         snap(app, "\(prefix)-detail")
-        app.element("detail.progress").scrollIntoView(in: app)
+        app.swipeUp()
         snap(app, "\(prefix)-detail-sections")
+        app.element("detail.progress").scrollIntoView(in: app)
 
         app.element("detail.progress").tap()
         XCTAssertTrue(app.element("progress.arc").waitForExistence(timeout: 5))

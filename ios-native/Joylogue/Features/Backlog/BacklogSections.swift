@@ -84,9 +84,16 @@ struct PlayingNowCard: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        HStack(alignment: .center, spacing: JLSpacing.medium) {
+        let isLarge = dynamicTypeSize.isAccessibilitySize
+        let layout = isLarge
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: JLSpacing.medium))
+            : AnyLayout(HStackLayout(alignment: .center, spacing: JLSpacing.medium))
+        let content = isLarge
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: JLSpacing.xSmall))
+            : AnyLayout(HStackLayout(spacing: JLSpacing.medium))
+        layout {
             Button(action: onOpen) {
-                HStack(spacing: JLSpacing.medium) {
+                content {
                     cover
                     VStack(alignment: .leading, spacing: JLSpacing.xxSmall) {
                         Text(entry.game.name)
