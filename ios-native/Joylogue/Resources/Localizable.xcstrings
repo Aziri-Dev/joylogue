@@ -4713,6 +4713,24 @@
         }
       }
     },
+    "Next screenshot" : {
+      "comment" : "Screenshot viewer: go to the next screenshot.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächster Screenshot"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next screenshot"
+          }
+        }
+      }
+    },
     "Nintendo" : {
       "comment" : "Preferred platform name.",
       "extractionState" : "manual",
@@ -5589,6 +5607,24 @@
         }
       }
     },
+    "Opens in your browser" : {
+      "comment" : "Accessibility hint of a website link on game detail.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet sich in deinem Browser"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens in your browser"
+          }
+        }
+      }
+    },
     "Opens platform selection" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5670,6 +5706,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Opens the progress control"
+          }
+        }
+      }
+    },
+    "Opens the screenshot full screen" : {
+      "comment" : "Accessibility hint of a screenshot thumbnail.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet den Screenshot im Vollbild"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the screenshot full screen"
           }
         }
       }
@@ -6403,6 +6457,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Press Start"
+          }
+        }
+      }
+    },
+    "Previous screenshot" : {
+      "comment" : "Screenshot viewer: go to the previous screenshot.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorheriger Screenshot"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previous screenshot"
           }
         }
       }
@@ -7803,6 +7875,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schedules an alert for release day"
+          }
+        }
+      }
+    },
+    "Screenshot %lld of %lld" : {
+      "comment" : "Accessibility label of a screenshot (position and count).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screenshot %1$lld von %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screenshot %lld of %lld"
           }
         }
       }
@@ -10258,6 +10348,24 @@
         }
       }
     },
+    "Watch the trailer on YouTube" : {
+      "comment" : "Accessibility label of the trailer thumbnail link.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trailer auf YouTube ansehen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch the trailer on YouTube"
+          }
+        }
+      }
+    },
     "We couldn't load game data. Try again in a moment." : {
       "comment" : "Generic server error message.",
       "extractionState" : "manual",
@@ -10617,6 +10725,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "You’re caught up with these picks."
+          }
+        }
+      }
+    },
+    "Zoom %lld percent" : {
+      "comment" : "Accessibility value of a zoomable screenshot.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom %lld Prozent"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom %lld percent"
           }
         }
       }

@@ -218,27 +218,42 @@ struct GameDetailsSection: View {
     }
 }
 
-/// The summary, clamped to five lines with "Read more" / "Read less".
+/// The summary with "Read more" / "Read less". Collapsed, it shows a complete excerpt cut at a
+/// word boundary instead of a line-limited text: truncated text fails the Dynamic Type audit,
+/// and an excerpt never clips at any size.
 struct GameDescriptionSection: View {
     let summary: String
     @State private var isExpanded = false
 
+    static let excerptLength = 240
+
     var body: some View {
+        let excerpt = Self.excerpt(summary)
         VStack(alignment: .leading, spacing: JLSpacing.xSmall) {
             Text("Description")
                 .jlRailHeading()
                 .foregroundStyle(JLColor.textPrimary)
-            Text(verbatim: summary)
+            Text(verbatim: isExpanded || excerpt == nil ? summary : excerpt ?? summary)
                 .font(JLFont.body)
                 .foregroundStyle(JLColor.textPrimary)
-                .lineLimit(isExpanded ? nil : 5)
                 .fixedSize(horizontal: false, vertical: true)
-            Button(isExpanded ? "Read less" : "Read more") {
-                isExpanded.toggle()
+            if excerpt != nil {
+                Button(isExpanded ? "Read less" : "Read more") {
+                    isExpanded.toggle()
+                }
+                .buttonStyle(.jlSecondary)
+                .accessibilityIdentifier(A11yID.GameDetail.readMore)
             }
-            .buttonStyle(.jlSecondary)
-            .accessibilityIdentifier(A11yID.GameDetail.readMore)
         }
+    }
+
+    /// The first `excerptLength` characters cut at the last space, plus "…"; `nil` when the
+    /// summary is short enough to show whole.
+    static func excerpt(_ text: String) -> String? {
+        guard text.count > excerptLength + 40 else { return nil }
+        let prefix = text.prefix(excerptLength)
+        let cut = prefix.lastIndex(of: " ").map { prefix[..<$0] } ?? prefix
+        return cut.trimmingCharacters(in: .whitespacesAndNewlines.union(.punctuationCharacters)) + "…"
     }
 }
 

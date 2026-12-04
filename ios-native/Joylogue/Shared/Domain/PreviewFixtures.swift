@@ -104,9 +104,17 @@ nonisolated enum PreviewFixtures {
 
     static let hadesDetail = GameDetail(
         game: hades,
+        screenshots: ["sc7nwy", "sc7nwz", "sc7nx0"].compactMap { URL(string: "https://images.igdb.com/igdb/image/upload/t_screenshot_big/\($0).jpg") },
+        trailerURL: URL(string: "https://www.youtube.com/watch?v=YZZFlcE0fWE"),
+        trailerVideoID: "YZZFlcE0fWE",
         developers: ["Supergiant Games"],
         publishers: ["Supergiant Games"],
-        playtime: GameDetail.Playtime(mainStory: .seconds(139_240), mainPlusExtras: nil, completionist: nil, submissions: 13)
+        websites: [
+            GameDetail.Website(type: "steam", url: URL(string: "https://store.steampowered.com/app/1145360")!),
+            GameDetail.Website(type: "official website", url: URL(string: "https://www.supergiantgames.com/games/hades")!),
+            GameDetail.Website(type: "wikipedia", url: URL(string: "https://en.wikipedia.org/wiki/Hades_(video_game)")!),
+        ],
+        playtime: GameDetail.Playtime(mainStory: .seconds(139_240), mainPlusExtras: .seconds(253_600), completionist: .seconds(542_700), submissions: 13)
     )
 
     /// A page of search results for previews.

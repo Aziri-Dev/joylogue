@@ -11,6 +11,8 @@ struct GameDetailView<ViewModel: GameDetailViewModel>: View {
     let onRemoved: () -> Void
 
     @State private var isConfirmingRemoval = false
+    @State private var screenshotSelection: ScreenshotSelection?
+    @Namespace private var screenshotZoom
 
     init(
         viewModel: ViewModel,
@@ -74,9 +76,27 @@ struct GameDetailView<ViewModel: GameDetailViewModel>: View {
                         }
                         GameProgressSection(entry: entry) { onOpenProgress(viewModel.gameID) }
                     }
+                    if let playtime = screen.detail.playtime {
+                        GamePlaytimeSection(playtime: playtime)
+                    }
                     GameDetailsSection(detail: screen.detail)
+                    GameLinksSection(links: GameWebsiteLink.links(for: screen.detail.websites))
                     if let summary = screen.detail.game.summary, !summary.isEmpty {
                         GameDescriptionSection(summary: summary)
+                    }
+                }
+                .padding(.horizontal, JLSpacing.medium)
+                .frame(maxWidth: JLLayout.maxContentWidth)
+                .frame(maxWidth: .infinity)
+
+                // Full-bleed rail; its own content margins line it up with the sections.
+                GameScreenshotsSection(screenshots: screen.detail.screenshots, onOpen: { screenshotSelection = ScreenshotSelection(index: $0) }, namespace: screenshotZoom)
+                    .frame(maxWidth: JLLayout.maxContentWidth)
+                    .frame(maxWidth: .infinity)
+
+                VStack(alignment: .leading, spacing: JLSpacing.large) {
+                    if let trailerURL = screen.detail.trailerURL {
+                        GameTrailerSection(trailerURL: trailerURL, videoID: screen.detail.trailerVideoID)
                     }
                     if screen.entry != nil {
                         removeButton(name: screen.detail.game.name)
@@ -87,6 +107,10 @@ struct GameDetailView<ViewModel: GameDetailViewModel>: View {
                 .frame(maxWidth: .infinity)
             }
             .padding(.bottom, JLSpacing.xLarge)
+        }
+        .fullScreenCover(item: $screenshotSelection) { selection in
+            ScreenshotViewer(screenshots: screen.detail.screenshots, gameName: screen.detail.game.name, startIndex: selection.index)
+                .jlZoomDestination(id: selection.index, in: screenshotZoom)
         }
     }
 

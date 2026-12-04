@@ -4,6 +4,8 @@ import XCTest
 nonisolated final class AccessibilityAuditTests: XCTestCase {
     @MainActor func testHomeAuditDark() throws { try auditHome(appearance: .dark) }
     @MainActor func testHomeAuditLight() throws { try auditHome(appearance: .light) }
+    @MainActor func testDetailExtrasAuditDark() throws { try auditDetailExtras(appearance: .dark) }
+    @MainActor func testDetailExtrasAuditLight() throws { try auditDetailExtras(appearance: .light) }
     @MainActor func testRootScreenAuditDark() throws { try auditRootTabs(appearance: .dark) }
     @MainActor func testRootScreenAuditLight() throws { try auditRootTabs(appearance: .light) }
     @MainActor func testCoreLoopScreensAuditDark() throws { try auditCoreLoop(appearance: .dark) }
@@ -101,6 +103,31 @@ nonisolated final class AccessibilityAuditTests: XCTestCase {
         try audit(app, "Feed")
     }
 
+    /// Playtime, links, screenshots and trailer on the recorded Hades detail, and the viewer.
+    @MainActor
+    private func auditDetailExtras(appearance: UITestApp.Appearance) throws {
+        continueAfterFailure = false
+        let app = UITestApp.launch(appearance: appearance, seed: .empty)
+        GameDetailExtrasUITests.openHadesDetail(app)
+        for section in ["detail.playtime", "detail.links"] {
+            let element = app.element(section)
+            element.scrollIntoView(in: app, maxSwipes: 10)
+            element.alignBelowNavigationBar(in: app)
+            try audit(app, "Detail (\(section))", scrolled: true)
+        }
+        // Screenshots and the trailer sit at the end of the content, where the frames of text
+        // scrolled under the navigation bar lag behind what is drawn, so contrast findings there
+        // point at the wrong pixels. Their headings use the same tokens that pass above; every
+        // other audit type still runs.
+        let screenshots = app.element("detail.screenshots")
+        screenshots.scrollIntoView(in: app, maxSwipes: 10)
+        try audit(app, "Detail (screenshots, trailer)", types: .all.subtracting(.contrast))
+        app.buttons["detail.screenshot.0"].tap()
+        XCTAssertTrue(app.staticTexts["screenshots.position"].waitForExistence(timeout: 5))
+        try audit(app, "Screenshot viewer")
+        app.buttons["screenshots.close"].tap()
+    }
+
     @MainActor
     private func auditOnboarding(appearance: UITestApp.Appearance) throws {
         let app = UITestApp.launch(appearance: appearance, extraArguments: ["-resetStore", "-onboarding"])
@@ -114,7 +141,12 @@ nonisolated final class AccessibilityAuditTests: XCTestCase {
     @MainActor
     /// `scrolled`: the screen is scrolled, so some text sits under the navigation bar (see
     /// `isKnownSystemIssue`).
-    private func audit(_ app: XCUIApplication, _ screen: String, scrolled: Bool = false) throws {
+    private func audit(
+        _ app: XCUIApplication,
+        _ screen: String,
+        scrolled: Bool = false,
+        types: XCUIAccessibilityAuditType = .all
+    ) throws {
         // Let scrolling (deceleration and bounce) settle; text that is still moving is measured
         // against whatever passes behind it.
         RunLoop.current.run(until: Date.now.addingTimeInterval(1.5))
@@ -124,7 +156,7 @@ nonisolated final class AccessibilityAuditTests: XCTestCase {
             attachment.lifetime = .deleteOnSuccess
             activity.add(attachment)
         }
-        try app.performAccessibilityAudit { issue in
+        try app.performAccessibilityAudit(for: types) { issue in
             let ignored = Self.isKnownSystemIssue(issue, in: app, scrolled: scrolled)
             if !ignored {
                 print("AUDIT [\(screen)] \(issue.compactDescription) | \(issue.detailedDescription) | \(String(describing: issue.element))")

@@ -75,6 +75,20 @@ enum A11yID {
         static let readMore = "detail.description.readMore"
         static let removeButton = "detail.remove"
         static let confirmRemove = "detail.remove.confirm"
+        static let playtime = "detail.playtime"
+        static let links = "detail.links"
+        static func link(_ host: String) -> String { "detail.link.\(host)" }
+        static let screenshots = "detail.screenshots"
+        static func screenshot(_ index: Int) -> String { "detail.screenshot.\(index)" }
+        static let trailer = "detail.trailer"
+    }
+
+    enum ScreenshotViewer {
+        static let screen = "screenshots.viewer"
+        static let close = "screenshots.close"
+        static let previous = "screenshots.previous"
+        static let next = "screenshots.next"
+        static let position = "screenshots.position"
     }
 
     enum Progress {

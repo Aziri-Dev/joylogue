@@ -38,7 +38,9 @@ extension XCUIElement {
         descendants(matching: .any)[identifier].firstMatch
     }
 
-    /// Swipes up inside `container` until `self` is hittable.
+    /// Swipes up inside `container` until `self` is hittable. Ends with a short drag back down,
+    /// held so there is no bounce: after a swipe bounces at the end of the content, SwiftUI's
+    /// accessibility frames lag behind what is drawn until the next scroll.
     @MainActor
     func scrollIntoView(in container: XCUIElement, maxSwipes: Int = 6) {
         var swipes = 0
@@ -46,6 +48,14 @@ extension XCUIElement {
             container.swipeUp(velocity: .slow)
             swipes += 1
         }
+        if swipes > 0 { container.nudgeDown() }
+    }
+
+    /// Drags the content down by `points` without momentum (see `scrollIntoView`).
+    @MainActor
+    func nudgeDown(_ points: CGFloat = 24) {
+        let middle = coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        middle.press(forDuration: 0.1, thenDragTo: middle.withOffset(CGVector(dx: 0, dy: points)), withVelocity: .slow, thenHoldForDuration: 0.4)
     }
 }
 
@@ -66,9 +76,17 @@ extension XCUIElement {
     @MainActor
     func alignBelowNavigationBar(in app: XCUIApplication) {
         let barBottom = app.navigationBars.firstMatch.frame.maxY
+        var previousY = CGFloat.nan
         for _ in 0..<3 where exists {
             let distance = frame.minY - barBottom - 8
             guard abs(distance) > 4 else { return }
+            // It didn't move: the content can't scroll further. Step back from the edge so the
+            // frames refresh (see `scrollIntoView`).
+            if abs(frame.minY - previousY) < 2 {
+                app.nudgeDown()
+                return
+            }
+            previousY = frame.minY
             let window = app.windows.firstMatch.frame
             let startY = min(window.maxY - 120, max(barBottom + 40, frame.minY))
             let endY = startY - distance

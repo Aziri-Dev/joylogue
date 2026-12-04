@@ -10,6 +10,9 @@ struct RootView: View {
     let networkMonitor: NetworkMonitor
 
     @State private var showsOnboarding: Bool
+    /// UI tests keep the tab bar expanded: when it minimizes at the end of a scroll, the content
+    /// shifts without its accessibility frames updating, so taps and audits hit stale positions.
+    private let tabBarMinimizes: Bool
     @Namespace private var homeZoom
     @Namespace private var backlogZoom
     @Namespace private var searchZoom
@@ -21,6 +24,7 @@ struct RootView: View {
         toasts = dependencies.toasts
         networkMonitor = dependencies.networkMonitor
         showsOnboarding = dependencies.showsOnboarding
+        tabBarMinimizes = !dependencies.launchArguments.isUITesting
     }
 
     var body: some View {
@@ -47,7 +51,7 @@ struct RootView: View {
                 }
             }
         }
-        .tabBarMinimizeBehavior(.onScrollDown)
+        .tabBarMinimizeBehavior(tabBarMinimizes ? .onScrollDown : .never)
         .tint(JLColor.accent)
         .overlay(alignment: .top) {
             if let toast = toasts.current {

@@ -315,6 +315,41 @@
       "en": "System",
       "de": "System",
       "comment": "Appearance option that follows the system setting."
+    },
+    "Next screenshot": {
+      "en": "Next screenshot",
+      "de": "Nächster Screenshot",
+      "comment": "Screenshot viewer: go to the next screenshot."
+    },
+    "Previous screenshot": {
+      "en": "Previous screenshot",
+      "de": "Vorheriger Screenshot",
+      "comment": "Screenshot viewer: go to the previous screenshot."
+    },
+    "Opens in your browser": {
+      "en": "Opens in your browser",
+      "de": "Öffnet sich in deinem Browser",
+      "comment": "Accessibility hint of a website link on game detail."
+    },
+    "Opens the screenshot full screen": {
+      "en": "Opens the screenshot full screen",
+      "de": "Öffnet den Screenshot im Vollbild",
+      "comment": "Accessibility hint of a screenshot thumbnail."
+    },
+    "Screenshot %lld of %lld": {
+      "en": "Screenshot %lld of %lld",
+      "de": "Screenshot %1$lld von %2$lld",
+      "comment": "Accessibility label of a screenshot (position and count)."
+    },
+    "Watch the trailer on YouTube": {
+      "en": "Watch the trailer on YouTube",
+      "de": "Trailer auf YouTube ansehen",
+      "comment": "Accessibility label of the trailer thumbnail link."
+    },
+    "Zoom %lld percent": {
+      "en": "Zoom %lld percent",
+      "de": "Zoom %lld Prozent",
+      "comment": "Accessibility value of a zoomable screenshot."
     }
   }
 }
