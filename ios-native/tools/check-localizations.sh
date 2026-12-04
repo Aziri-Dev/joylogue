@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 catalogs=("$@")
-[[ ${#catalogs[@]} -eq 0 ]] && catalogs=(Joylogue/Resources/Localizable.xcstrings Joylogue/Resources/InfoPlist/*/InfoPlist.xcstrings)
+[[ ${#catalogs[@]} -eq 0 ]] && catalogs=(Joylogue/Resources/Localizable.xcstrings Joylogue/Resources/InfoPlist.xcstrings)
 
 python3 -I - "${catalogs[@]}" <<'PY'
 import json, sys

@@ -408,8 +408,3 @@ s3_secret_key = "env(S3_SECRET_KEY)"
 enabled = true
 verify_jwt = true
 entrypoint = "./functions/igdb/index.ts"
-
-[functions.igdb-dev]
-enabled = true
-verify_jwt = true
-entrypoint = "./functions/igdb-dev/index.ts"

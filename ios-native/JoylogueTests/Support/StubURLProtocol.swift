@@ -30,7 +30,7 @@ nonisolated final class StubURLProtocol: URLProtocol, @unchecked Sendable {
     static func register(_ replies: [Reply]) -> URL {
         let host = "\(UUID().uuidString.lowercased()).stub.test"
         hosts.withLock { $0[host] = HostState(replies: replies) }
-        return URL(string: "https://\(host)/functions/v1/igdb-dev")!
+        return URL(string: "https://\(host)/functions/v1/igdb")!
     }
 
     static func requests(for baseURL: URL) -> [URLRequest] {

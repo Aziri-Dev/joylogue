@@ -7,7 +7,7 @@
 // (friends, invites, recommendations, profile, Pro, paywall), converts {{var}} to
 // %@ / %lld (positional in values), adds plural variations for {{count}} strings, merges
 // tools/locales/app-strings.json (strings the Swift app added) and writes
-// Joylogue/Resources/Localizable.xcstrings and InfoPlist/{Dev,Prod}/InfoPlist.xcstrings.
+// Joylogue/Resources/Localizable.xcstrings and InfoPlist.xcstrings.
 // Keys already in the catalog that come from neither source are kept, so strings Xcode
 // extracted from code are never lost.
 
@@ -19,14 +19,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const resourcesPath = join(root, "..", "localization", "resources.ts");
 const appStringsPath = join(root, "tools", "locales", "app-strings.json");
 const catalogPath = join(root, "Joylogue", "Resources", "Localizable.xcstrings");
-// One InfoPlist catalog per environment (a catalog can't expand $(APP_DISPLAY_NAME)); each
-// xcconfig excludes the other one via EXCLUDED_SOURCE_FILE_NAMES.
-const DISPLAY_NAMES = {
-  Dev: { en: "Joylogue Dev", de: "Joylogue Dev" },
-  Prod: { en: "Joylogue", de: "Joylogue" },
-};
-const infoPlistCatalogPath = (environment) =>
-  join(root, "Joylogue", "Resources", "InfoPlist", environment, "InfoPlist.xcstrings");
+const infoPlistCatalogPath = join(root, "Joylogue", "Resources", "InfoPlist.xcstrings");
+const DISPLAY_NAME = { en: "Joylogue", de: "Joylogue" };
 
 // Social / monetisation keys that were cut (plan §1.4).
 const SOCIAL = [/friend/i, /invit/i, /recommend/i, /profile/i, /avatar/i, /\bPro\b/, /paywall/i];
@@ -155,23 +149,21 @@ function xcstrings(object) {
 
 writeFileSync(catalogPath, xcstrings({ sourceLanguage: "en", strings, version: "1.0" }));
 
-// InfoPlist.xcstrings: localized display name per environment.
-for (const [environment, names] of Object.entries(DISPLAY_NAMES)) {
-  writeFileSync(
-    infoPlistCatalogPath(environment),
-    xcstrings({
-      sourceLanguage: "en",
-      strings: {
-        CFBundleDisplayName: {
-          comment: `Home Screen name of the ${environment} app.`,
-          extractionState: "manual",
-          localizations: { en: unit(names.en), de: unit(names.de) },
-        },
+// InfoPlist.xcstrings: localized Home Screen name.
+writeFileSync(
+  infoPlistCatalogPath,
+  xcstrings({
+    sourceLanguage: "en",
+    strings: {
+      CFBundleDisplayName: {
+        comment: "Home Screen name of the app.",
+        extractionState: "manual",
+        localizations: { en: unit(DISPLAY_NAME.en), de: unit(DISPLAY_NAME.de) },
       },
-      version: "1.0",
-    }),
-  );
-}
+    },
+    version: "1.0",
+  }),
+);
 
 const skipped = Object.keys(en).length - keys.length;
 console.log(

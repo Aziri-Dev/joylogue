@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Smoke test + negative checks for the deployed IGDB proxy functions.
-# Usage: tools/smoke-proxy.sh [igdb-dev|igdb ...]   (default: both)
+# Smoke test + negative checks for the deployed IGDB proxy function.
+# Usage: tools/smoke-proxy.sh [function-name ...]   (default: igdb)
 # Only the public anon/publishable key is fetched, into a variable; it is never printed.
 set -euo pipefail
 cd "$(dirname "$0")/.."   # run supabase from ios-native/ so .temp stays inside it
@@ -8,7 +8,7 @@ cd "$(dirname "$0")/.."   # run supabase from ios-native/ so .temp stays inside 
 PROJECT_REF="zbbmxypfrlbgfegekrrp"
 BASE="https://${PROJECT_REF}.supabase.co/functions/v1"
 FUNCTIONS=("$@")
-[[ ${#FUNCTIONS[@]} -eq 0 ]] && FUNCTIONS=(igdb-dev igdb)
+[[ ${#FUNCTIONS[@]} -eq 0 ]] && FUNCTIONS=(igdb)
 
 ANON=$(supabase projects api-keys --project-ref "$PROJECT_REF" -o json 2>/dev/null \
   | jq -r '[.[] | select(.name=="anon" or .type=="publishable")][0].api_key')

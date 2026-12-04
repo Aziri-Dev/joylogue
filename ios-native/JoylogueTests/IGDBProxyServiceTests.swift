@@ -21,7 +21,7 @@ struct IGDBProxyServiceTests {
         #expect(request.value(forHTTPHeaderField: "apikey") == "eyJpublic")
         #expect(request.value(forHTTPHeaderField: "Authorization") == "Bearer eyJpublic")
         let url = try #require(request.url)
-        #expect(url.path() == "/functions/v1/igdb-dev/search")
+        #expect(url.path() == "/functions/v1/igdb/search")
         let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
         #expect(items.contains(URLQueryItem(name: "q", value: "hades")))
         #expect(items.contains(URLQueryItem(name: "limit", value: "3")))
@@ -49,10 +49,10 @@ struct IGDBProxyServiceTests {
         #expect(try await service.playtimes(ids: [113112, 1942, 119133]).count == 3)
         let paths = StubURLProtocol.requests(for: base).compactMap { $0.url?.path() }
         #expect(paths == [
-            "/functions/v1/igdb-dev/games/113112",
-            "/functions/v1/igdb-dev/upcoming",
-            "/functions/v1/igdb-dev/recommendations/113112",
-            "/functions/v1/igdb-dev/playtimes",
+            "/functions/v1/igdb/games/113112",
+            "/functions/v1/igdb/upcoming",
+            "/functions/v1/igdb/recommendations/113112",
+            "/functions/v1/igdb/playtimes",
         ])
     }
 

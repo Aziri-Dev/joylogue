@@ -3,7 +3,7 @@ import Testing
 @testable import Joylogue
 
 /// Calls the real deployed proxy. Opt-in only:
-/// `TEST_RUNNER_RUN_LIVE_TESTS=1 xcodebuild … -scheme "Joylogue Dev" -only-testing:JoylogueTests/LiveIGDBTests test`
+/// `TEST_RUNNER_RUN_LIVE_TESTS=1 xcodebuild … -scheme "Joylogue" -only-testing:JoylogueTests/LiveIGDBTests test`
 /// (xcodebuild forwards `TEST_RUNNER_`-prefixed variables to the test process without the prefix).
 @Suite(.enabled(if: ProcessInfo.processInfo.environment["RUN_LIVE_TESTS"] == "1", "Set RUN_LIVE_TESTS=1 to call the live proxy"))
 struct LiveIGDBTests {

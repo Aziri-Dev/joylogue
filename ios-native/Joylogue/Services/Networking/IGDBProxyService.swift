@@ -1,6 +1,6 @@
 import Foundation
 
-/// Calls the Supabase `igdb` / `igdb-dev` Edge Function with the public anon key.
+/// Calls the Supabase `igdb` Edge Function with the public anon key.
 nonisolated struct IGDBProxyService: IGDBService {
     let baseURL: URL
     let apiKey: String

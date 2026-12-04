@@ -3,7 +3,7 @@ import { createHandler, isAuthorized, routePath } from "../_shared/handler.ts";
 import { createIgdbClient, type FetchLike, retryDelayMs } from "../_shared/igdb-client.ts";
 import type { IgdbQuery } from "../_shared/queries.ts";
 
-const BASE = "https://example.supabase.co/functions/v1/igdb-dev";
+const BASE = "https://example.supabase.co/functions/v1/igdb";
 const KEY = "public-anon-key";
 
 type Logged = { route: string; status: number; ms: number };
@@ -12,7 +12,7 @@ function makeHandler(responses: Record<string, unknown[]> = {}) {
   const requests: IgdbQuery[] = [];
   const logs: Logged[] = [];
   const handler = createHandler({
-    functionName: "igdb-dev",
+    functionName: "igdb",
     auth: { kind: "apikey", acceptedKeys: () => [KEY] },
     log: (entry) => logs.push(entry),
     client: {
@@ -29,7 +29,7 @@ const get = (path: string, init: RequestInit = {}) =>
   new Request(`${BASE}${path}`, { headers: { apikey: KEY }, ...init });
 
 Deno.test("routePath strips the function prefix", () => {
-  assertEquals(routePath("/igdb-dev/search", "igdb-dev"), "/search");
+  assertEquals(routePath("/igdb/search", "igdb"), "/search");
   assertEquals(routePath("/functions/v1/igdb/games/1/", "igdb"), "/games/1");
   assertEquals(routePath("/igdb", "igdb"), "/");
 });
@@ -98,7 +98,7 @@ Deno.test("detail returns 404 when IGDB has no game", async () => {
 
 Deno.test("detail tolerates a playtime failure", async () => {
   const handler = createHandler({
-    functionName: "igdb-dev",
+    functionName: "igdb",
     auth: { kind: "apikey", acceptedKeys: () => [KEY] },
     log: () => {},
     client: {

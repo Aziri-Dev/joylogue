@@ -8,16 +8,10 @@ struct AppConfigurationTests {
         let configuration = AppConfiguration.current
         #expect(configuration.igdbProxyURL.scheme == "https")
         #expect(configuration.igdbProxyURL.host() == "zbbmxypfrlbgfegekrrp.supabase.co")
-        #expect(["/functions/v1/igdb", "/functions/v1/igdb-dev"].contains(configuration.igdbProxyURL.path()))
-        #expect(["joylogue-swift", "joylogue-swift-dev"].contains(configuration.urlScheme))
+        #expect(configuration.igdbProxyURL.path() == "/functions/v1/igdb")
+        #expect(configuration.urlScheme == "joylogue-swift")
+        #expect(Bundle.main.bundleIdentifier == "com.andyaziri.joylogue")
         #expect(!configuration.supabaseAnonKey.isEmpty)
-    }
-
-    @Test func `Dev and Prod use matching proxy URL and scheme`() {
-        let configuration = AppConfiguration.current
-        let isDev = Bundle.main.bundleIdentifier == "com.andyaziri.joylogue.dev"
-        #expect(configuration.igdbProxyURL.lastPathComponent == (isDev ? "igdb-dev" : "igdb"))
-        #expect(configuration.urlScheme == (isDev ? "joylogue-swift-dev" : "joylogue-swift"))
     }
 
     @Test func `rejects missing or unexpanded values`() {

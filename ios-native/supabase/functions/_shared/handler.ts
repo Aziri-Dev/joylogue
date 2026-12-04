@@ -1,4 +1,4 @@
-// The IGDB proxy request handler shared by `igdb` (Prod) and `igdb-dev` (Dev).
+// The IGDB proxy request handler used by the `igdb` function.
 // Not an open proxy: only the allowlisted GET routes below are served, every
 // parameter is validated, and queries are built on the server.
 

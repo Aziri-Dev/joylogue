@@ -2,19 +2,19 @@
   "sourceLanguage" : "en",
   "strings" : {
     "CFBundleDisplayName" : {
-      "comment" : "Home Screen name of the Dev app.",
+      "comment" : "Home Screen name of the app.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Joylogue Dev"
+            "value" : "Joylogue"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Joylogue Dev"
+            "value" : "Joylogue"
           }
         }
       }

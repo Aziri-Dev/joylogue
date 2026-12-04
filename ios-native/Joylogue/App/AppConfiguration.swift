@@ -1,6 +1,6 @@
 import Foundation
 
-/// Build-time configuration from `Config/{Dev,Prod}.xcconfig`, passed through Info.plist keys and
+/// Build-time configuration from `Config/Joylogue.xcconfig`, passed through Info.plist keys and
 /// read once. Contains only public values; secrets never reach the app.
 nonisolated struct AppConfiguration: Sendable, Equatable {
     enum ConfigurationError: Error, Equatable {
@@ -8,11 +8,11 @@ nonisolated struct AppConfiguration: Sendable, Equatable {
         case invalid(String)
     }
 
-    /// Base URL of the IGDB proxy function (`…/functions/v1/igdb` or `…/igdb-dev`).
+    /// Base URL of the IGDB proxy function (`…/functions/v1/igdb`).
     let igdbProxyURL: URL
     /// Public Supabase anon/publishable key. Public by design.
     let supabaseAnonKey: String
-    /// The app's own URL scheme (`joylogue-swift` or `joylogue-swift-dev`).
+    /// The app's own URL scheme (`joylogue-swift`).
     let urlScheme: String
 
     init(igdbProxyURL: URL, supabaseAnonKey: String, urlScheme: String) {

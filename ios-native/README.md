@@ -18,28 +18,28 @@ folders, so new files in `Joylogue/`, `JoylogueTests/` or `JoylogueUITests/` nee
 ## Layout
 
 ```
-Config/            Shared.xcconfig, Dev.xcconfig, Prod.xcconfig
+Config/            Shared.xcconfig (all targets), Joylogue.xcconfig (app target)
 Joylogue/          App/, Features/, Shared/, Services/, Resources/ (see AGENTS.md §3)
 JoylogueTests/     Swift Testing + Fixtures/*.json recorded from the proxy
 JoylogueUITests/   XCUITest: tabs + accessibility audit (light and dark)
-supabase/          Edge Functions igdb (Prod) and igdb-dev (Dev) around functions/_shared/
+supabase/          Edge Function igdb around functions/_shared/
 tools/             import-locales.mjs, check-localizations.sh, contrast-check.py,
                    secret-scan.sh, smoke-proxy.sh
 ```
 
-## Schemes and configurations
+## Scheme and configuration
 
-| Scheme | Configurations | Bundle ID | Name | URL scheme | Proxy | Icon |
-|---|---|---|---|---|---|---|
-| **Joylogue Dev** | Debug-Dev / Release-Dev | `com.andyaziri.joylogue.dev` | Joylogue Dev | `joylogue-swift-dev` | `…/functions/v1/igdb-dev` | `AppIcon-Dev` (violet→amber) |
-| **Joylogue** | Debug / Release | `com.andyaziri.joylogue` | Joylogue | `joylogue-swift` | `…/functions/v1/igdb` | `AppIcon` |
+One scheme, **Joylogue** (Debug / Release), one environment. The plan's separate Dev/Prod schemes
+were dropped on purpose (see AGENTS.md "Decisions that override the plan").
 
-Both apps install side by side. Values flow `xcconfig → Info.plist (JL… keys) → AppConfiguration`.
-The localized display name comes from `Resources/InfoPlist/{Dev,Prod}/InfoPlist.xcstrings`; each
-xcconfig excludes the other environment's catalog with `EXCLUDED_SOURCE_FILE_NAMES` (a String
-Catalog can't expand `$(APP_DISPLAY_NAME)`).
+| Bundle ID | Name | URL scheme | Proxy | Icon |
+|---|---|---|---|---|
+| `com.andyaziri.joylogue` | Joylogue | `joylogue-swift` | `…/functions/v1/igdb` | `AppIcon` |
 
-`SUPABASE_ANON_KEY` in the xcconfigs is the project's **public** anon key (a legacy JWT). It is
+Values flow `Config/Joylogue.xcconfig → Info.plist (JL… keys) → AppConfiguration`. The localized
+display name lives in `Resources/InfoPlist.xcstrings`.
+
+`SUPABASE_ANON_KEY` in `Config/Joylogue.xcconfig` is the project's **public** anon key (a legacy JWT). It is
 public by design. The Twitch credentials and the Supabase secret/service-role key never appear here.
 
 ### Launch arguments
@@ -58,29 +58,29 @@ M1 adds `-seed empty|demo`, `-resetStore` and `-disableAnimations`.
 ```bash
 cd ios-native
 PRIMARY='platform=iOS Simulator,name=iPhone 17 Pro,OS=27.2'
-MINOS='platform=iOS Simulator,name=iPhone 17e,OS=26.3'
+MINOS='platform=iOS Simulator,name=iPhone 17e,OS=26.3.1'   # the 26.3 runtime reports 26.3.1
 
-xcodebuild -project Joylogue.xcodeproj -scheme "Joylogue Dev" -destination "$PRIMARY" build test
+xcodebuild -project Joylogue.xcodeproj -scheme "Joylogue" -destination "$PRIMARY" build test
 xcodebuild -project Joylogue.xcodeproj -scheme "Joylogue" -configuration Release -destination "$MINOS" build
-xcodebuild -project Joylogue.xcodeproj -scheme "Joylogue Dev" -destination "$PRIMARY" -only-testing:JoylogueTests test
-xcodebuild -project Joylogue.xcodeproj -scheme "Joylogue Dev" -destination "$PRIMARY" -only-testing:JoylogueUITests/AccessibilityAuditTests test
+xcodebuild -project Joylogue.xcodeproj -scheme "Joylogue" -destination "$PRIMARY" -only-testing:JoylogueTests test
+xcodebuild -project Joylogue.xcodeproj -scheme "Joylogue" -destination "$PRIMARY" -only-testing:JoylogueUITests/AccessibilityAuditTests test
 ```
 
 If a simulator is missing, create it, e.g.
 `xcrun simctl create "iPhone 17e" com.apple.CoreSimulator.SimDeviceType.iPhone-17e com.apple.CoreSimulator.SimRuntime.iOS-26-3`.
 
-**Live test (opt-in).** `LiveIGDBTests` calls the real `igdb-dev` search and only runs when
+**Live test (opt-in).** `LiveIGDBTests` calls the real `igdb` search and only runs when
 `RUN_LIVE_TESTS=1` reaches the test process. `xcodebuild` forwards `TEST_RUNNER_`-prefixed variables:
 
 ```bash
-TEST_RUNNER_RUN_LIVE_TESTS=1 xcodebuild -project Joylogue.xcodeproj -scheme "Joylogue Dev" \
+TEST_RUNNER_RUN_LIVE_TESTS=1 xcodebuild -project Joylogue.xcodeproj -scheme "Joylogue" \
   -destination "$PRIMARY" -only-testing:JoylogueTests/LiveIGDBTests test
 ```
 
 ## IGDB proxy (Supabase Edge Function)
 
-Project `zbbmxypfrlbgfegekrrp`. Two thin entry points, `functions/igdb/index.ts` (Prod) and
-`functions/igdb-dev/index.ts` (Dev), wrap the same handler in `functions/_shared/`:
+Project `zbbmxypfrlbgfegekrrp`. One thin entry point, `functions/igdb/index.ts`, wraps the handler
+in `functions/_shared/`:
 
 - `igdb-client.ts`: Twitch client-credentials token cached in module scope, refreshed 300 s early;
   IGDB calls with a 12 s timeout and 2 attempts on 408/429/5xx (Retry-After ≤ 2 s, else 300 ms·2ⁿ).
@@ -97,7 +97,10 @@ Routes (GET only; anything else → 404, other methods → 405):
 **Secrets.** `TWITCH_CLIENT_ID` and `TWITCH_CLIENT_SECRET` are already set as function secrets and
 are only read with `Deno.env.get()`. Never set, print or read them back.
 
-**Auth.** The project's public key is a legacy anon JWT, so both functions are deployed with
+Fixtures in `JoylogueTests/Fixtures/` were recorded from the (since removed) `igdb-dev` function,
+which ran the identical handler; re-record them from `igdb` when the shapes change.
+
+**Auth.** The project's public key is a legacy anon JWT, so the function is deployed with
 `verify_jwt = true` (see `supabase/config.toml`): the gateway verifies the `Authorization: Bearer`
 JWT and the handler (`auth: gateway-jwt`) additionally requires an `apikey` header equal to it.
 If the project ever switches to `sb_publishable_…` keys only, deploy with `--no-verify-jwt` and
@@ -109,9 +112,8 @@ cd ios-native   # always run the Supabase CLI from here (it writes supabase/.tem
 deno fmt --check supabase/functions && deno lint supabase/functions
 deno check supabase/functions/*/index.ts
 deno test supabase/functions/tests/
-supabase functions deploy igdb-dev --project-ref zbbmxypfrlbgfegekrrp
-supabase functions deploy igdb     --project-ref zbbmxypfrlbgfegekrrp
-tools/smoke-proxy.sh               # search "hades" + 400/404/405/401 checks on both functions
+supabase functions deploy igdb --project-ref zbbmxypfrlbgfegekrrp
+tools/smoke-proxy.sh               # search "hades" + 400/404/405/401 checks
 ```
 
 `tools/smoke-proxy.sh` fetches only the anon/publishable key into a shell variable and never prints it.

@@ -15,6 +15,22 @@
 Toolchain: Xcode 27.2, iOS SDK 27.2, deployment target iOS 26.0, Swift 6 language mode, strict
 concurrency `complete`, default actor isolation `MainActor`.
 
+### Decisions that override the plan
+
+`../docs/swift-rewrite-plan.md` stays untouched (it lives outside this folder). These decisions win
+over it:
+
+- **One environment only.** No Dev/Prod split: one scheme `Joylogue` (Debug/Release), one app
+  xcconfig `Config/Joylogue.xcconfig`, bundle ID `com.andyaziri.joylogue`, URL scheme
+  `joylogue-swift`, icon `AppIcon`, one Edge Function `igdb`. Ignore the plan's `igdb-dev`,
+  `Joylogue Dev`, `joylogue-swift-dev` and "Dev and Prod side by side" (§0, §2.4, §2.5, §4 M0, §9).
+- **Minimum-OS destination** is `OS=26.3.1` (the 26.3 runtime reports 26.3.1).
+- **Primary buttons** use the opaque `.jlPrimary` style, not `.glassProminent` (glass failed the
+  contrast audit). Glass stays on the tab bar and toolbars.
+- **Empty/error states** use `StateView`, not `ContentUnavailableView` (it failed the Dynamic Type audit).
+- **Search field** is on the Search tab with `.navigationBarDrawer(displayMode: .always)`; the
+  audit ignores only `.textClipped` on the system search field.
+
 ## 2. Layers and the ViewModel pattern
 
 ```
@@ -94,7 +110,7 @@ with **en and de**. Prefer `LocalizedStringResource` for strings carried by non-
   read back, print or log them; never put them in the app, an xcconfig, Info.plist or Swift.
   The function reads them only with `Deno.env.get()`.
 - Never print, store or use the Supabase `service_role` / `sb_secret_…` key.
-- Only the public anon key goes into `Config/*.xcconfig` (it is public by design).
+- Only the public anon key goes into `Config/Joylogue.xcconfig` (it is public by design).
 - Don't read `../.env.local`. `tools/secret-scan.sh` must pass.
 
 ## 9. Allowed singletons
@@ -106,8 +122,8 @@ else is injected through `AppDependencies`, which swaps in stubs under `-uiTesti
 
 ```bash
 PRIMARY='platform=iOS Simulator,name=iPhone 17 Pro,OS=27.2'
-MINOS='platform=iOS Simulator,name=iPhone 17e,OS=26.3'
-xcodebuild -project Joylogue.xcodeproj -scheme "Joylogue Dev" -destination "$PRIMARY" build test   # A + B (+ D/E)
+MINOS='platform=iOS Simulator,name=iPhone 17e,OS=26.3.1'
+xcodebuild -project Joylogue.xcodeproj -scheme "Joylogue" -destination "$PRIMARY" build test       # A + B (+ D/E)
 xcodebuild -project Joylogue.xcodeproj -scheme "Joylogue" -configuration Release -destination "$MINOS" build  # F
 deno fmt --check supabase/functions && deno lint supabase/functions \
   && deno check supabase/functions/*/index.ts && deno test supabase/functions/tests/              # C
