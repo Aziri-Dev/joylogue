@@ -988,6 +988,24 @@
         }
       }
     },
+    "Adds it as your first game" : {
+      "comment" : "Accessibility hint of a starting point in onboarding.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fügt es als dein erstes Spiel hinzu"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adds it as your first game"
+          }
+        }
+      }
+    },
     "Adds this game and completes onboarding" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3017,6 +3035,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Finish games and roll the credits."
+          }
+        }
+      }
+    },
+    "Finishes setup; you can change everything later in Settings" : {
+      "comment" : "Accessibility hint of Skip for now in onboarding.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beendet die Einrichtung; du kannst alles später in den Einstellungen ändern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finishes setup; you can change everything later in Settings"
           }
         }
       }
@@ -7705,6 +7741,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Save a game you want to play and it can become tonight's pick."
+          }
+        }
+      }
+    },
+    "Save games the moment you find them. Play, finish and rate them." : {
+      "comment" : "Onboarding welcome subtitle (without the social part).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speichere Spiele, sobald du sie entdeckst. Spiele, beende und bewerte sie."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save games the moment you find them. Play, finish and rate them."
           }
         }
       }

@@ -1,13 +1,12 @@
 import SwiftUI
 
-/// Minimal onboarding gate (M1): welcome copy, "Where do you play?" with five platform toggles,
-/// Continue, and "Skip for now". The full flow (cover wall, first game, "Played it already?")
-/// arrives in M2.
+/// The onboarding flow (`app/(onboarding)/*`): a cover wall welcome, then platforms, first game
+/// and "Played it already?" with a progress bar, Back, and Skip on every step.
 struct OnboardingView<ViewModel: OnboardingViewModel>: View {
     @State private var viewModel: ViewModel
     let onFinished: () -> Void
 
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     init(viewModel: ViewModel, onFinished: @escaping () -> Void) {
         self.viewModel = viewModel
@@ -15,130 +14,117 @@ struct OnboardingView<ViewModel: OnboardingViewModel>: View {
     }
 
     var body: some View {
+        Group {
+            switch viewModel.step {
+            case .welcome:
+                OnboardingWelcomeStep(onStart: viewModel.start, onSkip: skip)
+            case .platforms, .firstGame, .rating:
+                stepScreen
+            }
+        }
+        .background(JLColor.background)
+        .animation(reduceMotion ? nil : .snappy(duration: 0.3), value: viewModel.step)
+        .sensoryFeedback(.selection, trigger: viewModel.selectedPlatforms)
+        .hapticFeedback(viewModel.haptic)
+        .accessibilityIdentifier(A11yID.Onboarding.screen)
+    }
+
+    private func skip() {
+        viewModel.skip()
+        onFinished()
+    }
+
+    private var stepScreen: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: JLSpacing.large) {
-                VStack(alignment: .leading, spacing: JLSpacing.xSmall) {
-                    Text(verbatim: "JOYLOGUE")
-                        .font(JLFont.caption.weight(.bold))
-                        .foregroundStyle(JLColor.accent)
-                    Text("Never lose your next game.")
-                        .font(JLFont.hero)
-                        .foregroundStyle(JLColor.textPrimary)
-                        .accessibilityAddTraits(.isHeader)
+                OnboardingStepHeader(step: viewModel.step, onBack: viewModel.back, onSkip: skip)
+                switch viewModel.step {
+                case .welcome:
+                    EmptyView()
+                case .platforms:
+                    OnboardingPlatformsStep(viewModel: viewModel)
+                case .firstGame:
+                    OnboardingFirstGameStep(viewModel: viewModel)
+                case .rating:
+                    OnboardingRatingStep(viewModel: viewModel, onFinished: onFinished)
                 }
-                VStack(alignment: .leading, spacing: JLSpacing.xSmall) {
-                    Text("Where do you play?")
-                        .jlRailHeading()
-                        .foregroundStyle(JLColor.textPrimary)
-                    Text("Pick every platform you use. We will keep discovery relevant to your setup.")
-                        .font(JLFont.body)
-                        .jlSecondaryText()
-                }
-                platforms
-                actions
             }
             .padding(JLSpacing.large)
             .frame(maxWidth: JLLayout.maxContentWidth)
             .frame(maxWidth: .infinity)
+            .id(viewModel.step)
+            .transition(reduceMotion ? .opacity : .push(from: .trailing))
         }
-        .background(JLColor.background)
-        .sensoryFeedback(.selection, trigger: viewModel.selectedPlatforms)
-        .accessibilityIdentifier(A11yID.Onboarding.screen)
-    }
-
-    /// A non-lazy `Grid`: five fixed tiles, two per row (one at accessibility sizes).
-    private var platforms: some View {
-        let perRow = dynamicTypeSize.isAccessibilitySize ? 1 : 2
-        let rows = stride(from: 0, to: PlatformPreference.allCases.count, by: perRow).map {
-            Array(PlatformPreference.allCases[$0..<min($0 + perRow, PlatformPreference.allCases.count)])
-        }
-        return Grid(horizontalSpacing: JLSpacing.medium, verticalSpacing: JLSpacing.medium) {
-            ForEach(rows, id: \.self) { row in
-                GridRow {
-                    ForEach(row) { platform in
-                        PlatformToggleTile(platform: platform, isSelected: viewModel.selectedPlatforms.contains(platform)) {
-                            viewModel.toggle(platform)
-                        }
-                    }
-                    if row.count < perRow { Color.clear.gridCellUnsizedAxes([.horizontal, .vertical]) }
-                }
-            }
-        }
-    }
-
-    private var actions: some View {
-        VStack(spacing: JLSpacing.xSmall) {
-            Button {
-                viewModel.finish()
-                onFinished()
-            } label: {
-                Text("Continue").frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.jlPrimary)
-            .disabled(!viewModel.canContinue)
-            .accessibilityIdentifier(A11yID.Onboarding.continue)
-
-            Button("Skip for now") {
-                viewModel.skip()
-                onFinished()
-            }
-            .buttonStyle(.jlSecondary)
-            .accessibilityHint(Text("Skip platform selection"))
-            .accessibilityIdentifier(A11yID.Onboarding.skip)
-        }
+        .scrollDismissesKeyboard(.immediately)
+        .accessibilityIdentifier(A11yID.Onboarding.step(viewModel.step))
     }
 }
 
-/// A platform toggle: icon, name and a checkmark when selected (never color alone).
-private struct PlatformToggleTile: View {
-    let platform: PlatformPreference
-    let isSelected: Bool
-    let action: () -> Void
+/// Back, "Skip for now" and the step progress ("Onboarding step 2 of 3").
+private struct OnboardingStepHeader: View {
+    let step: OnboardingStep
+    let onBack: () -> Void
+    let onSkip: () -> Void
 
     var body: some View {
-        Button(action: action) {
-            HStack(spacing: JLSpacing.xSmall) {
-                Image(systemName: platform.systemImage)
-                    .accessibilityHidden(true)
-                Text(platform.label)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                    .fontWeight(.semibold)
-                    .foregroundStyle(isSelected ? JLColor.accent : JLColor.textPrimary)
-                    .accessibilityHidden(true)
-            }
-            .font(JLFont.callout)
-            .foregroundStyle(JLColor.textPrimary)
-            .padding(JLSpacing.medium)
-            .frame(maxWidth: .infinity, minHeight: JLLayout.minTouchTarget, maxHeight: .infinity)
-            .background(JLColor.surface, in: .rect(cornerRadius: JLRadius.medium, style: .continuous))
-            .overlay {
-                // Selection: an accent border plus the checkmark (never color alone).
-                if isSelected {
-                    RoundedRectangle(cornerRadius: JLRadius.medium, style: .continuous)
-                        .strokeBorder(JLColor.accent, lineWidth: 2)
+        VStack(alignment: .leading, spacing: JLSpacing.xSmall) {
+            HStack {
+                Button(action: onBack) {
+                    Label("Back", systemImage: "chevron.left")
                 }
+                .buttonStyle(.jlSecondary)
+                .accessibilityLabel(Text("Go back"))
+                .accessibilityIdentifier(A11yID.Onboarding.back)
+                Spacer(minLength: JLSpacing.xSmall)
+                Button("Skip for now", action: onSkip)
+                    .buttonStyle(.jlSecondary)
+                    .accessibilityHint(Text("Finishes setup; you can change everything later in Settings"))
+                    .accessibilityIdentifier(A11yID.Onboarding.skip)
             }
-            .contentShape(.rect)
+            // The bar is decorative (a 4 pt progress indicator fails the hit-area audit); the
+            // caption below carries the step for everyone.
+            ProgressView(value: Double(step.progressIndex), total: Double(OnboardingStep.progressCount))
+                .tint(JLColor.accent)
+                .accessibilityHidden(true)
+            Text("Onboarding step \(step.progressIndex) of \(OnboardingStep.progressCount)")
+                .font(JLFont.caption)
+                .jlSecondaryText()
+                .accessibilityIdentifier(A11yID.Onboarding.progress)
         }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
-        .accessibilityIdentifier(A11yID.Onboarding.platform(platform))
     }
 }
 
-// Onboarding reads and writes only local preferences, so it has no loading or error state;
-// the "empty" preview is the initial state with nothing selected.
-#Preview("Filled") {
-    OnboardingView(viewModel: OnboardingViewModelPreview(selectedPlatforms: [.playstation, .pc]), onFinished: {})
+#Preview("Welcome") {
+    OnboardingView(viewModel: OnboardingViewModelPreview(), onFinished: {})
+        .environment(\.imagePipeline, .disabled)
 }
 
-#Preview("Empty, light") {
-    OnboardingView(viewModel: OnboardingViewModelPreview(), onFinished: {})
+#Preview("Platforms, light") {
+    OnboardingView(viewModel: OnboardingViewModelPreview(step: .platforms, selectedPlatforms: [.playstation, .pc]), onFinished: {})
         .preferredColorScheme(.light)
 }
 
-#Preview("AX5") {
-    OnboardingView(viewModel: OnboardingViewModelPreview(selectedPlatforms: [.nintendo]), onFinished: {})
+#Preview("First game") {
+    OnboardingView(viewModel: OnboardingViewModelPreview(step: .firstGame), onFinished: {})
+        .environment(\.imagePipeline, .disabled)
+}
+
+#Preview("Search empty") {
+    OnboardingView(viewModel: OnboardingViewModelPreview(step: .firstGame, results: .empty), onFinished: {})
+}
+
+#Preview("Search error") {
+    OnboardingView(viewModel: OnboardingViewModelPreview(step: .firstGame, results: .failed(.offline)), onFinished: {})
+}
+
+#Preview("Rating, AX5") {
+    OnboardingView(viewModel: OnboardingViewModelPreview(step: .rating, selectedGame: PreviewFixtures.hades), onFinished: {})
+        .environment(\.imagePipeline, .disabled)
+        .dynamicTypeSize(.accessibility5)
+}
+
+#Preview("Welcome, AX5") {
+    OnboardingView(viewModel: OnboardingViewModelPreview(), onFinished: {})
+        .environment(\.imagePipeline, .disabled)
         .dynamicTypeSize(.accessibility5)
 }

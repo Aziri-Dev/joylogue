@@ -51,7 +51,15 @@ struct ScreenFactory {
     }
 
     func onboarding(onFinished: @escaping () -> Void) -> some View {
-        OnboardingView(viewModel: OnboardingViewModelImpl(preferences: dependencies.preferences), onFinished: onFinished)
+        OnboardingView(
+            viewModel: OnboardingViewModelImpl(
+                preferences: dependencies.preferences,
+                catalog: dependencies.catalog,
+                library: dependencies.library,
+                toasts: dependencies.toasts
+            ),
+            onFinished: onFinished
+        )
     }
 
     @ViewBuilder

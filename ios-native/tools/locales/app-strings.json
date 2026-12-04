@@ -350,6 +350,21 @@
       "en": "Zoom %lld percent",
       "de": "Zoom %lld Prozent",
       "comment": "Accessibility value of a zoomable screenshot."
+    },
+    "Adds it as your first game": {
+      "en": "Adds it as your first game",
+      "de": "Fügt es als dein erstes Spiel hinzu",
+      "comment": "Accessibility hint of a starting point in onboarding."
+    },
+    "Finishes setup; you can change everything later in Settings": {
+      "en": "Finishes setup; you can change everything later in Settings",
+      "de": "Beendet die Einrichtung; du kannst alles später in den Einstellungen ändern",
+      "comment": "Accessibility hint of Skip for now in onboarding."
+    },
+    "Save games the moment you find them. Play, finish and rate them.": {
+      "en": "Save games the moment you find them. Play, finish and rate them.",
+      "de": "Speichere Spiele, sobald du sie entdeckst. Spiele, beende und bewerte sie.",
+      "comment": "Onboarding welcome subtitle (without the social part)."
     }
   }
 }

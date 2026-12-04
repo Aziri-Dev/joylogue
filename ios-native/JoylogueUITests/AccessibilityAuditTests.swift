@@ -128,19 +128,30 @@ nonisolated final class AccessibilityAuditTests: XCTestCase {
         app.buttons["screenshots.close"].tap()
     }
 
+    /// Every onboarding step: welcome (cover wall), platforms, first game, "Played it already?".
     @MainActor
     private func auditOnboarding(appearance: UITestApp.Appearance) throws {
+        continueAfterFailure = false
         let app = UITestApp.launch(appearance: appearance, extraArguments: ["-resetStore", "-onboarding"])
-        XCTAssertTrue(app.buttons["onboarding.skip"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["onboarding.start"].waitForExistence(timeout: 10))
+        try audit(app, "Onboarding welcome")
+        app.buttons["onboarding.start"].tap()
+        XCTAssertTrue(app.buttons["onboarding.platform.playstation"].waitForExistence(timeout: 5))
         app.buttons["onboarding.platform.playstation"].tap()
-        try audit(app, "Onboarding")
+        try audit(app, "Onboarding platforms")
+        app.buttons["onboarding.continue"].tap()
+        XCTAssertTrue(app.buttons["onboarding.startingPoint.113112"].waitForExistence(timeout: 5))
+        try audit(app, "Onboarding first game")
+        app.buttons["onboarding.startingPoint.113112"].tap()
+        XCTAssertTrue(app.element("rating.control").waitForExistence(timeout: 5))
+        try audit(app, "Onboarding rating")
         app.terminate()
         UITestApp.launch(extraArguments: ["-resetStore"]).terminate()
     }
 
-    @MainActor
     /// `scrolled`: the screen is scrolled, so some text sits under the navigation bar (see
     /// `isKnownSystemIssue`).
+    @MainActor
     private func audit(
         _ app: XCUIApplication,
         _ screen: String,

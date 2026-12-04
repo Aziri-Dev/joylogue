@@ -111,6 +111,14 @@ enum A11yID {
         static let screen = "onboarding.screen"
         static let skip = "onboarding.skip"
         static let `continue` = "onboarding.continue"
+        static let start = "onboarding.start"
+        static let back = "onboarding.back"
+        static let progress = "onboarding.progress"
+        static let search = "onboarding.search"
+        static let finish = "onboarding.finish"
+        static func step(_ step: OnboardingStep) -> String { "onboarding.step.\(step.rawValue)" }
+        static func startingPoint(_ gameID: Int) -> String { "onboarding.startingPoint.\(gameID)" }
+        static func result(_ gameID: Int) -> String { "onboarding.result.\(gameID)" }
         static func platform(_ preference: PlatformPreference) -> String { "onboarding.platform.\(preference.rawValue)" }
     }
 

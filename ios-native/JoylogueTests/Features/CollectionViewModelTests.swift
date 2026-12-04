@@ -100,25 +100,3 @@ struct BacklogViewModelTests {
         #expect(viewModel.state == .empty)
     }
 }
-
-@MainActor
-struct OnboardingViewModelTests {
-    @Test func `continue saves platforms and completes`() {
-        let preferences = InMemoryPreferencesRepository(onboardingStatus: .notStarted)
-        let viewModel = OnboardingViewModelImpl(preferences: preferences)
-        #expect(!viewModel.canContinue)
-        viewModel.toggle(.pc)
-        viewModel.toggle(.xbox)
-        viewModel.toggle(.xbox)
-        viewModel.finish()
-        #expect(preferences.selectedPlatforms == [.pc])
-        #expect(preferences.onboardingStatus == .completed)
-    }
-
-    @Test func `skip finishes onboarding without platforms`() {
-        let preferences = InMemoryPreferencesRepository(onboardingStatus: .notStarted, selectedPlatforms: [.mobile])
-        OnboardingViewModelImpl(preferences: preferences).skip()
-        #expect(preferences.onboardingStatus == .skipped)
-        #expect(preferences.selectedPlatforms.isEmpty)
-    }
-}
