@@ -1,0 +1,138 @@
+# Joylogue – native SwiftUI demo
+
+A Swift 6 / SwiftUI rebuild of the Joylogue gaming-backlog app for the iOS Advanced course.
+**Simulator only, not for production, English + German.** The Expo app in the parent folder is the
+specification and is never modified from here. Plan: [`../docs/swift-rewrite-plan.md`](../docs/swift-rewrite-plan.md).
+Agent rules: [`AGENTS.md`](AGENTS.md).
+
+## Requirements
+
+- Xcode 27.2 (iOS SDK 27.2) with the iOS 27.2 and 26.3 simulator runtimes
+- Deployment target iOS 26.0, Swift 6, strict concurrency `complete`, default actor isolation `MainActor`
+- For the proxy: Supabase CLI, Deno 2, `jq`
+- Node (only for `tools/import-locales.mjs`), Python 3 (only for `tools/contrast-check.py`)
+
+No package manager and no project generator: `Joylogue.xcodeproj` uses file-system-synchronized
+folders, so new files in `Joylogue/`, `JoylogueTests/` or `JoylogueUITests/` need no project edit.
+
+## Layout
+
+```
+Config/            Shared.xcconfig, Dev.xcconfig, Prod.xcconfig
+Joylogue/          App/, Features/, Shared/, Services/, Resources/ (see AGENTS.md §3)
+JoylogueTests/     Swift Testing + Fixtures/*.json recorded from the proxy
+JoylogueUITests/   XCUITest: tabs + accessibility audit (light and dark)
+supabase/          Edge Functions igdb (Prod) and igdb-dev (Dev) around functions/_shared/
+tools/             import-locales.mjs, check-localizations.sh, contrast-check.py,
+                   secret-scan.sh, smoke-proxy.sh
+```
+
+## Schemes and configurations
+
+| Scheme | Configurations | Bundle ID | Name | URL scheme | Proxy | Icon |
+|---|---|---|---|---|---|---|
+| **Joylogue Dev** | Debug-Dev / Release-Dev | `com.andyaziri.joylogue.dev` | Joylogue Dev | `joylogue-swift-dev` | `…/functions/v1/igdb-dev` | `AppIcon-Dev` (violet→amber) |
+| **Joylogue** | Debug / Release | `com.andyaziri.joylogue` | Joylogue | `joylogue-swift` | `…/functions/v1/igdb` | `AppIcon` |
+
+Both apps install side by side. Values flow `xcconfig → Info.plist (JL… keys) → AppConfiguration`.
+The localized display name comes from `Resources/InfoPlist/{Dev,Prod}/InfoPlist.xcstrings`; each
+xcconfig excludes the other environment's catalog with `EXCLUDED_SOURCE_FILE_NAMES` (a String
+Catalog can't expand `$(APP_DISPLAY_NAME)`).
+
+`SUPABASE_ANON_KEY` in the xcconfigs is the project's **public** anon key (a legacy JWT). It is
+public by design. The Twitch credentials and the Supabase secret/service-role key never appear here.
+
+### Launch arguments
+
+| Argument | Effect |
+|---|---|
+| `-uiTesting` | UI-test mode; implies `-stubNetwork` |
+| `-stubNetwork` | IGDB answers come from the bundled fixtures (`FixtureIGDBService`) |
+| `-appearance dark\|light\|system` | Overrides the default dark appearance |
+| `-designTokens` | Debug builds: shows the design-token catalog instead of the app |
+
+M1 adds `-seed empty|demo`, `-resetStore` and `-disableAnimations`.
+
+## Build, run, test
+
+```bash
+cd ios-native
+PRIMARY='platform=iOS Simulator,name=iPhone 17 Pro,OS=27.2'
+MINOS='platform=iOS Simulator,name=iPhone 17e,OS=26.3'
+
+xcodebuild -project Joylogue.xcodeproj -scheme "Joylogue Dev" -destination "$PRIMARY" build test
+xcodebuild -project Joylogue.xcodeproj -scheme "Joylogue" -configuration Release -destination "$MINOS" build
+xcodebuild -project Joylogue.xcodeproj -scheme "Joylogue Dev" -destination "$PRIMARY" -only-testing:JoylogueTests test
+xcodebuild -project Joylogue.xcodeproj -scheme "Joylogue Dev" -destination "$PRIMARY" -only-testing:JoylogueUITests/AccessibilityAuditTests test
+```
+
+If a simulator is missing, create it, e.g.
+`xcrun simctl create "iPhone 17e" com.apple.CoreSimulator.SimDeviceType.iPhone-17e com.apple.CoreSimulator.SimRuntime.iOS-26-3`.
+
+**Live test (opt-in).** `LiveIGDBTests` calls the real `igdb-dev` search and only runs when
+`RUN_LIVE_TESTS=1` reaches the test process. `xcodebuild` forwards `TEST_RUNNER_`-prefixed variables:
+
+```bash
+TEST_RUNNER_RUN_LIVE_TESTS=1 xcodebuild -project Joylogue.xcodeproj -scheme "Joylogue Dev" \
+  -destination "$PRIMARY" -only-testing:JoylogueTests/LiveIGDBTests test
+```
+
+## IGDB proxy (Supabase Edge Function)
+
+Project `zbbmxypfrlbgfegekrrp`. Two thin entry points, `functions/igdb/index.ts` (Prod) and
+`functions/igdb-dev/index.ts` (Dev), wrap the same handler in `functions/_shared/`:
+
+- `igdb-client.ts`: Twitch client-credentials token cached in module scope, refreshed 300 s early;
+  IGDB calls with a 12 s timeout and 2 attempts on 408/429/5xx (Retry-After ≤ 2 s, else 300 ms·2ⁿ).
+- `validation.ts`, `catalog.ts`: per-route validation and the genre/platform allowlists.
+- `queries.ts`: Apicalypse builders (the client never sends queries).
+- `normalize.ts`: the JSON shapes of `lib/igdb.ts`.
+- `handler.ts`: routing, auth, errors `{ "error", "code" }`, logging of route template, status and
+  duration only (no query strings, no IPs).
+
+Routes (GET only; anything else → 404, other methods → 405):
+`/search?q=&limit=&offset=`, `/games/:id`, `/genre/:id`, `/platform/:slug`,
+`/upcoming?limit=&days=`, `/recommendations/:id?limit=`, `/playtimes?ids=1,2,3`.
+
+**Secrets.** `TWITCH_CLIENT_ID` and `TWITCH_CLIENT_SECRET` are already set as function secrets and
+are only read with `Deno.env.get()`. Never set, print or read them back.
+
+**Auth.** The project's public key is a legacy anon JWT, so both functions are deployed with
+`verify_jwt = true` (see `supabase/config.toml`): the gateway verifies the `Authorization: Bearer`
+JWT and the handler (`auth: gateway-jwt`) additionally requires an `apikey` header equal to it.
+If the project ever switches to `sb_publishable_…` keys only, deploy with `--no-verify-jwt` and
+create the handler with `auth: { kind: "apikey", acceptedKeys }` so it compares `apikey` itself;
+the app then stops sending the Bearer header automatically (`AppConfiguration.anonKeyIsLegacyJWT`).
+
+```bash
+cd ios-native   # always run the Supabase CLI from here (it writes supabase/.temp/)
+deno fmt --check supabase/functions && deno lint supabase/functions
+deno check supabase/functions/*/index.ts
+deno test supabase/functions/tests/
+supabase functions deploy igdb-dev --project-ref zbbmxypfrlbgfegekrrp
+supabase functions deploy igdb     --project-ref zbbmxypfrlbgfegekrrp
+tools/smoke-proxy.sh               # search "hades" + 400/404/405/401 checks on both functions
+```
+
+`tools/smoke-proxy.sh` fetches only the anon/publishable key into a shell variable and never prints it.
+
+## Localization (en + de)
+
+```bash
+node tools/import-locales.mjs      # ../localization/resources.ts → Resources/Localizable.xcstrings
+tools/check-localizations.sh       # fails if any key lacks German
+```
+
+The importer keeps en and de, skips the cut social/Pro keys, converts `{{var}}` to `%@`/`%lld`
+(positional in values when there are several), adds plural variations for `{{count}}` strings
+(merging pairs such as "{{count}} game"/"{{count}} games"), merges `tools/locales/app-strings.json`
+(strings the Swift app added) and keeps any other keys already in the catalog.
+
+## Other checks
+
+```bash
+python3 tools/contrast-check.py    # reproduces the plan §3.1 ratios and checks the color sets
+tools/secret-scan.sh               # sources + built Joylogue.app: TWITCH_, client_secret, sb_secret_, service_role
+grep -rlE 'import SwiftData|URLSession' Joylogue/Features --include='*View.swift'   # must print nothing
+git -C .. status --short -- . ':!ios-native'                                       # must print nothing
+```

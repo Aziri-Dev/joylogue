@@ -4,7 +4,7 @@
 
 import type { IgdbQuery } from "./queries.ts";
 
-const TWITCH_TOKEN_URL = "https://id.twitch.tv/oauth2/token";
+const TOKEN_URL = "https://id.twitch.tv/oauth2/token";
 const IGDB_API_URL = "https://api.igdb.com/v4";
 export const REQUEST_TIMEOUT_MS = 12_000;
 export const MAX_ATTEMPTS = 2;
@@ -97,7 +97,7 @@ export function createIgdbClient(options: IgdbClientOptions = {}): IgdbClient {
   async function requestToken(): Promise<string> {
     const { clientId, clientSecret } = credentials();
     const startedAt = now();
-    const response = await fetchWithRetry(TWITCH_TOKEN_URL, {
+    const response = await fetchWithRetry(TOKEN_URL, {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({
