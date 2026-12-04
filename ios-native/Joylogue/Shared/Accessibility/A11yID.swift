@@ -122,6 +122,19 @@ enum A11yID {
         static func platform(_ preference: PlatformPreference) -> String { "onboarding.platform.\(preference.rawValue)" }
     }
 
+    enum Settings {
+        static let screen = "settings.screen"
+        static let language = "settings.language"
+        static let rate = "settings.rate"
+        static let feedback = "settings.feedback"
+        static let showTips = "settings.showTips"
+        static let reset = "settings.reset"
+        static let confirmReset = "settings.reset.confirm"
+        static let version = "settings.version"
+        static func platform(_ preference: PlatformPreference) -> String { "settings.platform.\(preference.rawValue)" }
+        static func appearance(_ appearance: AppearancePreference) -> String { "settings.appearance.\(appearance.rawValue)" }
+    }
+
     enum StateView {
         static let retry = "stateView.retry"
     }

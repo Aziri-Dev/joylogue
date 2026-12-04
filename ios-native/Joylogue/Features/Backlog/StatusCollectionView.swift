@@ -1,4 +1,5 @@
 import SwiftUI
+import TipKit
 
 /// A status collection (`status/[status].tsx`): search, Grid or Shelf, rating and source filters,
 /// sort, Edit mode with delete, swipe-to-delete (Shelf) and a context menu on covers to change
@@ -107,6 +108,11 @@ struct StatusCollectionView<ViewModel: StatusCollectionViewModel>: View {
         let columns = columnCount
         let rows = stride(from: 0, to: entries.count, by: columns).map { Array(entries[$0..<min($0 + columns, entries.count)]) }
         return ScrollView {
+            // TipKit: covers have a context menu for changing the status (plan §2.6).
+            TipView(StatusMenuTip())
+                .tint(JLColor.accent)
+                .padding(.horizontal, JLSpacing.medium)
+                .padding(.top, JLSpacing.xSmall)
             Grid(alignment: .topLeading, horizontalSpacing: JLSpacing.medium, verticalSpacing: JLSpacing.large) {
                 ForEach(rows, id: \.first?.id) { row in
                     GridRow(alignment: .top) {

@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 /// Home · Backlog · Search, with the system (Liquid Glass) tab bar. Each tab owns a zoom
@@ -17,6 +18,8 @@ struct RootView: View {
     @Namespace private var backlogZoom
     @Namespace private var searchZoom
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.requestReview) private var requestReview
+    private let ratingManager: RatingManager
 
     init(dependencies: AppDependencies) {
         factory = ScreenFactory(dependencies: dependencies)
@@ -25,6 +28,7 @@ struct RootView: View {
         networkMonitor = dependencies.networkMonitor
         showsOnboarding = dependencies.showsOnboarding
         tabBarMinimizes = !dependencies.launchArguments.isUITesting
+        ratingManager = dependencies.ratingManager
     }
 
     var body: some View {
@@ -66,6 +70,9 @@ struct RootView: View {
         .sheet(item: $router.sheet) { factory.sheet($0) }
         .fullScreenCover(isPresented: $showsOnboarding) {
             factory.onboarding { showsOnboarding = false }
+        }
+        .onChange(of: ratingManager.pendingRequest) { _, request in
+            if request != nil { requestReview() }
         }
         .accessibilityIdentifier(A11yID.Root.tabView)
     }

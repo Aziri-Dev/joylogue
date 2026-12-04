@@ -1210,6 +1210,24 @@
         }
       }
     },
+    "Appearance" : {
+      "comment" : "Settings section: dark, system or light appearance.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erscheinungsbild"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appearance"
+          }
+        }
+      }
+    },
     "Back" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2538,6 +2556,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Decrease rating"
+          }
+        }
+      }
+    },
+    "Demo" : {
+      "comment" : "Settings section with tips and demo data.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demo"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demo"
+          }
+        }
+      }
+    },
+    "Demo data restored" : {
+      "comment" : "Toast after Reset demo data.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demodaten wiederhergestellt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demo data restored"
           }
         }
       }
@@ -5608,6 +5662,24 @@
         }
       }
     },
+    "Opens Mail with the app version and device filled in" : {
+      "comment" : "Accessibility hint of Send feedback.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet Mail mit App-Version und Gerät"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens Mail with the app version and device filled in"
+          }
+        }
+      }
+    },
     "Opens game capture" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5674,6 +5746,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Opens platform selection"
+          }
+        }
+      }
+    },
+    "Opens the Settings app" : {
+      "comment" : "Accessibility hint of the language row.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet die Einstellungen-App"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the Settings app"
           }
         }
       }
@@ -6788,6 +6878,24 @@
         }
       }
     },
+    "Rate the app" : {
+      "comment" : "Settings row that asks for an App Store rating.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App bewerten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rate the app"
+          }
+        }
+      }
+    },
     "Rate the games you have played." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7399,6 +7507,60 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reset demo"
+          }
+        }
+      }
+    },
+    "Reset demo data" : {
+      "comment" : "Settings row and confirmation button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demodaten zurücksetzen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset demo data"
+          }
+        }
+      }
+    },
+    "Reset demo data replaces your backlog with the 12 sample games." : {
+      "comment" : "Settings footer under Reset demo data.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demodaten zurücksetzen ersetzt dein Backlog durch die 12 Beispielspiele."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset demo data replaces your backlog with the 12 sample games."
+          }
+        }
+      }
+    },
+    "Reset demo data?" : {
+      "comment" : "Confirmation title for Reset demo data.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demodaten zurücksetzen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset demo data?"
           }
         }
       }
@@ -8597,6 +8759,24 @@
         }
       }
     },
+    "Show tips again" : {
+      "comment" : "Settings row that resets TipKit tips.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tipps erneut anzeigen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show tips again"
+          }
+        }
+      }
+    },
     "Shuffle" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9252,6 +9432,24 @@
         }
       }
     },
+    "Tips will show again the next time you open Joylogue." : {
+      "comment" : "Toast after Show tips again.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tipps werden beim nächsten Öffnen von Joylogue wieder angezeigt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tips will show again the next time you open Joylogue."
+          }
+        }
+      }
+    },
     "Title" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9299,6 +9497,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tonight's Pick is empty. Add a game to your backlog."
+          }
+        }
+      }
+    },
+    "Tonight's Pick, search and the rails rank games for these platforms first." : {
+      "comment" : "Settings footer under Preferred platforms.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tonight's Pick, die Suche und die Reihen zeigen Spiele für diese Plattformen zuerst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tonight's Pick, search and the rails rank games for these platforms first."
           }
         }
       }
@@ -9881,6 +10097,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unable to remove rating"
+          }
+        }
+      }
+    },
+    "Unable to reset demo data" : {
+      "comment" : "Error toast when Reset demo data fails.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demodaten konnten nicht zurückgesetzt werden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unable to reset demo data"
           }
         }
       }
@@ -10728,6 +10962,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your backlog is empty"
+          }
+        }
+      }
+    },
+    "Your backlog will be replaced with the 12 sample games." : {
+      "comment" : "Confirmation message for Reset demo data.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Backlog wird durch die 12 Beispielspiele ersetzt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your backlog will be replaced with the 12 sample games."
           }
         }
       }

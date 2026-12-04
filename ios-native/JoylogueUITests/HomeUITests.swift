@@ -65,3 +65,37 @@ nonisolated final class HomeUITests: XCTestCase {
         XCTAssertTrue(app.element("detail.screen").waitForExistence(timeout: 5))
     }
 }
+
+nonisolated final class SettingsUITests: XCTestCase {
+    /// Settings opens from Home; appearance and platforms apply; Reset demo data refills an
+    /// empty library.
+    @MainActor
+    func testSettings() {
+        continueAfterFailure = false
+        let app = UITestApp.launch(seed: .empty, extraArguments: ["-resetStore"])
+        let settings = app.buttons["home.settings"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 10))
+        settings.tap()
+        let pc = app.buttons["settings.platform.pc"]
+        XCTAssertTrue(pc.waitForExistence(timeout: 5))
+        XCTAssertFalse(pc.isSelected)
+        pc.tap()
+        XCTAssertTrue(waitUntil { pc.isSelected })
+        let light = app.buttons["settings.appearance.light"]
+        light.tap()
+        XCTAssertTrue(waitUntil { light.isSelected })
+
+        let reset = app.buttons["settings.reset"]
+        reset.scrollIntoView(in: app)
+        reset.tap()
+        let confirm = app.buttons["settings.reset.confirm"].firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        confirm.tap()
+        XCTAssertTrue(app.element("settings.version").waitForExistence(timeout: 5))
+
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.staticTexts["home.pick.title"].waitForExistence(timeout: 5), "The demo backlog is back")
+        app.terminate()
+        UITestApp.launch(extraArguments: ["-resetStore"]).terminate()
+    }
+}

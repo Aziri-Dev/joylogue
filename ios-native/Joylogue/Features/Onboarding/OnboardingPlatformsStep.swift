@@ -47,8 +47,7 @@ struct OnboardingPlatformsStep<ViewModel: OnboardingViewModel>: View {
     }
 }
 
-/// A platform toggle: icon, name and a checkmark when selected (never color alone). Also used by
-/// Settings → Preferred platforms.
+/// A platform toggle: icon, name and a checkmark when selected (never color alone).
 struct PlatformToggleTile: View {
     let platform: PlatformPreference
     let isSelected: Bool

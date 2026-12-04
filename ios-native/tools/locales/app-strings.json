@@ -365,6 +365,76 @@
       "en": "Save games the moment you find them. Play, finish and rate them.",
       "de": "Speichere Spiele, sobald du sie entdeckst. Spiele, beende und bewerte sie.",
       "comment": "Onboarding welcome subtitle (without the social part)."
+    },
+    "Appearance": {
+      "en": "Appearance",
+      "de": "Erscheinungsbild",
+      "comment": "Settings section: dark, system or light appearance."
+    },
+    "Demo": {
+      "en": "Demo",
+      "de": "Demo",
+      "comment": "Settings section with tips and demo data."
+    },
+    "Demo data restored": {
+      "en": "Demo data restored",
+      "de": "Demodaten wiederhergestellt",
+      "comment": "Toast after Reset demo data."
+    },
+    "Opens Mail with the app version and device filled in": {
+      "en": "Opens Mail with the app version and device filled in",
+      "de": "Öffnet Mail mit App-Version und Gerät",
+      "comment": "Accessibility hint of Send feedback."
+    },
+    "Opens the Settings app": {
+      "en": "Opens the Settings app",
+      "de": "Öffnet die Einstellungen-App",
+      "comment": "Accessibility hint of the language row."
+    },
+    "Rate the app": {
+      "en": "Rate the app",
+      "de": "App bewerten",
+      "comment": "Settings row that asks for an App Store rating."
+    },
+    "Reset demo data": {
+      "en": "Reset demo data",
+      "de": "Demodaten zurücksetzen",
+      "comment": "Settings row and confirmation button."
+    },
+    "Reset demo data replaces your backlog with the 12 sample games.": {
+      "en": "Reset demo data replaces your backlog with the 12 sample games.",
+      "de": "Demodaten zurücksetzen ersetzt dein Backlog durch die 12 Beispielspiele.",
+      "comment": "Settings footer under Reset demo data."
+    },
+    "Reset demo data?": {
+      "en": "Reset demo data?",
+      "de": "Demodaten zurücksetzen?",
+      "comment": "Confirmation title for Reset demo data."
+    },
+    "Show tips again": {
+      "en": "Show tips again",
+      "de": "Tipps erneut anzeigen",
+      "comment": "Settings row that resets TipKit tips."
+    },
+    "Tips will show again the next time you open Joylogue.": {
+      "en": "Tips will show again the next time you open Joylogue.",
+      "de": "Tipps werden beim nächsten Öffnen von Joylogue wieder angezeigt.",
+      "comment": "Toast after Show tips again."
+    },
+    "Tonight's Pick, search and the rails rank games for these platforms first.": {
+      "en": "Tonight's Pick, search and the rails rank games for these platforms first.",
+      "de": "Tonight's Pick, die Suche und die Reihen zeigen Spiele für diese Plattformen zuerst.",
+      "comment": "Settings footer under Preferred platforms."
+    },
+    "Unable to reset demo data": {
+      "en": "Unable to reset demo data",
+      "de": "Demodaten konnten nicht zurückgesetzt werden",
+      "comment": "Error toast when Reset demo data fails."
+    },
+    "Your backlog will be replaced with the 12 sample games.": {
+      "en": "Your backlog will be replaced with the 12 sample games.",
+      "de": "Dein Backlog wird durch die 12 Beispielspiele ersetzt.",
+      "comment": "Confirmation message for Reset demo data."
     }
   }
 }

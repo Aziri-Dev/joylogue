@@ -36,6 +36,8 @@ final class ToastCenter {
     func show(_ message: LocalizedStringResource, style: Toast.Style = .success) {
         let toast = Toast(message: message, style: style)
         current = toast
+        // Never ask for a review in a session that showed an error (plan §2.6).
+        if style == .failure { RatingManager.shared.recordError() }
         AccessibilityNotification.Announcement(String(localized: message)).post()
         dismissTask?.cancel()
         dismissTask = Task { [weak self, duration] in

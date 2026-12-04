@@ -35,7 +35,7 @@ struct ScreenFactory {
             onOpenGame: { game in router.push(.game(id: game.id, preview: game)) },
             onOpenCollection: { router.push(.collection(status: $0)) },
             onOpenFeed: { router.push(.feed($0)) },
-            onOpenSettings: {}
+            onOpenSettings: { router.push(.settings) }
         )
     }
 
@@ -95,6 +95,15 @@ struct ScreenFactory {
                 ),
                 namespace: namespace,
                 onOpenGame: { game in router.push(.game(id: game.id, preview: game)) }
+            )
+        case .settings:
+            SettingsView(
+                viewModel: SettingsViewModelImpl(
+                    preferences: dependencies.preferences,
+                    library: dependencies.library,
+                    appearance: dependencies.appearance,
+                    toasts: dependencies.toasts
+                )
             )
         }
     }

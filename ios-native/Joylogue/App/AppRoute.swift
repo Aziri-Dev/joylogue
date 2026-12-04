@@ -8,6 +8,7 @@ enum AppRoute: Hashable {
     case collection(status: BacklogStatus?)
     /// "See all" behind a Home rail.
     case feed(HomeFeed)
+    case settings
 }
 
 /// Sheets presented over the whole app.

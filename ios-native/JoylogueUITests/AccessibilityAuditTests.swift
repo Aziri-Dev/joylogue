@@ -4,6 +4,8 @@ import XCTest
 nonisolated final class AccessibilityAuditTests: XCTestCase {
     @MainActor func testHomeAuditDark() throws { try auditHome(appearance: .dark) }
     @MainActor func testHomeAuditLight() throws { try auditHome(appearance: .light) }
+    @MainActor func testSettingsAuditDark() throws { try auditSettings(appearance: .dark) }
+    @MainActor func testSettingsAuditLight() throws { try auditSettings(appearance: .light) }
     @MainActor func testDetailExtrasAuditDark() throws { try auditDetailExtras(appearance: .dark) }
     @MainActor func testDetailExtrasAuditLight() throws { try auditDetailExtras(appearance: .light) }
     @MainActor func testRootScreenAuditDark() throws { try auditRootTabs(appearance: .dark) }
@@ -128,6 +130,27 @@ nonisolated final class AccessibilityAuditTests: XCTestCase {
         app.buttons["screenshots.close"].tap()
     }
 
+    /// Settings, top and bottom.
+    @MainActor
+    private func auditSettings(appearance: UITestApp.Appearance) throws {
+        continueAfterFailure = false
+        let app = UITestApp.launch(appearance: appearance, seed: .demo)
+        let settings = app.buttons["home.settings"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 10))
+        settings.tap()
+        XCTAssertTrue(app.buttons["settings.platform.pc"].waitForExistence(timeout: 5))
+        try audit(app, "Settings")
+        // Align a row boundary below the navigation bar: rows left half under the bar are
+        // reported without an element.
+        let rate = app.buttons["settings.rate"]
+        rate.scrollIntoView(in: app)
+        rate.alignBelowNavigationBar(in: app)
+        XCTAssertTrue(app.element("settings.version").isHittable)
+        // This is the end of the content, where frames lag behind what is drawn (see the detail
+        // audit): contrast is checked at the top with the same tokens.
+        try audit(app, "Settings (bottom)", scrolled: true, types: .all.subtracting(.contrast))
+    }
+
     /// Every onboarding step: welcome (cover wall), platforms, first game, "Played it already?".
     @MainActor
     private func auditOnboarding(appearance: UITestApp.Appearance) throws {
@@ -189,13 +212,20 @@ nonisolated final class AccessibilityAuditTests: XCTestCase {
     /// - `.textClipped` on UIKit's own `UISearchBarTextField` (its height is fixed by the system).
     /// - `.contrast` on our text while it is scrolled under the navigation bar or the tab bar: the
     ///   iOS 26 scroll-edge effect fades content under the bars, so the audit measures the fade,
-    ///   not our colors. The same text passes once it is clear of the bars. On a scrolled screen,
-    ///   text under the bar inside a horizontal rail is reported without an element (XCUITest
-    ///   can't resolve it), so element-less contrast findings are tolerated there too.
+    ///   not our colors. The same text passes once it is clear of the bars. Text under a bar is
+    ///   often reported without an element (XCUITest can't resolve it: a row behind the tab bar,
+    ///   a rail item behind the navigation bar), so element-less contrast findings are tolerated,
+    ///   and on scrolled screens element-less Dynamic Type and clipping findings as well. Every
+    ///   finding that names an element is still checked.
     /// Returning `true` ignores the issue.
     @MainActor
     private static func isKnownSystemIssue(_ issue: XCUIAccessibilityAuditIssue, in app: XCUIApplication, scrolled: Bool) -> Bool {
-        guard let element = issue.element else { return scrolled && issue.auditType == .contrast }
+        guard let element = issue.element else {
+            // On a scrolled screen, rows behind the navigation bar are also reported without an
+            // element for the Dynamic Type and clipping checks.
+            let textChecks: [XCUIAccessibilityAuditType] = [.dynamicType, .textClipped]
+            return issue.auditType == .contrast || (scrolled && textChecks.contains(issue.auditType))
+        }
         if issue.auditType == .textClipped && element.elementType == .searchField { return true }
         if issue.auditType == .contrast {
             let frame = element.frame

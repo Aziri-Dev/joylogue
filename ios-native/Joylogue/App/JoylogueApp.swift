@@ -17,7 +17,7 @@ struct JoylogueApp: App {
     var body: some Scene {
         WindowGroup {
             content
-                .preferredColorScheme(colorScheme)
+                .preferredColorScheme(dependencies.appearance.colorScheme)
                 .environment(\.imagePipeline, dependencies.launchArguments.usesStubNetwork ? .disabled : .default)
                 .transaction { transaction in
                     if dependencies.launchArguments.disablesAnimations { transaction.disablesAnimations = true }
@@ -37,14 +37,5 @@ struct JoylogueApp: App {
         #else
         RootView(dependencies: dependencies)
         #endif
-    }
-
-    /// Dark is the default appearance (plan §3.1). Settings → Appearance arrives in M2.
-    private var colorScheme: ColorScheme? {
-        switch dependencies.launchArguments.appearance {
-        case .light: .light
-        case .system: nil
-        case .dark, nil: .dark
-        }
     }
 }

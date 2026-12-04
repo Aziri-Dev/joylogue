@@ -20,6 +20,8 @@ final class AppDependencies {
     let catalog: any GameCatalogRepository
     let preferences: any PreferencesRepository
     let toasts: ToastCenter
+    let appearance: AppAppearance
+    let ratingManager: RatingManager
 
     init(
         launchArguments: LaunchArguments,
@@ -28,7 +30,8 @@ final class AppDependencies {
         preferences: any PreferencesRepository = InMemoryPreferencesRepository(),
         router: AppRouter = AppRouter(),
         networkMonitor: NetworkMonitor = .shared,
-        toasts: ToastCenter = ToastCenter()
+        toasts: ToastCenter = ToastCenter(),
+        ratingManager: RatingManager = .shared
     ) {
         self.launchArguments = launchArguments
         self.igdb = igdb
@@ -39,6 +42,9 @@ final class AppDependencies {
         self.router = router
         self.networkMonitor = networkMonitor
         self.toasts = toasts
+        self.ratingManager = ratingManager
+        let override = launchArguments.appearance.flatMap { AppearancePreference(rawValue: $0.rawValue) }
+        appearance = AppAppearance(preference: preferences.appearance, override: override)
     }
 
     static func make(launchArguments: LaunchArguments = .current) -> AppDependencies {
@@ -66,6 +72,9 @@ final class AppDependencies {
         if let seed = launchArguments.seed {
             try? ModelContainerFactory.seed(seed == .demo ? PreviewFixtures.demoBacklog() : [], into: container)
         }
+
+        RatingManager.shared.isEnabled = !launchArguments.isUITesting
+        RatingManager.shared.appDidLaunch()
 
         return AppDependencies(
             launchArguments: launchArguments,

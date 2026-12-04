@@ -48,11 +48,13 @@ final class RatingViewModelImpl: RatingViewModel {
     @ObservationIgnored private let library: any LibraryRepository
     @ObservationIgnored private let toasts: ToastCenter
     @ObservationIgnored private let gameID: Int
+    @ObservationIgnored private let ratingManager: RatingManager
 
-    init(library: any LibraryRepository, toasts: ToastCenter, gameID: Int) {
+    init(library: any LibraryRepository, toasts: ToastCenter, gameID: Int, ratingManager: RatingManager = .shared) {
         self.library = library
         self.toasts = toasts
         self.gameID = gameID
+        self.ratingManager = ratingManager
     }
 
     func load() async {
@@ -86,6 +88,8 @@ final class RatingViewModelImpl: RatingViewModel {
             state = .loaded(RatingScreen(game: entry.game, savedRating: entry.rating))
             selection = entry.rating
             haptic = HapticEvent(rating == nil ? .removed : .success)
+            // A completed game that was just rated is a happy moment for the review prompt.
+            if rating != nil, entry.status == .completed { ratingManager.gameCompletedAndRated() }
             return true
         } catch {
             haptic = HapticEvent(.failure)
