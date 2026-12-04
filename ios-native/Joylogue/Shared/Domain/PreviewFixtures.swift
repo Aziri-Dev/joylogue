@@ -3,6 +3,9 @@ import Foundation
 /// The 12-game demo backlog from `constants/backlog-preview.ts`, used by `-seed demo` and by
 /// every `…ViewModelPreview`. Dates are relative to `now`.
 ///
+/// Red Dead Redemption 2 and It Takes Two were saved 16 and 21 days ago (Expo: 6 and 9), so the
+/// demo shows "Still on your wishlist" (≥ 14 days).
+///
 /// Deviation: Expo listed "Hades" as 80529 and "Hades II" as 113112. IGDB (and the recorded
 /// fixtures) say Hades is 113112 and Hades II is 228525, so the ids and covers are corrected here.
 nonisolated enum PreviewFixtures {
@@ -34,9 +37,9 @@ nonisolated enum PreviewFixtures {
              platforms: ["PlayStation 5", "PC"], status: .wantToPlay, addedDaysAgo: 2,
              sourceURL: "https://www.instagram.com/reel/preview"),
         Seed(id: 25076, name: "Red Dead Redemption 2", coverID: "co2lbd", genres: ["Adventure", "Shooter"],
-             platforms: ["Xbox Series X|S", "PC"], status: .wantToPlay, addedDaysAgo: 6),
+             platforms: ["Xbox Series X|S", "PC"], status: .wantToPlay, addedDaysAgo: 16),
         Seed(id: 135243, name: "It Takes Two", coverID: "cob22v", genres: ["Platform", "Adventure"],
-             platforms: ["PlayStation 5"], status: .wantToPlay, addedDaysAgo: 9,
+             platforms: ["PlayStation 5"], status: .wantToPlay, addedDaysAgo: 21,
              sourceURL: "https://example.com/games/it-takes-two"),
         Seed(id: 113112, name: "Hades", coverID: "cob9kr", genres: ["Hack and slash/Beat 'em up", "Indie"],
              platforms: ["Nintendo Switch", "PC"], status: .completed, addedDaysAgo: 44, rating: 5,
