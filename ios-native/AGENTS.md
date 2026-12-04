@@ -12,6 +12,9 @@
 - The source of truth for scope and milestones is `../docs/swift-rewrite-plan.md`. Build milestones
   in order (M0 → M4) and don't start features from a later milestone.
 
+Git: create every new `ios/…` branch from `main` (never from another milestone branch) and merge
+it back into `main` when the milestone is done.
+
 Toolchain: Xcode 27.2, iOS SDK 27.2, deployment target iOS 26.0, Swift 6 language mode, strict
 concurrency `complete`, default actor isolation `MainActor`.
 
