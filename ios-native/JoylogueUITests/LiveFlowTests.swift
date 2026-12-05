@@ -40,6 +40,23 @@ nonisolated final class LiveFlowTests: XCTestCase {
         return app
     }
 
+    /// Plan §4 M4 acceptance: without `-seed demo` (here a fresh on-disk store, the real app) Home
+    /// and Backlog show their real empty states.
+    @MainActor
+    func testFreshInstallStartsEmpty() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-resetStore", "-appearance", "dark", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        let skip = app.buttons["onboarding.skip"]
+        XCTAssertTrue(skip.waitForExistence(timeout: 10), "A fresh install shows onboarding")
+        skip.tap()
+        XCTAssertTrue(app.element("home.emptyState").waitForExistence(timeout: 10))
+        snap(app, "live-fresh-home")
+        app.tab(.backlog).tap()
+        XCTAssertTrue(app.element("backlog.emptyState").waitForExistence(timeout: 5))
+        snap(app, "live-fresh-backlog")
+    }
+
     /// YouTube trailer → matched game → saved with its source; a Steam page → matched or candidates.
     @MainActor
     func testLiveLinkImport() {
