@@ -1,6 +1,6 @@
 # Joylogue: native iOS rebuild plan (Swift 6 + SwiftUI)
 
-> **Status: FINAL (v4).** All open questions are answered (§11).
+> **Status: FINAL (v5).** All open questions are answered (§11). v5: one environment only (one scheme `Joylogue`, URL scheme `joylogue-swift`, one Edge Function `igdb`); the Dev/Prod split was dropped in M0.
 >
 > **What this is:** a course demo for iOS Advanced. It is a SwiftUI app that runs **on the iOS Simulator** and gets game data from the Twitch/IGDB API through a small Supabase proxy. It is **not for production**: no App Store release, no data migration, no extensions, **English + German only**. One developer builds it with Claude.
 >
@@ -14,7 +14,7 @@
 |---|---|---|
 | Scope | A single SwiftUI app target, run on the simulator. **Out of scope:** widgets, Siri, App Intents, the Share Extension, Spotlight, StoreKit, push notifications, accounts, sync, analytics, migrations, the App Store. | Decided: a demo that works on the simulator with the Twitch/IGDB API. |
 | Location | **`ios-native/`** inside this repo. The Expo app is left intact (§2.1.1). | Decided. The name doesn't collide with Expo's gitignored `/ios` prebuild output. |
-| Bundle IDs | Prod `com.andyaziri.joylogue`, Dev `com.andyaziri.joylogue.dev`. URL schemes `joylogue-swift` and `joylogue-swift-dev`. | Decided. The schemes are deliberately different from the live app's `joylogue://`. |
+| Bundle ID | One environment: `com.andyaziri.joylogue`, URL scheme `joylogue-swift`, scheme **Joylogue** (Debug/Release). There is no Dev build. | Decided (changed in M0: a second environment added nothing to a simulator demo). The URL scheme is deliberately different from the live app's `joylogue://`. |
 | Toolchain | Xcode 27.2 (27B52), iOS SDK 27.2. Simulator runtimes: iOS 26.3 and 27.2. | Checked with `xcodebuild -version` and `xcrun --show-sdk-version`. |
 | **Deployment target** | **iOS 26.0** | iOS 26 is the first release with Liquid Glass (`glassEffect`, glass tab bars and toolbars, `backgroundExtensionEffect`, `tabBarMinimizeBehavior`). The other APIs used are older: zoom transitions (18), SwiftData `#Unique` (18), TipKit (17), `performAccessibilityAudit` (17). Nothing needs iOS 27. The 26.3 runtime lets us check the minimum version. |
 | UI | SwiftUI only, SF Symbols, no web views (the trailer is a thumbnail that links out to YouTube). No UIKit is needed. | Course constraint. |
@@ -114,8 +114,8 @@ joylogue/                             this repo (Expo app, left intact)
    ├─ AGENTS.md                       Swift rules (§2.8); overrides ../AGENTS.md for this folder
    ├─ CLAUDE.md                       "@AGENTS.md"
    ├─ .gitignore                      xcuserdata, *.xcuserstate, DerivedData, .build, .env*, supabase/.temp
-   ├─ README.md                       setup, schemes, how to deploy and test the proxy
-   ├─ Config/                         Shared.xcconfig, Dev.xcconfig, Prod.xcconfig
+   ├─ README.md                       setup, the scheme, how to deploy and test the proxy
+   ├─ Config/                         Shared.xcconfig, Joylogue.xcconfig
    ├─ Joylogue.xcodeproj              one app target + JoylogueTests + JoylogueUITests
    ├─ Joylogue/
    │  ├─ App/        JoylogueApp, AppDependencies (composition root), AppRouter, DeepLink,
@@ -145,12 +145,12 @@ joylogue/                             this repo (Expo app, left intact)
    │  │  ├─ Networking/      HTTPClient, IGDBProxyService, Endpoint, DTOs
    │  │  ├─ Persistence/     @Model records, ModelContainerFactory
    │  │  ├─ NetworkMonitor, RatingManager, NotificationManager [Could], ImagePipeline
-   │  └─ Resources/          Assets.xcassets (color sets), AppIcon.icon, AppIcon-Dev.icon,
+   │  └─ Resources/          Assets.xcassets (color sets), AppIcon.icon,
    │                         Localizable.xcstrings, InfoPlist.xcstrings
    ├─ JoylogueTests/         Swift Testing (+ Fixtures/*.json recorded from the proxy)
    ├─ JoylogueUITests/       critical flows + accessibility audit
    ├─ supabase/              from `supabase init` here (the repo-root supabase/ is old social SQL; ignored)
-   │  └─ functions/igdb/index.ts, functions/igdb-dev/index.ts, functions/_shared/*.ts, functions/tests/
+   │  └─ functions/igdb/index.ts, functions/_shared/*.ts, functions/tests/
    └─ tools/                 import-locales.mjs, check-localizations.sh, contrast-check.py, secret-scan.sh
 ```
 
@@ -247,14 +247,13 @@ There are **no migrations**. If the store fails to open, `ModelContainerFactory`
 - **Auth:** the app sends the public anon or publishable key as `apikey` (and as `Bearer` when it's a legacy JWT key).
   - If `supabase projects api-keys` only returns `sb_publishable_…` keys, deploy with `--no-verify-jwt` and compare the `apikey` header inside the function instead.
   - The `service_role` or secret key is never printed, stored or used.
-- **Dev and Prod:** `igdb-dev` and `igdb` are two thin entry points around the same `_shared` handler. Dev builds call `igdb-dev`, so the two environments really do use different server URLs.
+- **One function:** `igdb` is a thin entry point around the `_shared` handler, and the app calls only `igdb`. (An `igdb-dev` function existed briefly in M0 and was deleted.)
 
 ```bash
 cd ios-native && supabase init
 deno fmt --check supabase/functions && deno lint supabase/functions
-deno check supabase/functions/igdb/index.ts supabase/functions/igdb-dev/index.ts
+deno check supabase/functions/igdb/index.ts
 deno test supabase/functions/tests/
-supabase functions deploy igdb-dev --project-ref zbbmxypfrlbgfegekrrp
 supabase functions deploy igdb     --project-ref zbbmxypfrlbgfegekrrp
 # Only the anon/publishable key, into a variable (never echoed; never the secret key):
 ANON=$(supabase projects api-keys --project-ref zbbmxypfrlbgfegekrrp -o json \
@@ -278,20 +277,18 @@ SWIFT_VERSION = 6.0
 SWIFT_STRICT_CONCURRENCY = complete
 SUPABASE_HOST = zbbmxypfrlbgfegekrrp.supabase.co
 
-// Dev.xcconfig
+// Joylogue.xcconfig (the only app config, used by Debug and Release)
 #include "Shared.xcconfig"
-PRODUCT_BUNDLE_IDENTIFIER = com.andyaziri.joylogue.dev
-APP_DISPLAY_NAME = Joylogue Dev
-URL_SCHEME = joylogue-swift-dev
-IGDB_PROXY_URL = https:/$()/$(SUPABASE_HOST)/functions/v1/igdb-dev   // "$()" stops "//" becoming a comment
-SUPABASE_ANON_KEY = <public anon/publishable key>                    // public by design, not a secret
-ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon-Dev
-
-// Prod.xcconfig: com.andyaziri.joylogue, "Joylogue", joylogue-swift, …/functions/v1/igdb, AppIcon
+PRODUCT_BUNDLE_IDENTIFIER = com.andyaziri.joylogue
+APP_DISPLAY_NAME = Joylogue
+URL_SCHEME = joylogue-swift
+IGDB_PROXY_URL = https:/$()/$(SUPABASE_HOST)/functions/v1/igdb   // "$()" stops "//" becoming a comment
+SUPABASE_ANON_KEY = <public anon/publishable key>                // public by design, not a secret
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
 ```
 
 - Values reach Swift through Info.plist keys, which `AppConfiguration` reads.
-- There are two schemes: **Joylogue Dev** and **Joylogue**. Both apps can be installed on the same simulator.
+- There is one scheme, **Joylogue**, with the Debug and Release configurations. There is no Dev scheme, Dev bundle ID or Dev icon.
 - The Twitch credentials never appear in any of these files. `tools/secret-scan.sh` greps `ios-native/` and the built `.app` for `TWITCH_`, `client_secret`, `sb_secret_` and `service_role`.
 
 ### 2.6 In-app native features (all work in the simulator)
@@ -306,7 +303,7 @@ ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon-Dev
 - **Zoom transitions:** covers get `.matchedTransitionSource(id:in:)` and the detail screen gets `.navigationTransition(.zoom(sourceID:in:))`. This applies to Tonight's Pick, rails, shelves, grids, search rows, the carousel and the screenshot viewer. With Reduce Motion on, the app uses `.automatic` instead.
 - **TipKit:** tips for Shuffle, long-press to change status, and "paste a link". `Tips.hideAllTipsForTesting()` is called in UI tests, and Settings → "Show tips again" resets them.
 - **ShareLink:** an `ImageRenderer` game card (cover, title, status, stars, source) and a list card ("Playing now", "Top rated"). Both are shared as `Transferable` images with the deep-link text.
-- **Deep links:** `joylogue-swift[-dev]://game/<id>`, `…/backlog/<status>`, `…/add?url=…`, `…/tonight`. They're parsed into a `DeepLink` enum, unit tested, and demoed with `xcrun simctl openurl booted …`.
+- **Deep links:** `joylogue-swift://game/<id>`, `…/backlog/<status>`, `…/add?url=…`, `…/tonight`. They're parsed into a `DeepLink` enum, unit tested, and demoed with `xcrun simctl openurl booted …`.
 - **Review prompt:** `RatingManager` calls `requestReview` after a game is completed and rated. It never prompts on first launch or after an error. Settings has "Rate the app" and "Send feedback", which adds the version, device and iOS version.
 - **Local notifications** [Could]: release alerts at 09:00 local, with a pre-permission sheet first. Tapping one opens the game.
 
@@ -467,16 +464,16 @@ Each milestone ends with an app you can demo in the simulator. Each milestone is
 
 **Create:**
 - **Folder:** `ios-native/` with `AGENTS.md`, `CLAUDE.md`, `.gitignore` and `README.md`. Nothing outside `ios-native/` changes (§2.1.1).
-- **Xcode project:** app, unit-test and UI-test targets; the xcconfigs; the **Joylogue Dev** and **Joylogue** schemes.
-- **App icons:** `AppIcon.icon` copied from `../assets/images/game.icon`, and `AppIcon-Dev.icon` (a tinted variant).
-- **Supabase:** `supabase init`, the `_shared` handler, the `igdb` and `igdb-dev` functions, Deno tests, deploy, then the curl smoke test and the negative checks.
+- **Xcode project:** app, unit-test and UI-test targets; the xcconfigs; the **Joylogue** scheme.
+- **App icon:** `AppIcon.icon` copied from `../assets/images/game.icon`.
+- **Supabase:** `supabase init`, the `_shared` handler, the `igdb` function, Deno tests, deploy, then the curl smoke test and the negative checks.
 - **Networking:** `HTTPClient`, `IGDBProxyService` and DTOs, plus JSON fixtures recorded from the smoke test.
 - **Basics:** the design tokens, `LoadState`, `UserFacingError`, `AppDependencies`, an `AppRouter` skeleton, and a `RootView` with three empty tabs.
 - **Localization:** `Localizable.xcstrings` (en + de) generated by `tools/import-locales.mjs`, without the social keys.
 - **Tooling:** run `xcrun agent skills export ~/.agents/skills`.
 
 **Acceptance:**
-- Both schemes build and run side by side in the simulator. Dev calls `igdb-dev`; Prod calls `igdb`.
+- The app builds and runs in the simulator and calls `igdb`.
 - The curl search returns games, and the negative checks give 400, 401, 404 and 405.
 - The fixtures decode in a Swift test.
 - The secret scan passes.
@@ -552,7 +549,7 @@ Each milestone ends with an app you can demo in the simulator. Each milestone is
 **Acceptance:**
 - Pasting a YouTube trailer link finds the game and saves it with "Saved from YouTube · Open original post".
 - A shared card image appears in the share sheet.
-- `xcrun simctl openurl booted "joylogue-swift-dev://game/1942"` opens the game detail.
+- `xcrun simctl openurl booted "joylogue-swift://game/1942"` opens the game detail.
 
 **Tests:** `GameTitleExtractor` (a table of real titles, for example "HELLDIVERS 2 - Official Launch Trailer | PS5 Games" → "Helldivers 2"), `TitleMatcher`, `LinkResolver` (stubbed, with the cache TTL), `DeepLink`, and [Could] `BadgeEngine` tier boundaries.
 
@@ -578,16 +575,16 @@ Each milestone ends with an app you can demo in the simulator. Each milestone is
 
 ## 5. Verification commands
 
-Run these from `ios-native/`, with `PRIMARY='platform=iOS Simulator,name=iPhone 17 Pro,OS=27.2'` and `MINOS='platform=iOS Simulator,name=iPhone 17e,OS=26.3'`. If no 26.3 device exists, create one with `xcrun simctl create`.
+Run these from `ios-native/`, with `PRIMARY='platform=iOS Simulator,name=iPhone 17 Pro,OS=27.2'` and `MINOS='platform=iOS Simulator,name=iPhone 17e,OS=26.3.1'` (the 26.3 runtime reports 26.3.1). If no 26.3 device exists, create one with `xcrun simctl create`.
 
 | ID | Command | When |
 |---|---|---|
-| A | `xcodebuild -project Joylogue.xcodeproj -scheme "Joylogue Dev" -destination "$PRIMARY" build` | every milestone |
-| B | `xcodebuild … -scheme "Joylogue Dev" -destination "$PRIMARY" -only-testing:JoylogueTests test` | every milestone |
+| A | `xcodebuild -project Joylogue.xcodeproj -scheme "Joylogue" -destination "$PRIMARY" build` | every milestone |
+| B | `xcodebuild … -scheme "Joylogue" -destination "$PRIMARY" -only-testing:JoylogueTests test` | every milestone |
 | C | `deno fmt --check supabase/functions && deno lint supabase/functions && deno check supabase/functions/*/index.ts && deno test supabase/functions/tests/`, plus the curl checks (§2.4) | M0, and whenever the function changes |
 | D | `xcodebuild … -only-testing:JoylogueUITests test` | M1+ |
 | E | `xcodebuild … -only-testing:JoylogueUITests/AccessibilityAuditTests test` | M1+ |
-| F | `xcodebuild -scheme "Joylogue" -configuration Release -destination "$MINOS" build` (minimum OS, Prod config) | every milestone |
+| F | `xcodebuild -scheme "Joylogue" -configuration Release -destination "$MINOS" build` (minimum OS, Release config) | every milestone |
 | G | `tools/secret-scan.sh`, and `grep -rlE 'import SwiftData\|URLSession' Joylogue/Features --include='*View.swift'` must print nothing | every milestone |
 | H | `tools/check-localizations.sh` (no missing de) | M1+ |
 | J | From the repo root: `git status --short -- . ':!ios-native'` must print nothing (the Expo app is unchanged) | every milestone |
@@ -671,7 +668,7 @@ The app isn't submitted to the App Store.
 6. **Architecture (2.5 min):**
    - The folder tree and a ViewModel protocol with Impl and Preview, plus an AX5 `#Preview` that needs no network.
    - The Edge Function allowlist: not an open proxy, and no secrets in the app.
-   - Dev and Prod schemes side by side, and the test count.
+   - The single scheme and config (no secrets in the app), and the test count.
 7. **German (0.5 min).**
 
 ---

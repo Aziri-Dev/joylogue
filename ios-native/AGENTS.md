@@ -20,8 +20,8 @@ concurrency `complete`, default actor isolation `MainActor`.
 
 ### Decisions that override the plan
 
-`../docs/swift-rewrite-plan.md` stays untouched (it lives outside this folder). These decisions win
-over it:
+Agent sessions never edit `../docs/swift-rewrite-plan.md` (it lives outside this folder); only the
+owner updates it (v5 already reflects the single environment). These decisions win over it:
 
 - **One environment only.** No Dev/Prod split: one scheme `Joylogue` (Debug/Release), one app
   xcconfig `Config/Joylogue.xcconfig`, bundle ID `com.andyaziri.joylogue`, URL scheme
