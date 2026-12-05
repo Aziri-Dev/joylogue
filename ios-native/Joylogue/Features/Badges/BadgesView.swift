@@ -29,7 +29,7 @@ struct BadgesView<ViewModel: BadgesViewModel>: View {
             ProgressView()
                 .accessibilityLabel(Text("Loading"))
         case .empty:
-            StateView(title: "No badges available.", message: "Save, play and rate games to earn badges.", systemImage: "trophy", iconColor: JLColor.accent) {
+            StateView(title: "No badges yet", message: "Save, play and rate games to earn badges.", systemImage: "trophy", iconColor: JLColor.accent) {
                 EmptyView()
             }
         case .failed(let error):

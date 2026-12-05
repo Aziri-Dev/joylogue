@@ -11,7 +11,7 @@ struct PlatformListView: View {
         let sections = BrowseCatalog.sections(matching: query)
         Group {
             if sections.isEmpty {
-                StateView(title: "No platforms found", message: "Try searching with a different title.", systemImage: "magnifyingglass", iconColor: JLColor.accent) {
+                StateView(title: "No platforms found", message: "Try another platform name.", systemImage: "magnifyingglass", iconColor: JLColor.accent) {
                     EmptyView()
                 }
             } else {

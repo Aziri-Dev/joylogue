@@ -1,5 +1,5 @@
 {
-  "_comment": "Strings added by the Swift app that don't exist in the Expo catalog. Merged by tools/import-locales.mjs. Every entry needs en and de.",
+  "_comment": "Strings added by the Swift app that don't exist in the Expo catalog, plus a few Expo keys whose wording the Swift app overrides (they win over the Expo values). Merged by tools/import-locales.mjs. Every entry needs en and de.",
   "strings": {
     "Your backlog is empty": {
       "en": "Your backlog is empty",
@@ -33,8 +33,8 @@
     },
     "Game data is busy right now. Try again in a moment.": {
       "en": "Game data is busy right now. Try again in a moment.",
-      "de": "Die Spieldaten sind gerade ausgelastet. Versuche es gleich noch einmal.",
-      "comment": "Error message when the game database rate-limits the app."
+      "de": "Der Spieldatendienst ist gerade ausgelastet. Versuche es gleich noch einmal.",
+      "comment": "Error message when the proxy is rate limited."
     },
     "Something went wrong": {
       "en": "Something went wrong",
@@ -610,6 +610,36 @@
       "en": "Spread the Word",
       "de": "Weitersagen",
       "comment": "Badge for the first shared card (replaces Passed It On)."
+    },
+    "Retry": {
+      "en": "Retry",
+      "de": "Erneut versuchen",
+      "comment": "Retry action on error states. Overrides the Expo German (\"Wiederholen\") with the iOS wording."
+    },
+    "Search by title, then add it directly to your backlog.": {
+      "en": "Search by title, then add it directly to your backlog.",
+      "de": "Suche nach einem Spiel und füge es direkt deinem Backlog hinzu.",
+      "comment": "Backlog empty state message. Overrides the Expo German (\"ihn\" referred to the title)."
+    },
+    "Save your first game to start your library.": {
+      "en": "Save your first game to start your library.",
+      "de": "Speichere dein erstes Spiel, um deine Bibliothek anzulegen.",
+      "comment": "Empty state of the All games collection."
+    },
+    "No badges yet": {
+      "en": "No badges yet",
+      "de": "Noch keine Abzeichen",
+      "comment": "Badge gallery empty state title."
+    },
+    "Try another platform or genre.": {
+      "en": "Try another platform or genre.",
+      "de": "Probiere eine andere Plattform oder ein anderes Genre.",
+      "comment": "Empty state of a genre's or platform's game list (it has no search)."
+    },
+    "Try another platform name.": {
+      "en": "Try another platform name.",
+      "de": "Versuche einen anderen Plattformnamen.",
+      "comment": "Empty state of the platform list search."
     }
   }
 }

@@ -3515,13 +3515,13 @@
       }
     },
     "Game data is busy right now. Try again in a moment." : {
-      "comment" : "Error message when the game database rate-limits the app.",
+      "comment" : "Error message when the proxy is rate limited.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Spieldaten sind gerade ausgelastet. Versuche es gleich noch einmal."
+            "value" : "Der Spieldatendienst ist gerade ausgelastet. Versuche es gleich noch einmal."
           }
         },
         "en" : {
@@ -5140,6 +5140,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No badges available."
+          }
+        }
+      }
+    },
+    "No badges yet" : {
+      "comment" : "Badge gallery empty state title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine Abzeichen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No badges yet"
           }
         }
       }
@@ -7977,12 +7995,13 @@
       }
     },
     "Retry" : {
+      "comment" : "Retry action on error states. Overrides the Expo German (\"Wiederholen\") with the iOS wording.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wiederholen"
+            "value" : "Erneut versuchen"
           }
         },
         "en" : {
@@ -8336,12 +8355,13 @@
       }
     },
     "Save your first game to start your library." : {
+      "comment" : "Empty state of the All games collection.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Speichere dein erstes Spiel, um deine Bibliothek zu starten."
+            "value" : "Speichere dein erstes Spiel, um deine Bibliothek anzulegen."
           }
         },
         "en" : {
@@ -8559,12 +8579,13 @@
       }
     },
     "Search by title, then add it directly to your backlog." : {
+      "comment" : "Backlog empty state message. Overrides the Expo German (\"ihn\" referred to the title).",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suche nach einem Titel und füge ihn direkt deinem Backlog hinzu."
+            "value" : "Suche nach einem Spiel und füge es direkt deinem Backlog hinzu."
           }
         },
         "en" : {
@@ -10351,6 +10372,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Try another name."
+          }
+        }
+      }
+    },
+    "Try another platform name." : {
+      "comment" : "Empty state of the platform list search.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versuche einen anderen Plattformnamen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try another platform name."
+          }
+        }
+      }
+    },
+    "Try another platform or genre." : {
+      "comment" : "Empty state of a genre's or platform's game list (it has no search).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Probiere eine andere Plattform oder ein anderes Genre."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try another platform or genre."
           }
         }
       }

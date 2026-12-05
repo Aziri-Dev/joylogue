@@ -10,24 +10,26 @@ struct SectionHeader: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: JLSpacing.xSmall) {
-                VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 2) {
+                // The chevron sits on the title's baseline (iOS 26 section-header style), not
+                // centered on the title and subtitle together.
+                HStack(alignment: .firstTextBaseline, spacing: JLSpacing.xSmall) {
                     Text(title)
                         .font(JLFont.railHeading)
                         .foregroundStyle(JLColor.textPrimary)
-                    if let subtitle {
-                        Text(subtitle)
-                            .font(JLFont.caption)
-                            .jlSecondaryText()
-                    }
+                    Image(systemName: "chevron.right")
+                        .font(JLFont.callout.weight(.semibold))
+                        .foregroundStyle(JLColor.textSecondary)
+                        .accessibilityHidden(true)
                 }
-                .multilineTextAlignment(.leading)
-                Image(systemName: "chevron.right")
-                    .font(JLFont.callout.weight(.semibold))
-                    .foregroundStyle(JLColor.textSecondary)
-                    .accessibilityHidden(true)
-                Spacer(minLength: 0)
+                if let subtitle {
+                    Text(subtitle)
+                        .font(JLFont.caption)
+                        .jlSecondaryText()
+                }
             }
+            .multilineTextAlignment(.leading)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .frame(minHeight: JLLayout.minTouchTarget)
             .contentShape(.rect)
         }

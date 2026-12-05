@@ -32,7 +32,7 @@ struct BrowseResultsView<ViewModel: BrowseResultsViewModel>: View {
                 Task { await viewModel.load() }
             }
         case .empty:
-            StateView(title: "No games found", message: "Try another title or check the spelling.", systemImage: "square.stack", iconColor: JLColor.accent) {
+            StateView(title: "No games found", message: "Try another platform or genre.", systemImage: "square.stack", iconColor: JLColor.accent) {
                 EmptyView()
             }
         case .loaded(let games):
