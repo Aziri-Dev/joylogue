@@ -78,6 +78,10 @@ struct RootView: View {
         .onChange(of: ratingManager.pendingRequest) { _, request in
             if request != nil { requestReview() }
         }
+        .onOpenURL { url in
+            // Links that don't parse do nothing.
+            if let link = DeepLink(url: url) { router.open(link) }
+        }
         .accessibilityIdentifier(A11yID.Root.tabView)
     }
 

@@ -28,8 +28,11 @@ nonisolated struct FixtureIGDBService: IGDBService {
     func game(id: Int) async throws -> GameDTO {
         let detail = try load("game-detail", as: GameDTO.self)
         if detail.id == id { return detail }
-        if let match = try load("search", as: GamesResponseDTO.self).games.first(where: { $0.id == id }) {
-            return match
+        // Any game from a recorded list (deep links such as `game/1942` in UI tests).
+        for name in ["search", "genre", "upcoming"] {
+            if let match = try load(name, as: GamesResponseDTO.self).games.first(where: { $0.id == id }) {
+                return match
+            }
         }
         throw IGDBServiceError.notFound
     }

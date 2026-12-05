@@ -7,7 +7,7 @@ enum AppTab: Hashable, CaseIterable {
 }
 
 /// Navigation state for the whole app: tab selection, one path per tab, the presented sheet and
-/// the search text. Deep-link routing is added in M3.
+/// the search text. Deep links are routed by `open(_:)`.
 @MainActor
 @Observable
 final class AppRouter {
@@ -48,5 +48,26 @@ final class AppRouter {
 
     func present(_ sheet: AppSheet) {
         self.sheet = sheet
+    }
+
+    /// Routes a deep link (plan §2.6): closes the sheet, switches the tab and pushes.
+    /// - `game`: pushes the detail on the selected tab, so Back returns to where the user was.
+    /// - `backlog`: the Backlog tab, showing the status collection when there is a status.
+    /// - `tonight`: Home at its root (Tonight's Pick is at the top).
+    func open(_ link: DeepLink) {
+        sheet = nil
+        switch link {
+        case .game(let id):
+            push(.game(id: id, preview: nil))
+        case .backlog(let status):
+            selectedTab = .backlog
+            backlogPath = NavigationPath()
+            if let status { backlogPath.append(AppRoute.collection(status: status)) }
+        case .add:
+            break
+        case .tonight:
+            selectedTab = .home
+            homePath = NavigationPath()
+        }
     }
 }
