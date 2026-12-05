@@ -15,7 +15,7 @@ nonisolated final class DeepLinkUITests: XCTestCase {
 
         openLink(app, "joylogue-swift://backlog/completed")
         XCTAssertTrue(app.buttons["collection.item.113112"].waitForExistence(timeout: 10), "Hades is completed in the demo backlog")
-        XCTAssertTrue(app.tabBars.firstMatch.buttons["Backlog"].isSelected)
+        XCTAssertTrue(app.tab(.backlog).isSelected)
 
         // An unknown route leaves the screen as it is.
         openLink(app, "joylogue-swift://nowhere/1")

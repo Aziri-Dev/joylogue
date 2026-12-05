@@ -22,7 +22,7 @@ nonisolated final class BadgesUITests: XCTestCase {
     /// Search → quick add Hades → the "First Save" reveal.
     @MainActor
     static func saveHadesAndWaitForReveal(_ app: XCUIApplication) {
-        app.tabBars.firstMatch.buttons["Search"].tap()
+        app.tab(.search).tap()
         let field = app.searchFields.firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 10))
         field.tap()

@@ -23,7 +23,7 @@ struct OnboardingView<ViewModel: OnboardingViewModel>: View {
             }
         }
         .background(JLColor.background)
-        .animation(reduceMotion ? nil : .snappy(duration: 0.3), value: viewModel.step)
+        .animation(JLMotion.standard(reduceMotion: reduceMotion), value: viewModel.step)
         .sensoryFeedback(.selection, trigger: viewModel.selectedPlatforms)
         .hapticFeedback(viewModel.haptic)
         .accessibilityIdentifier(A11yID.Onboarding.screen)

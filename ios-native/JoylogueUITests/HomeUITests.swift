@@ -32,7 +32,7 @@ nonisolated final class HomeUITests: XCTestCase {
         app.buttons["home.pick.start"].tap()
         XCTAssertTrue(waitUntil { relaunchedTitle.label == "Helldivers 2" }, "The pick moves on to the first game left")
 
-        app.tabBars.firstMatch.buttons["Backlog"].tap()
+        app.tab(.backlog).tap()
         XCTAssertTrue(app.element("backlog.playing.25076").waitForExistence(timeout: 5), "Red Dead Redemption 2 is now playing")
         app.terminate()
         UITestApp.launch(extraArguments: ["-resetStore"]).terminate()

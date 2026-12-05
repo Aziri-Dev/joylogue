@@ -9,6 +9,31 @@ enum UITestApp {
         case empty, demo
     }
 
+    /// Opt-in run variants (M4), read from the test runner's environment so whole classes can run
+    /// in German or at AX5 without code changes (`xcodebuild` forwards `TEST_RUNNER_`-prefixed
+    /// variables):
+    /// - `UITEST_LANGUAGE=de` launches with `-AppleLanguages (de) -AppleLocale de_DE`.
+    /// - `UITEST_CONTENT_SIZE=AX5` launches at the largest accessibility text size.
+    nonisolated static var language: String {
+        ProcessInfo.processInfo.environment["UITEST_LANGUAGE"] == "de" ? "de" : "en"
+    }
+
+    nonisolated static var isGerman: Bool { language == "de" }
+
+    /// `english`, or `german` when the run is in German (tab titles and menu items, which have no
+    /// identifiers).
+    nonisolated static func label(_ english: String, de german: String) -> String {
+        isGerman ? german : english
+    }
+
+    static let ax5Arguments = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+
+    private static var variantArguments: [String] {
+        var arguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", isGerman ? "de_DE" : "en_US"]
+        if ProcessInfo.processInfo.environment["UITEST_CONTENT_SIZE"] == "AX5" { arguments += ax5Arguments }
+        return arguments
+    }
+
     /// Launches the app as every UI test must (plan §6): `-uiTesting` (fresh in-memory store),
     /// stubbed network, no animations, a seed and an appearance.
     @MainActor
@@ -23,11 +48,34 @@ enum UITestApp {
             "-uiTesting", "-stubNetwork", "-disableAnimations",
             "-seed", seed.rawValue,
             "-appearance", appearance.rawValue,
-            // Deterministic language and number formatting ("4.5", not "4,5").
-            "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
-        ] + extraArguments
+        ]
+            // Deterministic language and number formatting ("4.5", not "4,5") unless a German run
+            // asks for "de".
+            + variantArguments
+            + extraArguments
         app.launch()
         return app
+    }
+
+    /// Tab titles (Search is "Suchen" in German).
+    enum Tab {
+        case home, backlog, search
+
+        var label: String {
+            switch self {
+            case .home: "Home"
+            case .backlog: "Backlog"
+            case .search: UITestApp.label("Search", de: "Suchen")
+            }
+        }
+    }
+}
+
+extension XCUIApplication {
+    /// A tab-bar button, by its (localized) title.
+    @MainActor
+    func tab(_ tab: UITestApp.Tab) -> XCUIElement {
+        tabBars.firstMatch.buttons[tab.label]
     }
 }
 

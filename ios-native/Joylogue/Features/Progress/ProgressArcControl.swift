@@ -70,7 +70,7 @@ struct ProgressArcControl: View {
             .gesture(scrub(center: CGPoint(x: proxy.size.width / 2, y: proxy.size.height / 2), radius: radius), isEnabled: isEnabled)
         }
         .aspectRatio(1, contentMode: .fit)
-        .animation(reduceMotion || draft != nil ? nil : .snappy(duration: 0.25), value: value)
+        .animation(reduceMotion || draft != nil ? nil : JLMotion.quick, value: value)
     }
 
     private func thumb(radius: CGFloat) -> some View {

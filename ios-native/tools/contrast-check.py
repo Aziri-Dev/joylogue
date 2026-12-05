@@ -139,6 +139,14 @@ def asset_spec(component):
     return tuple(round(c) / 255 for c in rgba) + (round(float(component["alpha"]), 3),)
 
 
+def variant(colors, appearances):
+    """The components of the color whose appearances are exactly `appearances`."""
+    for c in colors:
+        if {(a["appearance"], a["value"]) for a in c.get("appearances", [])} == appearances:
+            return c["color"]["components"]
+    return None
+
+
 for name, (light, dark) in TOKENS.items():
     path = COLORS / f"{asset_names[name]}.colorset" / "Contents.json"
     if not path.exists():
@@ -146,8 +154,8 @@ for name, (light, dark) in TOKENS.items():
         print(f"  {asset_names[name]:<58} MISSING")
         continue
     colors = json.loads(path.read_text())["colors"]
-    any_color = next(c for c in colors if "appearances" not in c)["color"]["components"]
-    dark_color = next(c for c in colors if "appearances" in c)["color"]["components"]
+    any_color = variant(colors, set())
+    dark_color = variant(colors, {("luminosity", "dark")})
     ok = all(
         abs(a - b) < 0.002
         for actual, expected in ((asset_spec(any_color), parse(light)), (asset_spec(dark_color), parse(dark)))
@@ -156,6 +164,34 @@ for name, (light, dark) in TOKENS.items():
     if not ok:
         failures.append(asset_names[name])
     print(f"  {asset_names[name]:<58} {'ok' if ok else 'MISMATCH'}")
+
+# Increase Contrast (M4): secondary and tertiary text become textPrimary (plan §3.1, finding 5),
+# control borders and hairlines get stronger. Text must reach 7:1 (WCAG AAA), borders 4.5:1.
+HIGH_CONTRAST = {
+    "textSecondary": ("#141414", "#F5F5F5", 7.0),
+    "textTertiary": ("#141414", "#F5F5F5", 7.0),
+    "controlBorder": ("#5F5B54", "white 62%", 4.5),
+    "hairline": ("#8F897F", "white 30%", None),
+}
+print("Increase Contrast variants (text ≥ 7:1, control borders ≥ 4.5:1)")
+for name, (light, dark, minimum) in HIGH_CONTRAST.items():
+    path = COLORS / f"{asset_names[name]}.colorset" / "Contents.json"
+    colors = json.loads(path.read_text())["colors"]
+    pairs = (
+        ("light", variant(colors, {("contrast", "high")}), light),
+        ("dark", variant(colors, {("luminosity", "dark"), ("contrast", "high")}), dark),
+    )
+    for mode, component, expected in pairs:
+        label = f"{mode:<5} {name} (high contrast)"
+        if component is None or any(abs(a - b) >= 0.002 for a, b in zip(asset_spec(component), parse(expected))):
+            failures.append(label)
+            print(f"  {label:<58} MISSING OR MISMATCH")
+            continue
+        if minimum is None:
+            print(f"  {label:<58} ok (decorative)")
+            continue
+        for bg_name in ("background", "surface", "surfaceElevated"):
+            check(f"{label} on {bg_name}", contrast(parse(expected), token(bg_name, mode)), minimum=minimum)
 
 if failures:
     print(f"\n{len(failures)} problem(s): {', '.join(failures)}")

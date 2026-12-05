@@ -48,7 +48,7 @@ nonisolated final class OnboardingUITests: XCTestCase {
         finish.tap()
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 5))
 
-        app.tabBars.firstMatch.buttons["Backlog"].tap()
+        app.tab(.backlog).tap()
         XCTAssertTrue(app.buttons["backlog.status.completed"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["backlog.status.completed"].label.contains("1"), "Hades is saved as Completed")
         app.terminate()

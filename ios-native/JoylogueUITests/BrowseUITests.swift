@@ -7,7 +7,7 @@ nonisolated final class BrowseUITests: XCTestCase {
     func testBrowseGenresAndPlatforms() {
         continueAfterFailure = false
         let app = UITestApp.launch(seed: .empty)
-        app.tabBars.firstMatch.buttons["Search"].tap()
+        app.tab(.search).tap()
         XCTAssertTrue(app.element("browse.screen").waitForExistence(timeout: 10))
 
         let rpg = app.buttons["browse.genre.12"]

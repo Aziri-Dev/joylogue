@@ -28,7 +28,7 @@ struct StarRatingView: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("\(rating?.formatted ?? "0") out of 5 stars"))
+        .accessibilityLabel(rating.map { Text("\($0.formatted) out of 5 stars") } ?? Text("Not rated"))
     }
 
     static func symbol(for state: Rating.StarState) -> String {

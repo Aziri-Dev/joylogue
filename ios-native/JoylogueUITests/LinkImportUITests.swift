@@ -71,7 +71,7 @@ nonisolated final class LinkImportUITests: XCTestCase {
 
         let banner = app.element("search.sourceBanner")
         XCTAssertTrue(banner.waitForExistence(timeout: 10))
-        XCTAssertTrue(app.tabBars.firstMatch.buttons["Search"].isSelected)
+        XCTAssertTrue(app.tab(.search).isSelected)
         XCTAssertTrue(banner.label.contains("example.com") || app.staticTexts["Adding from example.com"].exists)
 
         let searchField = app.searchFields.firstMatch

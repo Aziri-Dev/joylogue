@@ -65,7 +65,7 @@ struct BadgeRevealView: View {
         .presentationDragIndicator(.visible)
         .sensoryFeedback(.success, trigger: isShown)
         .onAppear {
-            withAnimation(reduceMotion ? .easeOut(duration: 0.2) : .spring(duration: 0.5, bounce: 0.4)) { isShown = true }
+            withAnimation(reduceMotion ? JLMotion.fade : JLMotion.reveal) { isShown = true }
             AccessibilityNotification.Announcement(String(localized: "Badge unlocked: \(String(localized: definition.title))")).post()
         }
         .accessibilityIdentifier(A11yID.Badges.reveal)

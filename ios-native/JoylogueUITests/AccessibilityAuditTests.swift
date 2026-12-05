@@ -1,6 +1,10 @@
 import XCTest
 
 /// `performAccessibilityAudit()` on every M1, M2 and M3 screen, in light and dark (plan §4, check E).
+/// M4 also runs the class with Increase Contrast and Reduce Transparency on (a simulator set up
+/// with `xcrun simctl ui <device> increase_contrast enabled` and
+/// `xcrun simctl spawn <device> defaults write com.apple.Accessibility EnhancedBackgroundContrastEnabled -bool YES`),
+/// and in German (`TEST_RUNNER_UITEST_LANGUAGE=de`, see `UITestApp`).
 nonisolated final class AccessibilityAuditTests: XCTestCase {
     @MainActor func testHomeAuditDark() throws { try auditHome(appearance: .dark) }
     @MainActor func testHomeAuditLight() throws { try auditHome(appearance: .light) }
@@ -27,14 +31,14 @@ nonisolated final class AccessibilityAuditTests: XCTestCase {
         let app = UITestApp.launch(appearance: appearance, seed: .empty)
         let tabBar = app.tabBars.firstMatch
         XCTAssertTrue(tabBar.waitForExistence(timeout: 10))
-        for tab in ["Home", "Backlog", "Search"] {
-            tabBar.buttons[tab].tap()
-            XCTAssertTrue(tabBar.buttons[tab].isSelected, "\(tab) should be selected")
-            if tab == "Search" {
+        for tab in [UITestApp.Tab.home, .backlog, .search] {
+            app.tab(tab).tap()
+            XCTAssertTrue(app.tab(tab).isSelected, "\(tab.label) should be selected")
+            if tab == .search {
                 waitForSearchField(app)
                 app.nudgeUp()
             }
-            try audit(app, "\(tab) (empty)", scrolled: tab == "Search")
+            try audit(app, "\(tab.label) (empty)", scrolled: tab == .search)
         }
     }
 
@@ -46,7 +50,7 @@ nonisolated final class AccessibilityAuditTests: XCTestCase {
         let tabBar = app.tabBars.firstMatch
         XCTAssertTrue(tabBar.waitForExistence(timeout: 10))
 
-        tabBar.buttons["Backlog"].tap()
+        app.tab(.backlog).tap()
         XCTAssertTrue(app.element("backlog.playing.119133").waitForExistence(timeout: 5))
         try audit(app, "Backlog")
 
@@ -56,7 +60,7 @@ nonisolated final class AccessibilityAuditTests: XCTestCase {
         XCTAssertTrue(app.buttons["collection.item.113112"].waitForExistence(timeout: 5))
         try audit(app, "Collection grid")
         app.buttons["collection.viewMenu"].tap()
-        app.buttons["Shelf"].firstMatch.tap()
+        app.buttons[UITestApp.label("Shelf", de: "Regal")].firstMatch.tap()
         XCTAssertTrue(app.buttons["collection.item.113112"].waitForExistence(timeout: 5))
         try audit(app, "Collection shelf")
         app.navigationBars.buttons.element(boundBy: 0).tap()
@@ -70,7 +74,7 @@ nonisolated final class AccessibilityAuditTests: XCTestCase {
         try audit(app, "Progress sheet")
         app.buttons["progress.done"].tap()
 
-        tabBar.buttons["Search"].tap()
+        app.tab(.search).tap()
         let field = waitForSearchField(app)
         field.tap()
         // Submit, so the keyboard and UIKit's in-field clear button (a system control with a small
@@ -144,7 +148,7 @@ nonisolated final class AccessibilityAuditTests: XCTestCase {
     private func auditBrowse(appearance: UITestApp.Appearance) throws {
         continueAfterFailure = false
         let app = UITestApp.launch(appearance: appearance, seed: .empty)
-        app.tabBars.firstMatch.buttons["Search"].tap()
+        app.tab(.search).tap()
         waitForSearchField(app)
         XCTAssertTrue(app.element("browse.screen").waitForExistence(timeout: 5))
         let genre = app.buttons["browse.genre.36"]
@@ -304,7 +308,11 @@ nonisolated final class AccessibilityAuditTests: XCTestCase {
     ///   a rail item behind the navigation bar), so element-less contrast findings are tolerated,
     ///   and on scrolled screens element-less Dynamic Type and clipping findings as well. Every
     ///   finding that names an element is still checked.
+    ///   With Reduce Transparency the tab bar's scroll-edge band is opaque and reaches
+    ///   `tabBarScrollEdgeOverhang` above the bar's frame, so that margin counts as "under the bar".
     /// Returning `true` ignores the issue.
+    private static let tabBarScrollEdgeOverhang: CGFloat = 16
+
     @MainActor
     private static func isKnownSystemIssue(_ issue: XCUIAccessibilityAuditIssue, in app: XCUIApplication, scrolled: Bool) -> Bool {
         guard let element = issue.element else {
@@ -318,8 +326,11 @@ nonisolated final class AccessibilityAuditTests: XCTestCase {
             let frame = element.frame
             let navigationBar = app.navigationBars.firstMatch
             if navigationBar.exists, frame.minY < navigationBar.frame.maxY { return true }
+            // The bottom scroll-edge effect starts above the tab bar's own frame; with Reduce
+            // Transparency it is an opaque band about 14 pt taller than the bar (M4, measured with
+            // Increase Contrast + Reduce Transparency on the Backlog status cards).
             let tabBar = app.tabBars.firstMatch
-            if tabBar.exists, frame.maxY > tabBar.frame.minY { return true }
+            if tabBar.exists, frame.maxY > tabBar.frame.minY - Self.tabBarScrollEdgeOverhang { return true }
         }
         return false
     }

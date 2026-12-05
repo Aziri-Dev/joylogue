@@ -38,7 +38,7 @@ nonisolated final class GameDetailExtrasUITests: XCTestCase {
     /// Search tab → "Hades" → the recorded detail.
     @MainActor
     static func openHadesDetail(_ app: XCUIApplication) {
-        app.tabBars.firstMatch.buttons["Search"].tap()
+        app.tab(.search).tap()
         let field = app.searchFields.firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 10))
         field.tap()

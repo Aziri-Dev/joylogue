@@ -1,6 +1,8 @@
 import XCTest
 
-/// Opt-in screenshot tour of every M1 screen and the M3 flows (for reviews and the milestone report). Runs only
+/// Opt-in screenshot tour of every M1, M2 and M3 screen plus the empty, error and offline states
+/// (for reviews and the milestone report); each shot also attaches the accessibility hierarchy.
+/// `TEST_RUNNER_UITEST_LANGUAGE=de` runs it in German (see `UITestApp`). Runs only
 /// when `SCREENSHOTS=1` reaches the test process:
 /// `TEST_RUNNER_SCREENSHOTS=1 xcodebuild … -only-testing:JoylogueUITests/ScreenshotTourTests test`
 /// Screenshots are kept as attachments in the result bundle
@@ -13,13 +15,164 @@ nonisolated final class ScreenshotTourTests: XCTestCase {
     @MainActor func testTourDark() { tour(prefix: "dark", appearance: .dark) }
     @MainActor func testTourLight() { tour(prefix: "light", appearance: .light) }
     @MainActor func testTourAX5() {
-        tour(prefix: "ax5", appearance: .dark, extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        tour(prefix: "ax5", appearance: .dark, extra: UITestApp.ax5Arguments)
     }
 
     @MainActor func testM3TourDark() { m3Tour(prefix: "m3-dark", appearance: .dark) }
     @MainActor func testM3TourLight() { m3Tour(prefix: "m3-light", appearance: .light) }
     @MainActor func testM3TourAX5() {
-        m3Tour(prefix: "m3-ax5", appearance: .dark, extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        m3Tour(prefix: "m3-ax5", appearance: .dark, extra: UITestApp.ax5Arguments)
+    }
+
+    @MainActor func testM2TourDark() { m2Tour(prefix: "m2-dark", appearance: .dark) }
+    @MainActor func testM2TourLight() { m2Tour(prefix: "m2-light", appearance: .light) }
+    @MainActor func testM2TourAX5() { m2Tour(prefix: "m2-ax5", appearance: .dark, extra: UITestApp.ax5Arguments) }
+
+    @MainActor func testStatesTourDark() { statesTour(prefix: "states-dark", appearance: .dark) }
+    @MainActor func testStatesTourAX5() { statesTour(prefix: "states-ax5", appearance: .dark, extra: UITestApp.ax5Arguments) }
+
+    /// M2: Home (Tonight's Pick, rails, Because you liked), a feed, Settings, Browse, a genre, the
+    /// platform list, the detail extras and the screenshot viewer, and every onboarding step.
+    @MainActor
+    private func m2Tour(prefix: String, appearance: UITestApp.Appearance, extra: [String] = []) {
+        let app = UITestApp.launch(appearance: appearance, seed: .demo, extraArguments: extra)
+        XCTAssertTrue(app.staticTexts["home.pick.title"].waitForExistence(timeout: 10))
+        snap(app, "\(prefix)-home")
+        app.dragUp(0.6)
+        snap(app, "\(prefix)-home-rails")
+        let recommendation = app.element("home.recommendation")
+        recommendation.scrollIntoView(in: app, maxSwipes: 10)
+        snap(app, "\(prefix)-home-recommendation")
+        app.dragUp(0.6)
+        snap(app, "\(prefix)-home-end")
+        app.swipeDown(); app.swipeDown(); app.swipeDown()
+        let seeAll = app.buttons["home.rail.upcoming.seeAll"]
+        seeAll.scrollIntoView(in: app)
+        seeAll.tap()
+        XCTAssertTrue(app.buttons["feed.row.408607"].waitForExistence(timeout: 5))
+        snap(app, "\(prefix)-feed")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+
+        app.swipeDown(); app.swipeDown(); app.swipeDown()
+        let settings = app.buttons["home.settings"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 5))
+        settings.tap()
+        XCTAssertTrue(app.buttons["settings.platform.pc"].waitForExistence(timeout: 5))
+        snap(app, "\(prefix)-settings")
+        app.dragUp(0.6)
+        snap(app, "\(prefix)-settings-middle")
+        let rate = app.buttons["settings.rate"]
+        rate.scrollIntoView(in: app, maxSwipes: 10)
+        app.dragUp(0.6)
+        snap(app, "\(prefix)-settings-end")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+
+        app.tab(.search).tap()
+        XCTAssertTrue(app.element("browse.screen").waitForExistence(timeout: 5))
+        sleep(1)
+        snap(app, "\(prefix)-browse")
+        let genre = app.buttons["browse.genre.12"]
+        genre.scrollIntoView(in: app, maxSwipes: 10)
+        snap(app, "\(prefix)-browse-genres")
+        genre.tap()
+        XCTAssertTrue(app.buttons["browse.row.1942"].waitForExistence(timeout: 5))
+        snap(app, "\(prefix)-browse-results")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.swipeDown(); app.swipeDown()
+        let allPlatforms = app.buttons["browse.allPlatforms"]
+        allPlatforms.scrollIntoView(in: app)
+        allPlatforms.tap()
+        XCTAssertTrue(app.buttons["browse.platform.playstation-5"].waitForExistence(timeout: 5))
+        snap(app, "\(prefix)-platforms")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.terminate()
+
+        let detail = UITestApp.launch(appearance: appearance, seed: .empty, extraArguments: extra)
+        GameDetailExtrasUITests.openHadesDetail(detail)
+        for section in ["detail.playtime", "detail.links", "detail.screenshots"] {
+            let element = detail.element(section)
+            element.scrollIntoView(in: detail, maxSwipes: 12)
+            snap(detail, "\(prefix)-\(section.replacingOccurrences(of: ".", with: "-"))")
+        }
+        detail.dragUp(0.6)
+        snap(detail, "\(prefix)-detail-end")
+        let screenshot = detail.buttons["detail.screenshot.0"]
+        screenshot.scrollIntoView(in: detail)
+        screenshot.tap()
+        XCTAssertTrue(detail.staticTexts["screenshots.position"].waitForExistence(timeout: 5))
+        snap(detail, "\(prefix)-screenshot-viewer")
+        detail.terminate()
+
+        let onboarding = UITestApp.launch(appearance: appearance, extraArguments: extra + ["-resetStore", "-onboarding"])
+        XCTAssertTrue(onboarding.buttons["onboarding.start"].waitForExistence(timeout: 10))
+        snap(onboarding, "\(prefix)-onboarding-welcome")
+        onboarding.buttons["onboarding.start"].tap()
+        XCTAssertTrue(onboarding.buttons["onboarding.platform.playstation"].waitForExistence(timeout: 5))
+        onboarding.buttons["onboarding.platform.playstation"].tap()
+        snap(onboarding, "\(prefix)-onboarding-platforms")
+        let next = onboarding.buttons["onboarding.continue"]
+        next.scrollIntoView(in: onboarding)
+        next.tap()
+        XCTAssertTrue(onboarding.buttons["onboarding.startingPoint.113112"].waitForExistence(timeout: 5))
+        snap(onboarding, "\(prefix)-onboarding-first-game")
+        onboarding.buttons["onboarding.startingPoint.113112"].tap()
+        XCTAssertTrue(onboarding.element("rating.control").waitForExistence(timeout: 5))
+        snap(onboarding, "\(prefix)-onboarding-rating")
+        onboarding.terminate()
+        UITestApp.launch(extraArguments: ["-resetStore"]).terminate()
+    }
+
+    /// Empty, error and offline states: Home, Backlog and a collection with nothing saved, and the
+    /// offline Home, search, detail and link import.
+    @MainActor
+    private func statesTour(prefix: String, appearance: UITestApp.Appearance, extra: [String] = []) {
+        let app = UITestApp.launch(appearance: appearance, seed: .empty, extraArguments: extra)
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 10))
+        sleep(1)
+        snap(app, "\(prefix)-home-empty")
+        app.dragUp(0.6)
+        snap(app, "\(prefix)-home-empty-end")
+        app.tab(.backlog).tap()
+        sleep(1)
+        snap(app, "\(prefix)-backlog-empty")
+        app.dragUp(0.6)
+        snap(app, "\(prefix)-backlog-empty-end")
+        let completed = app.buttons["backlog.status.completed"]
+        completed.scrollIntoView(in: app)
+        if completed.exists {
+            completed.tap()
+            XCTAssertTrue(app.element("collection.emptyState").waitForExistence(timeout: 5))
+            snap(app, "\(prefix)-collection-empty")
+            app.navigationBars.buttons.element(boundBy: 0).tap()
+        }
+        // "No games found" can't be reached here: the search fixture answers every query. Its
+        // previews (SearchView "Empty") cover it.
+        app.terminate()
+
+        let offline = UITestApp.launch(appearance: appearance, seed: .demo, extraArguments: extra + ["-simulateOffline"])
+        XCTAssertTrue(offline.tabBars.firstMatch.waitForExistence(timeout: 10))
+        sleep(1)
+        snap(offline, "\(prefix)-offline-home")
+        offline.dragUp(0.6)
+        snap(offline, "\(prefix)-offline-home-rails")
+        offline.tab(.search).tap()
+        let offlineField = offline.searchFields.firstMatch
+        XCTAssertTrue(offlineField.waitForExistence(timeout: 5))
+        offlineField.tap()
+        offlineField.typeText("Hades\n")
+        XCTAssertTrue(offline.buttons["stateView.retry"].waitForExistence(timeout: 5))
+        snap(offline, "\(prefix)-offline-search")
+        offline.tab(.backlog).tap()
+        XCTAssertTrue(offline.buttons["backlog.playing.1877"].waitForExistence(timeout: 5))
+        offline.buttons["backlog.playing.1877"].tap()
+        XCTAssertTrue(offline.buttons["detail.statusMenu"].waitForExistence(timeout: 5))
+        sleep(1)
+        snap(offline, "\(prefix)-offline-detail")
+        offline.tab(.home).tap()
+        LinkImportUITests.openLinkImport(offline)
+        LinkImportUITests.submit(LinkImportUITests.youTubeLink, in: offline)
+        sleep(2)
+        snap(offline, "\(prefix)-offline-link-import")
     }
 
     /// M3: link import (form, match, candidates), the badge reveal and gallery, and a deep link.
@@ -56,7 +209,7 @@ nonisolated final class ScreenshotTourTests: XCTestCase {
         let app = UITestApp.launch(seed: .demo, extraArguments: ["-simulateOffline"])
         let tabBar = app.tabBars.firstMatch
         XCTAssertTrue(tabBar.waitForExistence(timeout: 10))
-        tabBar.buttons["Search"].tap()
+        app.tab(.search).tap()
         let field = app.searchFields.firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         field.tap()
@@ -64,7 +217,7 @@ nonisolated final class ScreenshotTourTests: XCTestCase {
         XCTAssertTrue(app.buttons["stateView.retry"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.element("root.offlineBanner").exists)
         snap(app, "offline-search")
-        tabBar.buttons["Backlog"].tap()
+        app.tab(.backlog).tap()
         XCTAssertTrue(app.element("backlog.playing.119133").waitForExistence(timeout: 5))
         snap(app, "offline-backlog")
         app.buttons["backlog.playing.1877"].tap()
@@ -83,7 +236,7 @@ nonisolated final class ScreenshotTourTests: XCTestCase {
         if skip.waitForExistence(timeout: 5) { skip.tap() }
         let tabBar = app.tabBars.firstMatch
         XCTAssertTrue(tabBar.waitForExistence(timeout: 10))
-        tabBar.buttons["Search"].tap()
+        app.tab(.search).tap()
         let field = app.searchFields.firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         field.tap()
@@ -99,7 +252,7 @@ nonisolated final class ScreenshotTourTests: XCTestCase {
         snap(app, "live-detail")
         app.element("detail.progress").scrollIntoView(in: app)
         snap(app, "live-detail-sections")
-        tabBar.buttons["Backlog"].tap()
+        app.tab(.backlog).tap()
         sleep(2)
         snap(app, "live-backlog")
         app.terminate()
@@ -116,7 +269,7 @@ nonisolated final class ScreenshotTourTests: XCTestCase {
         let tabBar = app.tabBars.firstMatch
         XCTAssertTrue(tabBar.waitForExistence(timeout: 10))
 
-        tabBar.buttons["Backlog"].tap()
+        app.tab(.backlog).tap()
         XCTAssertTrue(app.element("backlog.playing.119133").waitForExistence(timeout: 5))
         snap(app, "\(prefix)-backlog")
         app.swipeUp()
@@ -128,11 +281,11 @@ nonisolated final class ScreenshotTourTests: XCTestCase {
         XCTAssertTrue(app.buttons["collection.item.113112"].waitForExistence(timeout: 5))
         snap(app, "\(prefix)-collection-grid")
         app.buttons["collection.viewMenu"].tap()
-        app.buttons["Shelf"].firstMatch.tap()
+        app.buttons[UITestApp.label("Shelf", de: "Regal")].firstMatch.tap()
         snap(app, "\(prefix)-collection-shelf")
         app.navigationBars.buttons.element(boundBy: 0).tap()
 
-        tabBar.buttons["Search"].tap()
+        app.tab(.search).tap()
         let field = app.searchFields.firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         field.tap()
@@ -165,11 +318,18 @@ nonisolated final class ScreenshotTourTests: XCTestCase {
         UITestApp.launch(extraArguments: ["-resetStore"]).terminate()
     }
 
+    /// A screenshot plus the accessibility hierarchy (`<name>.txt`, for the VoiceOver review).
+    /// German runs (`UITEST_LANGUAGE=de`) prefix the names with "de-".
     @MainActor
     private func snap(_ app: XCUIApplication, _ name: String) {
+        let name = UITestApp.isGerman ? "de-\(name)" : name
         let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.name = name
         attachment.lifetime = .keepAlways
         add(attachment)
+        let hierarchy = XCTAttachment(string: app.debugDescription)
+        hierarchy.name = "\(name).txt"
+        hierarchy.lifetime = .keepAlways
+        add(hierarchy)
     }
 }

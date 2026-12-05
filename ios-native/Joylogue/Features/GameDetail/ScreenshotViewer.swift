@@ -34,7 +34,7 @@ struct ScreenshotViewer: View {
         .background(JLColor.background)
         .safeAreaInset(edge: .top) { topBar }
         .safeAreaInset(edge: .bottom) { pager }
-        .animation(reduceMotion ? nil : .snappy(duration: 0.25), value: selection)
+        .animation(reduceMotion ? nil : JLMotion.quick, value: selection)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(A11yID.ScreenshotViewer.screen)
     }
@@ -153,7 +153,7 @@ private struct ZoomableScreenshot: View {
 
     private func setScale(_ value: CGFloat, animated: Bool = true) {
         let clamped = min(max(value, Self.range.lowerBound), Self.range.upperBound)
-        withAnimation(animated && !reduceMotion ? .snappy(duration: 0.25) : nil) {
+        withAnimation(animated && !reduceMotion ? JLMotion.quick : nil) {
             scale = clamped
             committedScale = clamped
             if clamped == 1 { resetOffset() }
