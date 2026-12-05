@@ -18,14 +18,30 @@ protocol GameDetailViewModel: AnyObject, Observable {
     var state: LoadState<GameDetailScreen> { get }
     var isSaving: Bool { get }
     var haptic: HapticEvent? { get }
+    /// The rendered game card for `ShareLink` (`nil` until rendered).
+    var shareCard: ShareCard? { get }
 
     func load() async
+    /// Renders `shareCard` for the current game and entry (the view calls it when `shareKey` changes).
+    func prepareShareCard() async
     /// Keeps the entry in sync after the progress/rating sheets write. Runs until cancelled.
     func observeLibrary() async
     func save() async
     func setStatus(_ status: BacklogStatus) async
     /// Returns `true` when the game was removed (the screen then closes).
     func remove() async -> Bool
+}
+
+/// What the game card depends on: re-rendered when the status, rating or source changes.
+struct GameShareKey: Hashable {
+    var gameID: Int
+    var entry: BacklogEntry?
+}
+
+extension GameDetailViewModel {
+    var shareKey: GameShareKey? {
+        state.value.map { GameShareKey(gameID: $0.detail.game.id, entry: $0.entry) }
+    }
 }
 
 @MainActor
@@ -36,8 +52,10 @@ final class GameDetailViewModelImpl: GameDetailViewModel {
     private(set) var state: LoadState<GameDetailScreen> = .loading
     private(set) var isSaving = false
     private(set) var haptic: HapticEvent?
+    private(set) var shareCard: ShareCard?
 
     @ObservationIgnored private let catalog: any GameCatalogRepository
+    @ObservationIgnored private let shareCards: ShareCardRenderer?
     @ObservationIgnored private let library: any LibraryRepository
     @ObservationIgnored private let toasts: ToastCenter
     /// Where the game was found (link import); saved with it.
@@ -49,8 +67,10 @@ final class GameDetailViewModelImpl: GameDetailViewModel {
         sourceURL: URL? = nil,
         catalog: any GameCatalogRepository,
         library: any LibraryRepository,
-        toasts: ToastCenter
+        toasts: ToastCenter,
+        shareCards: ShareCardRenderer? = nil
     ) {
+        self.shareCards = shareCards
         self.gameID = gameID
         self.preview = preview
         self.sourceURL = sourceURL
@@ -75,6 +95,13 @@ final class GameDetailViewModelImpl: GameDetailViewModel {
                 state = .failed(UserFacingError(error))
             }
         }
+    }
+
+    func prepareShareCard() async {
+        guard let shareCards, let screen = state.value else { return }
+        let card = await shareCards.gameCard(game: screen.detail.game, entry: screen.entry)
+        guard !Task.isCancelled else { return }
+        shareCard = card
     }
 
     func observeLibrary() async {
@@ -154,12 +181,18 @@ final class GameDetailViewModelPreview: GameDetailViewModel {
     var state: LoadState<GameDetailScreen>
     var isSaving = false
     var haptic: HapticEvent?
+    var shareCard: ShareCard?
 
     init(state: LoadState<GameDetailScreen>, preview: Game? = PreviewFixtures.hades) {
         self.gameID = preview?.id ?? 0
         self.preview = preview
         self.state = state
+        if let game = state.value?.detail.game {
+            shareCard = .preview(title: game.name, link: DeepLink.game(id: game.id).url)
+        }
     }
+
+    func prepareShareCard() async {}
 
     /// Hades in the backlog: playing, 51 %, rated 4.5, saved from YouTube.
     static var saved: GameDetailViewModelPreview {

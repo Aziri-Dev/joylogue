@@ -495,6 +495,51 @@
       "en": "The game you add keeps this link.",
       "de": "Das Spiel, das du hinzufügst, behält diesen Link.",
       "comment": "Search banner after link import fell back to search."
+    },
+    "%@ is on my Joylogue backlog. %@": {
+      "en": "%1$@ is on my Joylogue backlog. %2$@",
+      "de": "%1$@ ist in meinem Joylogue-Backlog. %2$@",
+      "comment": "Text shared with a game card: game name, then the joylogue-swift:// link."
+    },
+    "%@ on Joylogue: %@": {
+      "en": "%1$@ on Joylogue: %2$@",
+      "de": "%1$@ auf Joylogue: %2$@",
+      "comment": "Text shared with a list card: list name (e.g. Playing now), then the joylogue-swift:// link."
+    },
+    "Share": {
+      "en": "Share",
+      "de": "Teilen",
+      "comment": "Settings section header for sharing list cards."
+    },
+    "Share %@": {
+      "en": "Share %@",
+      "de": "%@ teilen",
+      "comment": "Settings row that shares a list card; %@ is the list name, e.g. Top rated."
+    },
+    "Share game card": {
+      "en": "Share game card",
+      "de": "Spielkarte teilen",
+      "comment": "Accessibility label of the share button on game detail."
+    },
+    "Share list card": {
+      "en": "Share list card",
+      "de": "Listenkarte teilen",
+      "comment": "Accessibility label of the share button on a status list."
+    },
+    "Shares an image of the list with a link that opens it in Joylogue.": {
+      "en": "Shares an image of the list with a link that opens it in Joylogue.",
+      "de": "Teilt ein Bild der Liste mit einem Link, der sie in Joylogue öffnet.",
+      "comment": "Settings footer of the Share section."
+    },
+    "Start playing or rate a game to share your lists.": {
+      "en": "Start playing or rate a game to share your lists.",
+      "de": "Spiele oder bewerte ein Spiel, um deine Listen zu teilen.",
+      "comment": "Settings Share section when no list has games."
+    },
+    "Top rated": {
+      "en": "Top rated",
+      "de": "Am besten bewertet",
+      "comment": "Share list of the highest-rated games."
     }
   }
 }

@@ -77,7 +77,8 @@ struct ScreenFactory {
                     sourceURL: sourceURL,
                     catalog: dependencies.catalog,
                     library: dependencies.library,
-                    toasts: dependencies.toasts
+                    toasts: dependencies.toasts,
+                    shareCards: dependencies.shareCards
                 ),
                 namespace: namespace,
                 onOpenProgress: { router.present(.progress(gameID: $0)) },
@@ -86,7 +87,7 @@ struct ScreenFactory {
             )
         case .collection(let status):
             StatusCollectionView(
-                viewModel: StatusCollectionViewModelImpl(status: status, library: dependencies.library, toasts: dependencies.toasts),
+                viewModel: StatusCollectionViewModelImpl(status: status, library: dependencies.library, toasts: dependencies.toasts, shareCards: dependencies.shareCards),
                 namespace: namespace,
                 onOpenGame: { game in router.push(.game(id: game.id, preview: game)) }
             )
@@ -126,7 +127,8 @@ struct ScreenFactory {
                     preferences: dependencies.preferences,
                     library: dependencies.library,
                     appearance: dependencies.appearance,
-                    toasts: dependencies.toasts
+                    toasts: dependencies.toasts,
+                    shareCards: dependencies.shareCards
                 )
             )
         }

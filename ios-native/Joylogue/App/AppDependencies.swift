@@ -23,6 +23,7 @@ final class AppDependencies {
     let toasts: ToastCenter
     let appearance: AppAppearance
     let ratingManager: RatingManager
+    let shareCards: ShareCardRenderer
 
     init(
         launchArguments: LaunchArguments,
@@ -48,6 +49,7 @@ final class AppDependencies {
         self.networkMonitor = networkMonitor
         self.toasts = toasts
         self.ratingManager = ratingManager
+        shareCards = ShareCardRenderer(imagePipeline: launchArguments.usesStubNetwork || launchArguments.simulatesOffline ? .disabled : .default)
         let override = launchArguments.appearance.flatMap { AppearancePreference(rawValue: $0.rawValue) }
         appearance = AppAppearance(preference: preferences.appearance, override: override)
     }

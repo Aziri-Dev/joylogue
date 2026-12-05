@@ -33,6 +33,7 @@ struct StatusCollectionView<ViewModel: StatusCollectionViewModel>: View {
             .environment(\.editMode, $editMode)
             .task { await viewModel.load() }
             .task { await viewModel.observeLibrary() }
+            .task(id: viewModel.state.value?.visible) { await viewModel.prepareShareCard() }
             .hapticFeedback(viewModel.haptic)
             .onChange(of: viewModel.state.value?.total ?? 0) { _, total in
                 if total == 0 { editMode = .inactive }
@@ -173,6 +174,12 @@ struct StatusCollectionView<ViewModel: StatusCollectionViewModel>: View {
 
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
+        if let card = viewModel.shareCard, editMode != .active {
+            ToolbarItem(placement: .topBarTrailing) {
+                ShareCardLink(card: card, label: "Share list card")
+                    .accessibilityIdentifier(A11yID.Collection.shareButton)
+            }
+        }
         ToolbarItemGroup(placement: .topBarTrailing) {
             Menu {
                 Picker(selection: $viewModel.layout) {

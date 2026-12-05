@@ -42,6 +42,7 @@ struct SettingsView<ViewModel: SettingsViewModel>: View {
             } header: {
                 header("Support")
             }
+            shareSection
             Section {
                 row("Show tips again", systemImage: "lightbulb", id: A11yID.Settings.showTips) { viewModel.showTipsAgain() }
                 Button(role: .destructive) {
@@ -91,7 +92,48 @@ struct SettingsView<ViewModel: SettingsViewModel>: View {
                 Alert(title: Text("Settings unavailable"), message: Text("Open your device settings to change Joylogue’s language."))
             }
         }
+        .task { await viewModel.prepareShareCards() }
         .accessibilityIdentifier(A11yID.Settings.screen)
+    }
+
+    /// "Share Playing now" and "Share Top rated" as list cards; lists without games are left out.
+    private var shareSection: some View {
+        Section {
+            ForEach(ShareList.settingsLists) { list in
+                if let card = viewModel.shareCards[list] {
+                    ShareLink(
+                        item: card,
+                        subject: Text(verbatim: card.title),
+                        message: Text(verbatim: card.message),
+                        preview: SharePreview(Text(verbatim: card.title), image: card.previewImage)
+                    ) {
+                        HStack {
+                            rowLabel("Share \(String(localized: list.title))", systemImage: list.systemImage, color: JLColor.textPrimary)
+                            Image(systemName: "square.and.arrow.up")
+                                .font(JLFont.caption)
+                                .foregroundStyle(JLColor.textSecondary)
+                                .accessibilityHidden(true)
+                        }
+                    }
+                    .buttonStyle(.plain)
+                    .listRowBackground(JLColor.surface)
+                    .accessibilityHint(Text("Opens the system share sheet"))
+                    .accessibilityIdentifier(A11yID.Settings.share(list))
+                }
+            }
+            if viewModel.shareCards.isEmpty {
+                Text("Start playing or rate a game to share your lists.")
+                    .font(JLFont.callout)
+                    .jlSecondaryText()
+                    .listRowBackground(JLColor.surface)
+            }
+        } header: {
+            header("Share")
+        } footer: {
+            Text("Shares an image of the list with a link that opens it in Joylogue.")
+                .font(JLFont.caption)
+                .jlSecondaryText()
+        }
     }
 
     private var platformsSection: some View {

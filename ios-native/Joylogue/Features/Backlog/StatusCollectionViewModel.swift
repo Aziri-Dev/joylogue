@@ -18,15 +18,22 @@ protocol StatusCollectionViewModel: AnyObject, Observable {
     var filters: CollectionFilters { get set }
     var layout: CollectionLayout { get set }
     var haptic: HapticEvent? { get }
+    /// The list card for this status (`nil` for "All games", an empty list or until rendered).
+    var shareCard: ShareCard? { get }
 
     func load() async
     func observeLibrary() async
+    /// Renders `shareCard` from the games on screen (called when they change).
+    func prepareShareCard() async
     func remove(gameID: Int) async
     func setStatus(_ status: BacklogStatus, gameID: Int) async
 }
 
 extension StatusCollectionViewModel {
     var title: LocalizedStringResource { status?.label ?? "All games" }
+
+    /// The list a status collection shares ("Playing now" for Playing).
+    var shareList: ShareList? { status.map(ShareList.init(collection:)) }
 }
 
 @MainActor
@@ -37,15 +44,25 @@ final class StatusCollectionViewModelImpl: StatusCollectionViewModel {
     var filters = CollectionFilters()
     var layout = CollectionLayout.grid
     private(set) var haptic: HapticEvent?
+    private(set) var shareCard: ShareCard?
     private var entries: LoadState<[BacklogEntry]> = .loading
 
     @ObservationIgnored private let library: any LibraryRepository
     @ObservationIgnored private let toasts: ToastCenter
+    @ObservationIgnored private let shareCards: ShareCardRenderer?
 
-    init(status: BacklogStatus?, library: any LibraryRepository, toasts: ToastCenter) {
+    init(status: BacklogStatus?, library: any LibraryRepository, toasts: ToastCenter, shareCards: ShareCardRenderer? = nil) {
         self.status = status
         self.library = library
         self.toasts = toasts
+        self.shareCards = shareCards
+    }
+
+    func prepareShareCard() async {
+        guard let shareCards, let list = shareList else { return }
+        let card = await shareCards.listCard(list, entries: state.value?.visible ?? [])
+        guard !Task.isCancelled else { return }
+        shareCard = card
     }
 
     var state: LoadState<CollectionContent> {
@@ -108,12 +125,19 @@ final class StatusCollectionViewModelPreview: StatusCollectionViewModel {
     var filters = CollectionFilters()
     var layout: CollectionLayout
     var haptic: HapticEvent?
+    var shareCard: ShareCard?
 
     init(status: BacklogStatus?, state: LoadState<CollectionContent>, layout: CollectionLayout = .grid) {
         self.status = status
         self.state = state
         self.layout = layout
+        if let status, state.value?.visible.isEmpty == false {
+            let list = ShareList(collection: status)
+            shareCard = .preview(title: String(localized: list.title), link: list.deepLink.url)
+        }
     }
+
+    func prepareShareCard() async {}
 
     static func demo(_ status: BacklogStatus?, layout: CollectionLayout = .grid) -> StatusCollectionViewModelPreview {
         let entries = PreviewFixtures.demoBacklog().filter { status == nil || $0.status == status }

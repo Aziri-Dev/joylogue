@@ -14,11 +14,15 @@ protocol SettingsViewModel: AnyObject, Observable {
     var feedbackURL: URL { get }
     var isResetting: Bool { get }
     var haptic: HapticEvent? { get }
+    /// Rendered list cards ("Playing now", "Top rated"); a list without games has none.
+    var shareCards: [ShareList: ShareCard] { get }
 
     func toggle(_ platform: PlatformPreference)
     func setAppearance(_ appearance: AppearancePreference)
     func showTipsAgain()
     /// Replaces the library with the 12-game demo backlog and resets the Home state.
+    /// Renders `shareCards` from the backlog.
+    func prepareShareCards() async
     func resetDemoData() async
 }
 
@@ -31,6 +35,7 @@ final class SettingsViewModelImpl: SettingsViewModel {
     private(set) var appearance: AppearancePreference
     private(set) var isResetting = false
     private(set) var haptic: HapticEvent?
+    private(set) var shareCards: [ShareList: ShareCard] = [:]
     let version: String
     let languageName: String
     let feedbackURL: URL
@@ -40,12 +45,14 @@ final class SettingsViewModelImpl: SettingsViewModel {
     @ObservationIgnored private let appAppearance: AppAppearance
     @ObservationIgnored private let toasts: ToastCenter
     @ObservationIgnored private let now: () -> Date
+    @ObservationIgnored private let renderer: ShareCardRenderer?
 
     init(
         preferences: any PreferencesRepository,
         library: any LibraryRepository,
         appearance: AppAppearance,
         toasts: ToastCenter,
+        shareCards: ShareCardRenderer? = nil,
         version: String = RatingManager.bundleVersion,
         device: DeviceInfo = .current,
         locale: Locale = .current,
@@ -55,6 +62,7 @@ final class SettingsViewModelImpl: SettingsViewModel {
         self.library = library
         self.appAppearance = appearance
         self.toasts = toasts
+        self.renderer = shareCards
         self.now = now
         self.version = version
         selectedPlatforms = Set(preferences.selectedPlatforms)
@@ -101,6 +109,16 @@ final class SettingsViewModelImpl: SettingsViewModel {
         toasts.show("Tips will show again the next time you open Joylogue.")
     }
 
+    func prepareShareCards() async {
+        guard let renderer, let entries = try? await library.entries() else { return }
+        var cards: [ShareList: ShareCard] = [:]
+        for list in ShareList.settingsLists {
+            if let card = await renderer.listCard(list, entries: entries) { cards[list] = card }
+        }
+        guard !Task.isCancelled else { return }
+        shareCards = cards
+    }
+
     func resetDemoData() async {
         guard !isResetting else { return }
         isResetting = true
@@ -111,6 +129,7 @@ final class SettingsViewModelImpl: SettingsViewModel {
             preferences.gettingStarted = GettingStartedProgress()
             haptic = HapticEvent(.success)
             toasts.show("Demo data restored")
+            await prepareShareCards()
         } catch {
             haptic = HapticEvent(.failure)
             toasts.show("Unable to reset demo data", style: .failure)
@@ -128,6 +147,9 @@ final class SettingsViewModelPreview: SettingsViewModel {
     var feedbackURL = URL(string: "mailto:support@joylogue.app")!
     var isResetting = false
     var haptic: HapticEvent?
+    var shareCards: [ShareList: ShareCard] = Dictionary(uniqueKeysWithValues: ShareList.settingsLists.map { list in
+        (list, ShareCard.preview(title: String(localized: list.title), link: list.deepLink.url))
+    })
 
     init(selectedPlatforms: Set<PlatformPreference> = [.playstation, .pc], appearance: AppearancePreference = .dark) {
         self.selectedPlatforms = selectedPlatforms
@@ -138,6 +160,7 @@ final class SettingsViewModelPreview: SettingsViewModel {
         if selectedPlatforms.contains(platform) { selectedPlatforms.remove(platform) } else { selectedPlatforms.insert(platform) }
     }
     func setAppearance(_ appearance: AppearancePreference) { self.appearance = appearance }
+    func prepareShareCards() async {}
     func showTipsAgain() {}
     func resetDemoData() async {}
 }

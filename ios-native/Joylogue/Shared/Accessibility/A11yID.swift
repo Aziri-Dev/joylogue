@@ -51,6 +51,7 @@ enum A11yID {
         static let filterMenu = "collection.filterMenu"
         static let sortMenu = "collection.sortMenu"
         static let editButton = "collection.edit"
+        static let shareButton = "collection.share"
         static let emptyState = "collection.emptyState"
         static func item(_ gameID: Int) -> String { "collection.item.\(gameID)" }
         static func delete(_ gameID: Int) -> String { "collection.item.\(gameID).delete" }
@@ -84,6 +85,7 @@ enum A11yID {
         static let screenshots = "detail.screenshots"
         static func screenshot(_ index: Int) -> String { "detail.screenshot.\(index)" }
         static let trailer = "detail.trailer"
+        static let shareButton = "detail.share"
     }
 
     enum AddGame {
@@ -161,6 +163,7 @@ enum A11yID {
         static let reset = "settings.reset"
         static let confirmReset = "settings.reset.confirm"
         static let version = "settings.version"
+        static func share(_ list: ShareList) -> String { "settings.share.\(list.id)" }
         static func platform(_ preference: PlatformPreference) -> String { "settings.platform.\(preference.rawValue)" }
         static func appearance(_ appearance: AppearancePreference) -> String { "settings.appearance.\(appearance.rawValue)" }
     }

@@ -157,6 +157,24 @@
         }
       }
     },
+    "%@ is on my Joylogue backlog. %@" : {
+      "comment" : "Text shared with a game card: game name, then the joylogue-swift:// link.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ ist in meinem Joylogue-Backlog. %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ is on my Joylogue backlog. %2$@"
+          }
+        }
+      }
+    },
     "%@ of 5 stars, %@" : {
       "comment" : "Accessibility value of the rating control: rating, then its label (e.g. 3.5 of 5 stars, Great).",
       "extractionState" : "manual",
@@ -171,6 +189,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ of 5 stars, %2$@"
+          }
+        }
+      }
+    },
+    "%@ on Joylogue: %@" : {
+      "comment" : "Text shared with a list card: list name (e.g. Playing now), then the joylogue-swift:// link.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ auf Joylogue: %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ on Joylogue: %2$@"
           }
         }
       }
@@ -8735,6 +8771,42 @@
         }
       }
     },
+    "Share" : {
+      "comment" : "Settings section header for sharing list cards.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teilen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share"
+          }
+        }
+      }
+    },
+    "Share %@" : {
+      "comment" : "Settings row that shares a list card; %@ is the list name, e.g. Top rated.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ teilen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share %@"
+          }
+        }
+      }
+    },
     "Share %@ badge" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8786,6 +8858,42 @@
         }
       }
     },
+    "Share game card" : {
+      "comment" : "Accessibility label of the share button on game detail.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spielkarte teilen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share game card"
+          }
+        }
+      }
+    },
+    "Share list card" : {
+      "comment" : "Accessibility label of the share button on a status list.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listenkarte teilen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share list card"
+          }
+        }
+      }
+    },
     "Share your backlog" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8833,6 +8941,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Shared order"
+          }
+        }
+      }
+    },
+    "Shares an image of the list with a link that opens it in Joylogue." : {
+      "comment" : "Settings footer of the Share section.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teilt ein Bild der Liste mit einem Link, der sie in Joylogue öffnet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shares an image of the list with a link that opens it in Joylogue."
           }
         }
       }
@@ -9229,6 +9355,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Start playing a game from your backlog."
+          }
+        }
+      }
+    },
+    "Start playing or rate a game to share your lists." : {
+      "comment" : "Settings Share section when no list has games.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spiele oder bewerte ein Spiel, um deine Listen zu teilen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start playing or rate a game to share your lists."
           }
         }
       }
@@ -9783,6 +9927,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Too many requests"
+          }
+        }
+      }
+    },
+    "Top rated" : {
+      "comment" : "Share list of the highest-rated games.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Am besten bewertet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Top rated"
           }
         }
       }

@@ -38,6 +38,7 @@ struct GameDetailView<ViewModel: GameDetailViewModel>: View {
             .jlZoomDestination(id: viewModel.gameID, in: namespace)
             .task { await viewModel.load() }
             .task { await viewModel.observeLibrary() }
+            .task(id: viewModel.shareKey) { await viewModel.prepareShareCard() }
             .hapticFeedback(viewModel.haptic)
             .accessibilityIdentifier(A11yID.GameDetail.screen)
     }
@@ -171,6 +172,12 @@ struct GameDetailView<ViewModel: GameDetailViewModel>: View {
 
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
+        if let card = viewModel.shareCard {
+            ToolbarItem(placement: .topBarTrailing) {
+                ShareCardLink(card: card, label: "Share game card")
+                    .accessibilityIdentifier(A11yID.GameDetail.shareButton)
+            }
+        }
         if let entry = viewModel.state.value?.entry {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
