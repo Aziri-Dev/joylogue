@@ -182,4 +182,5 @@ kill -INT $REC
 ```
 
 The video covers steps 1, 2, 3, 5, the AX5 Home and German; VoiceOver, Reduce Motion and the
-terminal parts are narrated live.
+terminal parts are narrated live. The M4 rehearsal recording (iPhone 17 Pro, iOS 27.2, live
+proxy, about 4 minutes) is at `~/Movies/joylogue-demo-backup.mp4`, outside the repository.
