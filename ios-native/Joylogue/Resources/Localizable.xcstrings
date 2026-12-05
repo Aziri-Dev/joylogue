@@ -263,6 +263,24 @@
         }
       }
     },
+    "%@ · Goal: %lld" : {
+      "comment" : "Badge tier row: tier name and the count needed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · Ziel: %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · Goal: %2$lld"
+          }
+        }
+      }
+    },
     "%@, %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -536,6 +554,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld of %2$lld completed"
+          }
+        }
+      }
+    },
+    "%lld of %lld earned" : {
+      "comment" : "Badge gallery header.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld von %2$lld verdient"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld of %2$lld earned"
           }
         }
       }
@@ -1504,6 +1540,42 @@
         }
       }
     },
+    "Badge unlocked" : {
+      "comment" : "Badge reveal eyebrow.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abzeichen freigeschaltet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Badge unlocked"
+          }
+        }
+      }
+    },
+    "Badge unlocked: %@" : {
+      "comment" : "VoiceOver announcement when a badge is revealed; %@ is the badge title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abzeichen freigeschaltet: %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Badge unlocked: %@"
+          }
+        }
+      }
+    },
     "Badges" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1636,6 +1708,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Both rated"
+          }
+        }
+      }
+    },
+    "Bronze" : {
+      "comment" : "Badge tier.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bronze"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bronze"
           }
         }
       }
@@ -2910,6 +3000,24 @@
         }
       }
     },
+    "Earned %@" : {
+      "comment" : "Badge tier row: date it was earned.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verdient am %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earned %@"
+          }
+        }
+      }
+    },
     "Email unavailable" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3781,6 +3889,24 @@
         }
       }
     },
+    "Gold" : {
+      "comment" : "Badge tier.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gold"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gold"
+          }
+        }
+      }
+    },
     "Good" : {
       "comment" : "Rating label for 2.5 to 3 stars.",
       "extractionState" : "manual",
@@ -4637,6 +4763,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Loading more games"
+          }
+        }
+      }
+    },
+    "Locked" : {
+      "comment" : "Badge not earned yet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesperrt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Locked"
           }
         }
       }
@@ -8225,6 +8369,24 @@
         }
       }
     },
+    "Save, play and rate games to earn badges." : {
+      "comment" : "Badge gallery empty state.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speichere, spiele und bewerte Spiele, um Abzeichen zu verdienen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save, play and rate games to earn badges."
+          }
+        }
+      }
+    },
     "Saved %lld weeks ago" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8584,6 +8746,24 @@
         }
       }
     },
+    "See all badges" : {
+      "comment" : "Badge reveal: open the gallery.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Abzeichen ansehen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See all badges"
+          }
+        }
+      }
+    },
     "See every shared game, rating, status, and progress comparison." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8820,6 +9000,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Share %@ badge"
+          }
+        }
+      }
+    },
+    "Share a game or list card for the first time." : {
+      "comment" : "Spread the Word badge description.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teile zum ersten Mal eine Spiel- oder Listenkarte."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share a game or list card for the first time."
           }
         }
       }
@@ -9083,6 +9281,24 @@
         }
       }
     },
+    "Shows the badge's tiers and progress" : {
+      "comment" : "Accessibility hint of a badge row.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigt die Stufen und den Fortschritt des Abzeichens"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows the badge's tiers and progress"
+          }
+        }
+      }
+    },
     "Shows this game to confirm it" : {
       "comment" : "Accessibility hint for a candidate on link import.",
       "extractionState" : "manual",
@@ -9132,6 +9348,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Shuffle to cycle through your Want to play games."
+          }
+        }
+      }
+    },
+    "Silver" : {
+      "comment" : "Badge tier.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Silber"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Silver"
           }
         }
       }
@@ -9287,6 +9521,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Spanish"
+          }
+        }
+      }
+    },
+    "Spread the Word" : {
+      "comment" : "Badge for the first shared card (replaces Passed It On).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weitersagen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spread the Word"
           }
         }
       }

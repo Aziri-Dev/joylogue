@@ -24,6 +24,7 @@ final class AppDependencies {
     let appearance: AppAppearance
     let ratingManager: RatingManager
     let shareCards: ShareCardRenderer
+    let badges: BadgeCenter
 
     init(
         launchArguments: LaunchArguments,
@@ -49,6 +50,11 @@ final class AppDependencies {
         self.networkMonitor = networkMonitor
         self.toasts = toasts
         self.ratingManager = ratingManager
+        badges = BadgeCenter(
+            library: library,
+            preferences: preferences,
+            revealsEnabled: !launchArguments.isUITesting || launchArguments.showsBadgeRevealsInUITests
+        )
         shareCards = ShareCardRenderer(imagePipeline: launchArguments.usesStubNetwork || launchArguments.simulatesOffline ? .disabled : .default)
         let override = launchArguments.appearance.flatMap { AppearancePreference(rawValue: $0.rawValue) }
         appearance = AppAppearance(preference: preferences.appearance, override: override)
@@ -79,6 +85,12 @@ final class AppDependencies {
             : .standard
         let preferences = UserDefaultsPreferencesRepository(defaults: defaults)
         if launchArguments.resetsStore { preferences.reset() }
+        // Badges describe the library: a fresh or replaced library starts without them (the
+        // UI-test preferences suite outlives each run's in-memory store).
+        if launchArguments.usesInMemoryStore || launchArguments.seed != nil {
+            preferences.badgeUnlocks = [:]
+            preferences.shareCount = 0
+        }
 
         let container = ModelContainerFactory.make(
             launchArguments.usesInMemoryStore

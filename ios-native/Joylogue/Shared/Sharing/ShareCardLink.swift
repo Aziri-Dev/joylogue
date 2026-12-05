@@ -6,6 +6,7 @@ struct ShareCardLink: View {
     let card: ShareCard
     /// VoiceOver label ("Share game card").
     let label: LocalizedStringResource
+    @Environment(\.recordShare) private var recordShare
 
     var body: some View {
         ShareLink(
@@ -20,6 +21,12 @@ struct ShareCardLink: View {
                 Image(systemName: "square.and.arrow.up")
             }
         }
+        .simultaneousGesture(TapGesture().onEnded { recordShare() })
         .accessibilityHint(Text("Opens the system share sheet"))
     }
+}
+
+extension EnvironmentValues {
+    /// Called when a share card is shared ("Spread the Word"; `BadgeCenter.recordShare`).
+    @Entry var recordShare: @MainActor () -> Void = {}
 }

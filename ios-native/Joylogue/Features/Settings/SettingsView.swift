@@ -10,6 +10,7 @@ struct SettingsView<ViewModel: SettingsViewModel>: View {
     @State private var unavailableLink: UnavailableLink?
     @Environment(\.openURL) private var openURL
     @Environment(\.requestReview) private var requestReview
+    @Environment(\.recordShare) private var recordShare
 
     /// A link the system couldn't open (no mail account, …), with the fallback message.
     private enum UnavailableLink: Identifiable {
@@ -116,6 +117,7 @@ struct SettingsView<ViewModel: SettingsViewModel>: View {
                         }
                     }
                     .buttonStyle(.plain)
+                    .simultaneousGesture(TapGesture().onEnded { recordShare() })
                     .listRowBackground(JLColor.surface)
                     .accessibilityHint(Text("Opens the system share sheet"))
                     .accessibilityIdentifier(A11yID.Settings.share(list))

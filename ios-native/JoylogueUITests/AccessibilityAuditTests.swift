@@ -18,6 +18,8 @@ nonisolated final class AccessibilityAuditTests: XCTestCase {
     @MainActor func testOnboardingAuditLight() throws { try auditOnboarding(appearance: .light) }
     @MainActor func testLinkImportAuditDark() throws { try auditLinkImport(appearance: .dark) }
     @MainActor func testLinkImportAuditLight() throws { try auditLinkImport(appearance: .light) }
+    @MainActor func testBadgesAuditDark() throws { try auditBadges(appearance: .dark) }
+    @MainActor func testBadgesAuditLight() throws { try auditBadges(appearance: .light) }
 
     /// Empty states of the three tabs.
     @MainActor
@@ -233,6 +235,28 @@ nonisolated final class AccessibilityAuditTests: XCTestCase {
         searchField.typeText("\n")
         XCTAssertTrue(app.buttons["search.row.113112"].waitForExistence(timeout: 10))
         try audit(app, "Search with kept link")
+    }
+
+    /// The badge reveal, the gallery (top and scrolled) and a badge's detail.
+    @MainActor
+    private func auditBadges(appearance: UITestApp.Appearance) throws {
+        continueAfterFailure = false
+        let app = UITestApp.launch(appearance: appearance, seed: .empty, extraArguments: ["-badgeReveals"])
+        BadgesUITests.saveHadesAndWaitForReveal(app)
+        // Let the "Added to backlog" toast go: toasts aren't in the XCUITest tree, so the audit
+        // reports their text as inaccessible (they are VoiceOver announcements).
+        RunLoop.current.run(until: Date.now.addingTimeInterval(3))
+        try audit(app, "Badge reveal")
+        app.buttons["badges.reveal.seeAll"].tap()
+        XCTAssertTrue(app.buttons["badges.row.first-save"].waitForExistence(timeout: 10))
+        try audit(app, "Badge gallery")
+        let last = app.buttons["badges.row.genre-explorer"]
+        last.scrollIntoView(in: app)
+        // The end of the list, where frames lag behind what is drawn (see the Settings audit).
+        try audit(app, "Badge gallery (bottom)", scrolled: true, types: .all.subtracting(.contrast))
+        app.buttons["badges.row.genre-explorer"].tap()
+        XCTAssertTrue(app.element("badges.detail.progress").waitForExistence(timeout: 5))
+        try audit(app, "Badge detail")
     }
 
     /// `scrolled`: the screen is scrolled, so some text sits under the navigation bar (see

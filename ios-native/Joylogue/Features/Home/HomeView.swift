@@ -13,6 +13,7 @@ struct HomeView<ViewModel: HomeViewModel>: View {
     let onOpenFeed: (HomeFeed) -> Void
     let onOpenSettings: () -> Void
     let onAddFromLink: () -> Void
+    let onOpenBadges: () -> Void
 
     init(
         viewModel: ViewModel,
@@ -22,7 +23,8 @@ struct HomeView<ViewModel: HomeViewModel>: View {
         onOpenCollection: @escaping (BacklogStatus) -> Void,
         onOpenFeed: @escaping (HomeFeed) -> Void,
         onOpenSettings: @escaping () -> Void,
-        onAddFromLink: @escaping () -> Void = {}
+        onAddFromLink: @escaping () -> Void = {},
+        onOpenBadges: @escaping () -> Void = {}
     ) {
         self.viewModel = viewModel
         self.namespace = namespace
@@ -32,6 +34,7 @@ struct HomeView<ViewModel: HomeViewModel>: View {
         self.onOpenFeed = onOpenFeed
         self.onOpenSettings = onOpenSettings
         self.onAddFromLink = onAddFromLink
+        self.onOpenBadges = onOpenBadges
     }
 
     var body: some View {
@@ -48,6 +51,12 @@ struct HomeView<ViewModel: HomeViewModel>: View {
                     .popoverTip(PasteLinkTip())
                     .accessibilityHint(Text("Paste a YouTube, TikTok or store link to find the game"))
                     .accessibilityIdentifier(A11yID.Home.addLinkButton)
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(action: onOpenBadges) {
+                        Label("Badges", systemImage: "trophy")
+                    }
+                    .accessibilityIdentifier(A11yID.Home.badgesButton)
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(action: onOpenSettings) {

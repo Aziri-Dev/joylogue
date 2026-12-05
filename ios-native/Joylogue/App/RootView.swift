@@ -12,6 +12,8 @@ struct RootView: View {
     let networkMonitor: NetworkMonitor
 
     @State private var showsOnboarding: Bool
+    /// The last badge reveal presented, so closing its sheet never presents it again.
+    @State private var presentedReveal: BadgeUnlock?
     /// UI tests keep the tab bar expanded: when it minimizes at the end of a scroll, the content
     /// shifts without its accessibility frames updating, so taps and audits hit stale positions.
     private let tabBarMinimizes: Bool
@@ -21,6 +23,7 @@ struct RootView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.requestReview) private var requestReview
     private let ratingManager: RatingManager
+    private let badges: BadgeCenter
 
     init(dependencies: AppDependencies) {
         factory = ScreenFactory(dependencies: dependencies)
@@ -30,6 +33,7 @@ struct RootView: View {
         showsOnboarding = dependencies.showsOnboarding
         tabBarMinimizes = !dependencies.launchArguments.isUITesting
         ratingManager = dependencies.ratingManager
+        badges = dependencies.badges
     }
 
     var body: some View {
@@ -78,6 +82,17 @@ struct RootView: View {
         .onChange(of: ratingManager.pendingRequest) { _, request in
             if request != nil { requestReview() }
         }
+        .task { await badges.observe() }
+        // A reveal waits a moment (the keyboard and the "Added" toast settle; a sheet presented
+        // while the search keyboard is dismissing can be dropped) and for any open sheet (the
+        // rating that earned it) to close.
+        .task(id: badges.reveal) {
+            guard badges.reveal != nil else { return }
+            try? await Task.sleep(for: .milliseconds(900))
+            presentBadgeReveal()
+        }
+        .onChange(of: router.sheet) { presentBadgeReveal() }
+        .environment(\.recordShare, { [badges] in badges.recordShare() })
         .onOpenURL { url in
             // Links that don't parse do nothing.
             if let link = DeepLink(url: url) { router.open(link) }
@@ -86,6 +101,12 @@ struct RootView: View {
     }
 
     private var isOffline: Bool { !networkMonitor.isConnected }
+
+    private func presentBadgeReveal() {
+        guard router.sheet == nil, !showsOnboarding, let unlock = badges.reveal, unlock != presentedReveal else { return }
+        presentedReveal = unlock
+        router.present(.badgeReveal(unlock))
+    }
 
     private func destination(_ route: AppRoute, _ namespace: Namespace.ID) -> some View {
         factory.destination(for: route, namespace: namespace)

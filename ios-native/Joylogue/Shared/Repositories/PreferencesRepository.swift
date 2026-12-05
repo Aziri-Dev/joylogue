@@ -46,6 +46,10 @@ protocol PreferencesRepository: AnyObject {
     var appearance: AppearancePreference { get set }
     /// Set by Settings → "Show tips again"; the TipKit store is reset at the next launch.
     var resetsTipsOnLaunch: Bool { get set }
+    /// Earned badge tiers ("first-save:standard") and when. Only ever grows (never revoked).
+    var badgeUnlocks: [String: Date] { get set }
+    /// Cards shared so far ("Spread the Word").
+    var shareCount: Int { get set }
     /// Clears every preference (`-resetStore`).
     func reset()
 }
@@ -62,10 +66,12 @@ final class UserDefaultsPreferencesRepository: PreferencesRepository {
         static let gettingStartedDismissed = "home.gettingStarted.dismissed"
         static let appearance = "preferences.appearance"
         static let resetsTips = "tips.resetOnLaunch"
+        static let badgeUnlocks = "badges.unlocks"
+        static let shareCount = "badges.shareCount"
 
         static let all = [
             onboardingStatus, selectedPlatforms, tonightPick, gettingStartedSaved, gettingStartedPicked,
-            gettingStartedDismissed, appearance, resetsTips,
+            gettingStartedDismissed, appearance, resetsTips, badgeUnlocks, shareCount,
         ]
     }
 
@@ -119,6 +125,16 @@ final class UserDefaultsPreferencesRepository: PreferencesRepository {
         set { defaults.set(newValue, forKey: Keys.resetsTips) }
     }
 
+    var badgeUnlocks: [String: Date] {
+        get { defaults.dictionary(forKey: Keys.badgeUnlocks) as? [String: Date] ?? [:] }
+        set { defaults.set(newValue, forKey: Keys.badgeUnlocks) }
+    }
+
+    var shareCount: Int {
+        get { defaults.integer(forKey: Keys.shareCount) }
+        set { defaults.set(newValue, forKey: Keys.shareCount) }
+    }
+
     func reset() {
         for key in Keys.all { defaults.removeObject(forKey: key) }
     }
@@ -133,6 +149,8 @@ final class InMemoryPreferencesRepository: PreferencesRepository {
     var gettingStarted: GettingStartedProgress
     var appearance: AppearancePreference = .dark
     var resetsTipsOnLaunch = false
+    var badgeUnlocks: [String: Date] = [:]
+    var shareCount = 0
 
     init(
         onboardingStatus: OnboardingStatus = .skipped,
@@ -153,5 +171,7 @@ final class InMemoryPreferencesRepository: PreferencesRepository {
         gettingStarted = GettingStartedProgress()
         appearance = .dark
         resetsTipsOnLaunch = false
+        badgeUnlocks = [:]
+        shareCount = 0
     }
 }

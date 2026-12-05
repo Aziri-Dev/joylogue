@@ -39,7 +39,8 @@ struct ScreenFactory {
             onOpenCollection: { router.push(.collection(status: $0)) },
             onOpenFeed: { router.push(.feed($0)) },
             onOpenSettings: { router.push(.settings) },
-            onAddFromLink: { router.push(.addFromLink(url: nil)) }
+            onAddFromLink: { router.push(.addFromLink(url: nil)) },
+            onOpenBadges: { router.push(.badges) }
         )
     }
 
@@ -119,6 +120,13 @@ struct ScreenFactory {
                 onOpenGame: { game, sourceURL in router.push(.game(id: game.id, preview: game, sourceURL: sourceURL)) },
                 onSearchFallback: { router.searchFallback(query: $0.query, sourceURL: $0.sourceURL) }
             )
+        case .badges:
+            BadgesView(
+                viewModel: BadgesViewModelImpl(center: dependencies.badges, library: dependencies.library),
+                onOpen: { router.push(.badge($0)) }
+            )
+        case .badge(let badge):
+            BadgeDetailView(viewModel: BadgeDetailViewModelImpl(badge: badge, center: dependencies.badges))
         case .platformList:
             PlatformListView(onOpen: { router.push(.browse($0)) })
         case .settings:
@@ -144,6 +152,13 @@ struct ScreenFactory {
             )
         case .rating(let gameID):
             RatingSheet(viewModel: RatingViewModelImpl(library: dependencies.library, toasts: dependencies.toasts, gameID: gameID))
+        case .badgeReveal(let unlock):
+            BadgeRevealView(unlock: unlock) {
+                dependencies.badges.dismissReveal(unlock)
+                router.sheet = nil
+                router.push(.badges)
+            }
+            .onDisappear { dependencies.badges.dismissReveal(unlock) }
         }
     }
 }

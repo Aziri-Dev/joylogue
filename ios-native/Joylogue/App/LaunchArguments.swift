@@ -28,6 +28,9 @@ nonisolated struct LaunchArguments: Sendable, Equatable {
     let disablesAnimations: Bool
     /// `-onboarding`: under `-uiTesting`, show the onboarding gate (hidden by default in UI tests).
     let showsOnboardingInUITests: Bool
+    /// `-badgeReveals`: under `-uiTesting`, reveal new badges (off by default so they don't
+    /// cover other flows).
+    let showsBadgeRevealsInUITests: Bool
 
     init(_ arguments: [String] = ProcessInfo.processInfo.arguments) {
         func value(after flag: String) -> String? {
@@ -43,6 +46,7 @@ nonisolated struct LaunchArguments: Sendable, Equatable {
         resetsStore = arguments.contains("-resetStore")
         disablesAnimations = arguments.contains("-disableAnimations")
         showsOnboardingInUITests = arguments.contains("-onboarding")
+        showsBadgeRevealsInUITests = arguments.contains("-badgeReveals")
     }
 
     var usesStubNetwork: Bool { isUITesting || stubNetwork }

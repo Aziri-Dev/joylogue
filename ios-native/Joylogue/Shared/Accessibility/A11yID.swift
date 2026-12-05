@@ -12,6 +12,7 @@ enum A11yID {
         static let searchButton = "home.emptyState.search"
         static let settingsButton = "home.settings"
         static let addLinkButton = "home.addLink"
+        static let badgesButton = "home.badges"
         static let pick = "home.pick"
         static let pickTitle = "home.pick.title"
         static let pickCover = "home.pick.cover"
@@ -103,6 +104,17 @@ enum A11yID {
         static let searchInstead = "addGame.searchInstead"
         static let reset = "addGame.reset"
         static func candidate(_ gameID: Int) -> String { "addGame.candidate.\(gameID)" }
+    }
+
+    enum Badges {
+        static let screen = "badges.screen"
+        static let detail = "badges.detail"
+        static let progress = "badges.detail.progress"
+        static let reveal = "badges.reveal"
+        static let revealTitle = "badges.reveal.title"
+        static let revealDone = "badges.reveal.done"
+        static let revealSeeAll = "badges.reveal.seeAll"
+        static func row(_ badge: BadgeID) -> String { "badges.row.\(badge.rawValue)" }
     }
 
     enum ScreenshotViewer {

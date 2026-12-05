@@ -16,12 +16,17 @@ enum AppRoute: Hashable {
     case browse(BrowseTarget)
     /// Every platform.
     case platformList
+    /// The badge gallery and one badge.
+    case badges
+    case badge(BadgeID)
 }
 
 /// Sheets presented over the whole app.
 enum AppSheet: Hashable, Identifiable {
     case progress(gameID: Int)
     case rating(gameID: Int)
+    /// A newly earned badge tier.
+    case badgeReveal(BadgeUnlock)
 
     var id: Self { self }
 }
