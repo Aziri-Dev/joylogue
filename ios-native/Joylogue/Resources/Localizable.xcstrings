@@ -7580,12 +7580,13 @@
       }
     },
     "Release date" : {
+      "comment" : "Detail row label. Shorter than \"Veröffentlichungsdatum\", which hyphenated.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Veröffentlichungsdatum"
+            "value" : "Erscheinungsdatum"
           }
         },
         "en" : {
@@ -10135,13 +10136,13 @@
       }
     },
     "Tonight's Pick, search and the rails rank games for these platforms first." : {
-      "comment" : "Settings footer under Preferred platforms.",
+      "comment" : "Settings platforms footer. German says \"heutige Auswahl\" like Home (Expo kept \"Tonight's Pick\").",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tonight's Pick, die Suche und die Reihen zeigen Spiele für diese Plattformen zuerst."
+            "value" : "Die heutige Auswahl, die Suche und die Reihen zeigen Spiele für diese Plattformen zuerst."
           }
         },
         "en" : {

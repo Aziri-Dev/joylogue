@@ -26,7 +26,12 @@ struct ProgressArcControl: View {
             ring
             // Below the ring, not inside it, so it never wraps at large text sizes.
             if isComplete {
-                Label("Completed", systemImage: "checkmark.circle.fill")
+                Label {
+                    Text("Completed")
+                } icon: {
+                    // Not "Selected" (the symbol's automatic label): the text says it.
+                    Image(systemName: "checkmark.circle.fill").accessibilityHidden(true)
+                }
                     .font(JLFont.callout)
                     .foregroundStyle(JLColor.success)
             }

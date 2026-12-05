@@ -78,11 +78,12 @@ nonisolated final class ScreenshotTourTests: XCTestCase {
         XCTAssertTrue(app.buttons["browse.row.1942"].waitForExistence(timeout: 5))
         snap(app, "\(prefix)-browse-results")
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        app.swipeDown(); app.swipeDown()
+        app.swipeDown(); app.swipeDown(); app.swipeDown(); app.swipeDown()
         let allPlatforms = app.buttons["browse.allPlatforms"]
-        allPlatforms.scrollIntoView(in: app)
+        allPlatforms.scrollIntoView(in: app, maxSwipes: 14)
         allPlatforms.tap()
-        XCTAssertTrue(app.buttons["browse.platform.playstation-5"].waitForExistence(timeout: 5))
+        // Any platform row (at AX5 "PlayStation 5" is below the fold).
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'browse.platform.'")).firstMatch.waitForExistence(timeout: 5))
         snap(app, "\(prefix)-platforms")
         app.navigationBars.buttons.element(boundBy: 0).tap()
         app.terminate()
@@ -311,7 +312,10 @@ nonisolated final class ScreenshotTourTests: XCTestCase {
         app.terminate()
 
         let onboarding = UITestApp.launch(appearance: appearance, extraArguments: extra + ["-resetStore", "-onboarding"])
-        XCTAssertTrue(onboarding.buttons["onboarding.skip"].waitForExistence(timeout: 10))
+        // Onboarding opens on the welcome step (M2).
+        XCTAssertTrue(onboarding.buttons["onboarding.start"].waitForExistence(timeout: 10))
+        onboarding.buttons["onboarding.start"].tap()
+        XCTAssertTrue(onboarding.buttons["onboarding.platform.playstation"].waitForExistence(timeout: 5))
         onboarding.buttons["onboarding.platform.playstation"].tap()
         snap(onboarding, "\(prefix)-onboarding")
         onboarding.terminate()

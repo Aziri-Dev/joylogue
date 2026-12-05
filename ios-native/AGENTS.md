@@ -121,6 +121,39 @@ owner updates it (v5 already reflects the single environment). These decisions w
 - **Audits (M3)** needed no new `isKnownSystemIssue` exceptions: the system `PasteButton` and the
   glass toolbar share buttons passed; the share sheet itself (system UI) isn't audited. Audits that follow an add wait for the toast to
   leave (toasts aren't in the XCUITest tree, so their text reads as inaccessible).
+- **Increase Contrast (M4)** is handled in the color sets, not in code: `JLTextSecondary` and
+  `JLTextTertiary` have high-contrast variants equal to `textPrimary` (plan §3.1 finding 5 for
+  every use, not only `jlSecondaryText()`); `JLControlBorder` (≥ 4.5:1) and `JLHairline` get
+  stronger ones. `tools/contrast-check.py` checks them. **Reduce Transparency** drops the blurred
+  artwork from `CoverBackdrop`; system glass adapts itself.
+- **Accessibility settings in tests (M4)**: Increase Contrast, Reduce Transparency and Bold Text
+  can't be set by launch arguments. Run the audit class (or the tour) with `-parallel-testing-enabled NO`
+  on a dedicated simulator configured with `xcrun simctl ui <udid> increase_contrast enabled` and
+  `xcrun simctl spawn <udid> defaults write com.apple.Accessibility <key> -bool YES`
+  (`EnhancedBackgroundContrastEnabled` = Reduce Transparency, `EnhancedTextLegibilityEnabled` =
+  Bold Text, `ReduceMotionEnabled`); the app reads them at launch. Never change the PRIMARY
+  simulator this way. German or AX5 runs of whole classes use `TEST_RUNNER_UITEST_LANGUAGE=de` /
+  `TEST_RUNNER_UITEST_CONTENT_SIZE=AX5` (`UITestApp`).
+- **Audit exception (M4)**: with Reduce Transparency the iOS 26 tab bar's scroll-edge band is
+  opaque and reaches about 14 pt above the tab bar's frame, so `isKnownSystemIssue` counts
+  `tabBarScrollEdgeOverhang` (16 pt) above the bar as "under the bar" for `.contrast`. No other
+  exceptions were added.
+- **Motion (M4)**: `JLMotion` tokens only (0.2–0.4 s: `standard` 0.3, `quick` 0.25, `reveal` 0.4,
+  `fade` 0.2). With Reduce Motion, toasts, the offline banner, Tonight's Pick, onboarding steps
+  and the badge reveal crossfade (`JLMotion.standard(reduceMotion:)`); zoom pushes use `.automatic`.
+- **Popover tips (M4)** are shown only while their screen is frontmost: `RootView` sets
+  `showsPopoverTips` for Home (Home tab selected, nothing pushed, no sheet, no onboarding) and
+  `jlPopoverTip(_:isShown:)` removes the modifier otherwise. A popover left presented under a
+  pushed detail (deep link, link import) blocked the share sheet in the live check;
+  `popoverTip(nil)` did not dismiss it.
+- **Demo backlog ids (M4)**: every id and cover was checked against the live proxy. Breath of the
+  Wild is 7346 (Expo's 1020 is Grand Theft Auto V).
+- **String overrides (M4)**: an entry in `tools/locales/app-strings.json` with an Expo key wins
+  over the Expo value (used for a few German fixes such as "Erneut versuchen").
+- **Live and demo tests (M4, opt-in)**: `LiveFlowTests` (`TEST_RUNNER_LIVE_UI=1`) runs link
+  import, share cards and `simctl openurl` against the live proxy in the real app (tips and badge
+  reveals on); `DemoRehearsalTests` (`TEST_RUNNER_DEMO=1`) drives the DEMO.md script for the
+  backup recording. Both leave the on-disk store empty.
 
 ## 2. Layers and the ViewModel pattern
 
@@ -224,6 +257,8 @@ tools/smoke-proxy.sh                                                            
 tools/secret-scan.sh                                                                              # G
 grep -rlE 'import SwiftData|URLSession' Joylogue/Features --include='*View.swift'                 # G (must print nothing)
 tools/check-localizations.sh                                                                      # H
+tools/check-strings-catalog.sh                                                                    # H (code strings in the catalog; after a build)
+python3 tools/contrast-check.py                                                                   # colors, incl. Increase Contrast
 git -C .. status --short -- . ':!ios-native'                                                      # J (must print nothing)
 ```
 

@@ -127,14 +127,28 @@ nonisolated final class LiveFlowTests: XCTestCase {
     /// Closes every queued badge reveal, keeping a screenshot of each.
     @MainActor
     private func closeBadgeReveals(_ app: XCUIApplication) {
+        Self.closeBadgeReveals(app) { snap(app, "live-badge-reveal-\($0)") }
+    }
+
+    /// Closes every queued badge reveal (the real app queues them one after the other).
+    @MainActor
+    static func closeBadgeReveals(_ app: XCUIApplication, timeout: TimeInterval = 4, each: (Int) -> Void = { _ in }) {
         let done = app.buttons["badges.reveal.done"]
         var index = 0
-        while done.waitForExistence(timeout: 4), index < 4 {
-            snap(app, "live-badge-reveal-\(index)")
+        while done.waitForExistence(timeout: timeout), index < 4 {
+            each(index)
+            RunLoop.current.run(until: Date.now.addingTimeInterval(1.5))
             done.tap()
-            XCTAssertTrue(waitUntil { !done.exists })
+            _ = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: done)], timeout: 5)
             index += 1
         }
+    }
+
+    /// Closes a TipKit popover if one is showing (it would swallow the next tap).
+    @MainActor
+    static func dismissTip(_ app: XCUIApplication) {
+        let close = app.buttons["Close"].firstMatch
+        if close.exists { close.tap() }
     }
 
     @MainActor

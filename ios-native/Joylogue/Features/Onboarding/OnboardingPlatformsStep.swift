@@ -67,7 +67,9 @@ struct PlatformToggleTile: View {
             }
             .font(JLFont.callout)
             .foregroundStyle(JLColor.textPrimary)
-            .padding(JLSpacing.medium)
+            // 12 pt sides: "PlayStation" fits a two-column tile without hyphenating (German).
+            .padding(.horizontal, JLSpacing.xSmall + JLSpacing.xxSmall)
+            .padding(.vertical, JLSpacing.medium)
             .frame(maxWidth: .infinity, minHeight: JLLayout.minTouchTarget, maxHeight: .infinity)
             .background(JLColor.surface, in: .rect(cornerRadius: JLRadius.medium, style: .continuous))
             .overlay {

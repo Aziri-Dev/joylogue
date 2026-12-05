@@ -110,7 +110,12 @@ struct GameProgressSection: View {
     @ViewBuilder
     private var completedLabel: some View {
         if isComplete {
-            Label("Completed", systemImage: "checkmark.circle.fill")
+            Label {
+                    Text("Completed")
+                } icon: {
+                    // Not "Selected" (the symbol's automatic label): the text says it.
+                    Image(systemName: "checkmark.circle.fill").accessibilityHidden(true)
+                }
                 .font(JLFont.callout)
                 .foregroundStyle(JLColor.success)
         }

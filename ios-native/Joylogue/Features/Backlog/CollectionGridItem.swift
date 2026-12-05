@@ -43,6 +43,8 @@ struct CollectionGridItem: View {
                 Button(action: onRemove) {
                     Image(systemName: "minus.circle.fill")
                         .font(JLFont.railHeading)
+                        // Stays inside its 44 pt hit area at accessibility sizes.
+                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                         .symbolRenderingMode(.palette)
                         .foregroundStyle(JLColor.primaryButtonForeground, JLColor.danger)
                         .frame(width: JLLayout.minTouchTarget, height: JLLayout.minTouchTarget)

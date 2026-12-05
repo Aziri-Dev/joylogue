@@ -232,6 +232,8 @@ struct GameTrailerSection: View {
                     .overlay {
                         Image(systemName: "play.fill")
                             .font(JLFont.title)
+                            // Stays inside its fixed 64 pt circle at accessibility sizes.
+                            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                             .foregroundStyle(JLColor.primaryButtonForeground)
                             .frame(width: 64, height: 64)
                             .background(JLColor.primaryButtonBackground, in: .circle)

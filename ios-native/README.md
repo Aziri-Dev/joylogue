@@ -23,8 +23,8 @@ Joylogue/          App/, Features/, Shared/, Services/, Resources/ (see AGENTS.m
 JoylogueTests/     Swift Testing + Fixtures/*.json recorded from the proxy
 JoylogueUITests/   XCUITest: core loop, onboarding, tabs, accessibility audits, screenshot tour
 supabase/          Edge Function igdb around functions/_shared/
-tools/             import-locales.mjs, check-localizations.sh, contrast-check.py,
-                   secret-scan.sh, smoke-proxy.sh
+tools/             import-locales.mjs, check-localizations.sh, check-strings-catalog.sh,
+                   contrast-check.py, lint-a11y-hierarchy.py, secret-scan.sh, smoke-proxy.sh
 ```
 
 ## Scheme and configuration
@@ -93,14 +93,27 @@ light and dark; the tolerated system findings are listed in AGENTS.md).
 **Share cards.** `TEST_RUNNER_SHARE_CARD_DUMP=<folder>` makes `ShareCardRendererTests` write the
 rendered PNGs there for a visual check.
 
-**Screenshot tour (opt-in).** `ScreenshotTourTests` captures every M1 screen in dark, light and AX5,
-the offline state (`-simulateOffline`) and the core loop against the live proxy:
+**Screenshot tour (opt-in).** `ScreenshotTourTests` captures every M1, M2 and M3 screen in dark,
+light and AX5 (`testTour*`, `testM2Tour*`, `testM3Tour*`), the empty/error/offline states
+(`testStatesTour*`, `testOffline`) and the core loop against the live proxy. Each shot also
+attaches the accessibility hierarchy (`<name>.txt`); `python3 tools/lint-a11y-hierarchy.py <export>`
+lints them for the VoiceOver rules. `TEST_RUNNER_UITEST_LANGUAGE=de` runs any UI-test class in
+German, `TEST_RUNNER_UITEST_CONTENT_SIZE=AX5` at the largest text size:
 
 ```bash
 TEST_RUNNER_SCREENSHOTS=1 xcodebuild -project Joylogue.xcodeproj -scheme "Joylogue" \
   -destination "$PRIMARY" -only-testing:JoylogueUITests/ScreenshotTourTests test -resultBundlePath /tmp/tour.xcresult
 xcrun xcresulttool export attachments --path /tmp/tour.xcresult --output-path /tmp/tour
 ```
+
+**Accessibility settings.** Increase Contrast, Reduce Transparency and Bold Text are simulator
+settings (see AGENTS.md "Accessibility settings in tests"); run the audit class on a dedicated
+simulator with them on and `-parallel-testing-enabled NO`.
+
+**Live UI checks and the demo (opt-in).** `LiveFlowTests` (`TEST_RUNNER_LIVE_UI=1`) runs link import
+(a YouTube trailer and a Steam page), share cards with real covers and `simctl openurl` against the
+live proxy; `DemoRehearsalTests` (`TEST_RUNNER_DEMO=1`) drives the demo for the backup recording.
+The demo script, links and fallbacks are in [`DEMO.md`](DEMO.md).
 
 **Live test (opt-in).** `LiveIGDBTests` calls the real `igdb` search and only runs when
 `RUN_LIVE_TESTS=1` reaches the test process. `xcodebuild` forwards `TEST_RUNNER_`-prefixed variables:
@@ -166,7 +179,8 @@ The importer keeps en and de, skips the cut social/Pro keys, converts `{{var}}` 
 ## Other checks
 
 ```bash
-python3 tools/contrast-check.py    # reproduces the plan §3.1 ratios and checks the color sets
+python3 tools/contrast-check.py    # reproduces the plan §3.1 ratios and checks the color sets (incl. Increase Contrast)
+tools/check-strings-catalog.sh     # after a build: every string in the code is in Localizable.xcstrings
 tools/secret-scan.sh               # sources + built Joylogue.app: TWITCH_, client_secret, sb_secret_, service_role
 grep -rlE 'import SwiftData|URLSession' Joylogue/Features --include='*View.swift'   # must print nothing
 git -C .. status --short -- . ':!ios-native'                                       # must print nothing

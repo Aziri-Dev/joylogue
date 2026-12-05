@@ -80,6 +80,9 @@ struct SearchResultRow: View {
         if let status {
             // Icon and label, never the icon alone.
             StatusPill(status: status)
+                // Its width first: the title and platforms wrap instead of the status word
+                // (German "Abgeschlossen" hyphenated).
+                .layoutPriority(1)
                 .accessibilityLabel(Text("\(game.name): \(Text(status.label))"))
         } else {
             Button(action: onAdd) {

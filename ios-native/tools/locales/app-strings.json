@@ -423,8 +423,8 @@
     },
     "Tonight's Pick, search and the rails rank games for these platforms first.": {
       "en": "Tonight's Pick, search and the rails rank games for these platforms first.",
-      "de": "Tonight's Pick, die Suche und die Reihen zeigen Spiele für diese Plattformen zuerst.",
-      "comment": "Settings footer under Preferred platforms."
+      "de": "Die heutige Auswahl, die Suche und die Reihen zeigen Spiele für diese Plattformen zuerst.",
+      "comment": "Settings platforms footer. German says \"heutige Auswahl\" like Home (Expo kept \"Tonight's Pick\")."
     },
     "Unable to reset demo data": {
       "en": "Unable to reset demo data",
@@ -640,6 +640,11 @@
       "en": "Try another platform name.",
       "de": "Versuche einen anderen Plattformnamen.",
       "comment": "Empty state of the platform list search."
+    },
+    "Release date": {
+      "en": "Release date",
+      "de": "Erscheinungsdatum",
+      "comment": "Detail row label. Shorter than \"Veröffentlichungsdatum\", which hyphenated."
     }
   }
 }

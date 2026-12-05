@@ -128,11 +128,15 @@ struct PlayingNowCard: View {
             Button(action: onUpdateProgress) {
                 Image(systemName: "play.fill")
                     .font(JLFont.body)
+                    // The circle is a fixed 44 pt: the glyph stops growing before it overflows
+                    // (AX5); the Large Content Viewer shows it big.
+                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                     .foregroundStyle(JLColor.primaryButtonForeground)
                     .frame(width: JLLayout.minTouchTarget, height: JLLayout.minTouchTarget)
                     .background(JLColor.primaryButtonBackground, in: .circle)
             }
             .buttonStyle(.plain)
+            .accessibilityShowsLargeContentViewer()
             .accessibilityLabel(Text("Update progress for \(entry.game.name)"))
             .accessibilityIdentifier(A11yID.Backlog.playingProgress(entry.gameID))
         }
@@ -261,25 +265,31 @@ private struct StatusCard: View {
     let summary: BacklogScreen.StatusSummary
     @ScaledMetric(relativeTo: .body) private var coverWidth: CGFloat = 44
 
+    /// The icon and the latest cover share the top row, so the status name gets the card's full
+    /// width (German "Abgeschlossen" hyphenated next to the cover).
     var body: some View {
-        HStack(alignment: .top, spacing: JLSpacing.xSmall) {
-            VStack(alignment: .leading, spacing: JLSpacing.xSmall) {
+        VStack(alignment: .leading, spacing: JLSpacing.xSmall) {
+            HStack(alignment: .top, spacing: JLSpacing.xSmall) {
                 Image(systemName: summary.status.systemImage)
                     .font(JLFont.railHeading)
                     .foregroundStyle(JLColor.accent)
-                Text(summary.status.label)
-                    .font(JLFont.callout)
-                    .foregroundStyle(JLColor.textPrimary)
-                Text("\(summary.count) games")
-                    .font(JLFont.caption)
-                    .jlSecondaryText()
+                    // Decorative (the card's label names the status); "checkmark.circle.fill"
+                    // would otherwise bring the system's "Selected" label and trait.
+                    .accessibilityHidden(true)
+                Spacer(minLength: 0)
+                if let latest = summary.latest {
+                    GameCoverView(title: latest.name, url: latest.coverURL, size: .coverSmall, cornerRadius: JLRadius.small)
+                        .frame(width: coverWidth)
+                }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            if let latest = summary.latest {
-                GameCoverView(title: latest.name, url: latest.coverURL, size: .coverSmall, cornerRadius: JLRadius.small)
-                    .frame(width: coverWidth)
-            }
+            Text(summary.status.label)
+                .font(JLFont.callout)
+                .foregroundStyle(JLColor.textPrimary)
+            Text("\(summary.count) games")
+                .font(JLFont.caption)
+                .jlSecondaryText()
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(JLSpacing.medium)
         .frame(maxWidth: .infinity, minHeight: 96, alignment: .topLeading)
         .background(JLColor.surface, in: .rect(cornerRadius: JLRadius.large, style: .continuous))

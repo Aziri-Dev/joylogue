@@ -240,6 +240,8 @@ private struct AddGameLinkForm: View {
                         Task { @MainActor in onPaste(strings) }
                     }
                     .buttonBorderShape(.capsule)
+                    // Large: the regular system PasteButton is 34 pt tall (< 44 pt).
+                    .controlSize(.large)
                     .tint(JLColor.accent)
                     .accessibilityIdentifier(A11yID.AddGame.paste)
 
@@ -281,6 +283,9 @@ private struct AddGameLinkForm: View {
         .padding(.horizontal, JLSpacing.medium)
         .padding(.vertical, JLSpacing.xSmall)
         .frame(minHeight: JLLayout.minTouchTarget)
+        // The text field itself is one line tall: the whole 44 pt box focuses it.
+        .contentShape(.rect)
+        .onTapGesture { isFieldFocused.wrappedValue = true }
         .background(JLColor.surface, in: .rect(cornerRadius: JLRadius.medium, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: JLRadius.medium, style: .continuous)

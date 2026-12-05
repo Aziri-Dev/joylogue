@@ -6,6 +6,7 @@ struct OnboardingFirstGameStep<ViewModel: OnboardingViewModel>: View {
     let viewModel: ViewModel
 
     @State private var query = ""
+    @FocusState private var isSearchFocused: Bool
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
@@ -40,11 +41,15 @@ struct OnboardingFirstGameStep<ViewModel: OnboardingViewModel>: View {
             .textInputAutocapitalization(.never)
             .autocorrectionDisabled()
             .submitLabel(.search)
+            .focused($isSearchFocused)
             .accessibilityIdentifier(A11yID.Onboarding.search)
         }
         .padding(.horizontal, JLSpacing.medium)
         .padding(.vertical, JLSpacing.xSmall)
         .frame(minHeight: JLLayout.minTouchTarget)
+        // The text field itself is one line tall: the whole 44 pt box focuses it.
+        .contentShape(.rect)
+        .onTapGesture { isSearchFocused = true }
         .background(JLColor.surface, in: .rect(cornerRadius: JLRadius.medium, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: JLRadius.medium, style: .continuous)
