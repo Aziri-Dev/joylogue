@@ -98,6 +98,11 @@ nonisolated final class LinkImportUITests: XCTestCase {
         DeepLinkUITests().openLink(app, "joylogue-swift://add?url=\(encoded)")
         XCTAssertTrue(app.staticTexts["addGame.match.title"].waitForExistence(timeout: 10))
         XCTAssertEqual(app.staticTexts["addGame.match.title"].label, "Hades")
+
+        // A second link replaces the screen that is showing.
+        let tikTok = Self.tikTokLink.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? ""
+        DeepLinkUITests().openLink(app, "joylogue-swift://add?url=\(tikTok)")
+        XCTAssertTrue(app.buttons["addGame.candidate.228525"].waitForExistence(timeout: 10))
     }
 
     @MainActor

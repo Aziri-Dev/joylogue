@@ -190,6 +190,16 @@ struct SearchSourceTests {
         #expect(router.searchSourceURL == url)
     }
 
+    @Test func `an add link replaces a link import that is showing`() async throws {
+        let router = AppRouter()
+        router.homePath.append(AppRoute.addFromLink(url: nil))
+        let url = URL(string: "https://youtu.be/x")!
+        router.open(.add(url: url))
+        #expect(router.homePath.isEmpty, "Pops first")
+        try await Task.sleep(for: .milliseconds(700))
+        #expect(router.homePath == NavigationPath([AppRoute.addFromLink(url: url)]))
+    }
+
     @Test func `an add link opens link import on Home`() {
         let router = AppRouter(selectedTab: .search)
         let url = URL(string: "https://youtu.be/x")!

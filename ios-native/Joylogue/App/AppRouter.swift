@@ -79,7 +79,18 @@ final class AppRouter {
             if let status { backlogPath.append(AppRoute.collection(status: status)) }
         case .add(let url):
             selectedTab = .home
-            homePath = NavigationPath([AppRoute.addFromLink(url: url)])
+            let route = AppRoute.addFromLink(url: url)
+            guard !homePath.isEmpty else {
+                homePath.append(route)
+                return
+            }
+            // Pop first, then push: a screen replaced at the same stack position keeps its
+            // `@State` (the old link import), and `.id` on it crashed SwiftUI in testing.
+            homePath = NavigationPath()
+            Task { [weak self] in
+                try? await Task.sleep(for: .milliseconds(400))
+                self?.homePath.append(route)
+            }
         case .tonight:
             selectedTab = .home
             homePath = NavigationPath()

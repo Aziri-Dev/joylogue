@@ -1,6 +1,6 @@
 import XCTest
 
-/// Opt-in screenshot tour of every M1 screen (for reviews and the milestone report). Runs only
+/// Opt-in screenshot tour of every M1 screen and the M3 flows (for reviews and the milestone report). Runs only
 /// when `SCREENSHOTS=1` reaches the test process:
 /// `TEST_RUNNER_SCREENSHOTS=1 xcodebuild … -only-testing:JoylogueUITests/ScreenshotTourTests test`
 /// Screenshots are kept as attachments in the result bundle
@@ -14,6 +14,40 @@ nonisolated final class ScreenshotTourTests: XCTestCase {
     @MainActor func testTourLight() { tour(prefix: "light", appearance: .light) }
     @MainActor func testTourAX5() {
         tour(prefix: "ax5", appearance: .dark, extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+    }
+
+    @MainActor func testM3TourDark() { m3Tour(prefix: "m3-dark", appearance: .dark) }
+    @MainActor func testM3TourLight() { m3Tour(prefix: "m3-light", appearance: .light) }
+    @MainActor func testM3TourAX5() {
+        m3Tour(prefix: "m3-ax5", appearance: .dark, extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+    }
+
+    /// M3: link import (form, match, candidates), the badge reveal and gallery, and a deep link.
+    @MainActor
+    private func m3Tour(prefix: String, appearance: UITestApp.Appearance, extra: [String] = []) {
+        let app = UITestApp.launch(appearance: appearance, seed: .empty, extraArguments: ["-badgeReveals"] + extra)
+        LinkImportUITests.openLinkImport(app)
+        snap(app, "\(prefix)-link-form")
+        LinkImportUITests.submit(LinkImportUITests.youTubeLink, in: app)
+        XCTAssertTrue(app.staticTexts["addGame.match.title"].waitForExistence(timeout: 10))
+        snap(app, "\(prefix)-link-match")
+        let add = app.buttons["addGame.add"]
+        add.scrollIntoView(in: app)
+        add.tap()
+        if app.staticTexts["badges.reveal.title"].waitForExistence(timeout: 10) {
+            sleep(3)
+            snap(app, "\(prefix)-badge-reveal")
+            app.buttons["badges.reveal.seeAll"].tap()
+            XCTAssertTrue(app.element("badges.screen").waitForExistence(timeout: 5))
+            snap(app, "\(prefix)-badges")
+        }
+        DeepLinkUITests().openLink(app, "joylogue-swift://add?url=" + (LinkImportUITests.tikTokLink.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? ""))
+        XCTAssertTrue(app.buttons["addGame.candidate.228525"].waitForExistence(timeout: 10))
+        snap(app, "\(prefix)-link-candidates")
+        DeepLinkUITests().openLink(app, "joylogue-swift://game/1942")
+        XCTAssertTrue(app.element("detail.screen").waitForExistence(timeout: 10))
+        sleep(1)
+        snap(app, "\(prefix)-deeplink-detail")
     }
 
     /// Search with the network failing: offline error with Retry, banner, backlog still works.
