@@ -1,0 +1,24 @@
+{
+  "_comment": "Link titles for -stubNetwork, UI tests and previews (FixtureLinkMetadataService). The search fixture answers every query with the recorded 'hades' results.",
+  "links": [
+    {
+      "url": "https://www.youtube.com/watch?v=91t0ha9x0AE",
+      "title": "Hades - Nintendo Switch Launch Trailer",
+      "authorName": "Nintendo of America"
+    },
+    {
+      "url": "https://youtu.be/91t0ha9x0AE",
+      "title": "Hades - Nintendo Switch Launch Trailer",
+      "authorName": "Nintendo of America"
+    },
+    {
+      "url": "https://www.tiktok.com/@joylogue/video/7350000000000000000",
+      "title": "the roguelike everyone keeps talking about 😭 #roguelike #gaming",
+      "authorName": "joylogue"
+    },
+    {
+      "url": "https://store.steampowered.com/app/1145360/Hades/",
+      "title": "Hades on Steam"
+    }
+  ]
+}

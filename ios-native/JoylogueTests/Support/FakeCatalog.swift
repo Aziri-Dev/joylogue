@@ -6,6 +6,8 @@ import Synchronization
 nonisolated final class FakeCatalog: GameCatalogRepository {
     private struct State {
         var pages: [Int: [Game]] = [:]
+        /// Results for one query (lower-cased), before `pages`.
+        var resultsByQuery: [String: [Game]] = [:]
         var detail: GameDetail?
         var failure: UserFacingError?
         var searches: [(query: String, offset: Int)] = []
@@ -44,12 +46,16 @@ nonisolated final class FakeCatalog: GameCatalogRepository {
 
     func fail(with error: UserFacingError?) { state.withLock { $0.failure = error } }
 
+    /// Answers `query` (any case, any offset) with `games`.
+    func setResults(_ games: [Game], for query: String) { state.withLock { $0.resultsByQuery[query.lowercased()] = games } }
+
     func search(query: String, limit: Int, offset: Int) async throws -> [Game] {
-        let (pages, failure) = state.withLock { state in
+        let (pages, byQuery, failure) = state.withLock { state in
             state.searches.append((query, offset))
-            return (state.pages, state.failure)
+            return (state.pages, state.resultsByQuery, state.failure)
         }
         if let failure { throw failure }
+        if let results = byQuery[query.lowercased()] { return offset == 0 ? results : [] }
         return pages[offset] ?? []
     }
 

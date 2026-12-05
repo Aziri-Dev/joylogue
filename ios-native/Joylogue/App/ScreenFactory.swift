@@ -8,7 +8,7 @@ struct ScreenFactory {
 
     private var router: AppRouter { dependencies.router }
 
-    func search(query: Binding<String>, namespace: Namespace.ID) -> some View {
+    func search(query: Binding<String>, sourceURL: Binding<URL?>, namespace: Namespace.ID) -> some View {
         SearchView(
             viewModel: SearchViewModelImpl(
                 catalog: dependencies.catalog,
@@ -17,8 +17,9 @@ struct ScreenFactory {
                 toasts: dependencies.toasts
             ),
             query: query,
+            sourceURL: sourceURL,
             namespace: namespace,
-            onOpenGame: { game in router.push(.game(id: game.id, preview: game)) },
+            onOpenGame: { game in router.push(.game(id: game.id, preview: game, sourceURL: router.searchSourceURL)) },
             onBrowse: { router.push(.browse($0)) },
             onOpenPlatformList: { router.push(.platformList) }
         )
@@ -37,7 +38,8 @@ struct ScreenFactory {
             onOpenGame: { game in router.push(.game(id: game.id, preview: game)) },
             onOpenCollection: { router.push(.collection(status: $0)) },
             onOpenFeed: { router.push(.feed($0)) },
-            onOpenSettings: { router.push(.settings) }
+            onOpenSettings: { router.push(.settings) },
+            onAddFromLink: { router.push(.addFromLink(url: nil)) }
         )
     }
 
@@ -67,11 +69,12 @@ struct ScreenFactory {
     @ViewBuilder
     func destination(for route: AppRoute, namespace: Namespace.ID) -> some View {
         switch route {
-        case .game(let id, let preview):
+        case .game(let id, let preview, let sourceURL):
             GameDetailView(
                 viewModel: GameDetailViewModelImpl(
                     gameID: id,
                     preview: preview,
+                    sourceURL: sourceURL,
                     catalog: dependencies.catalog,
                     library: dependencies.library,
                     toasts: dependencies.toasts
@@ -103,6 +106,17 @@ struct ScreenFactory {
                 viewModel: BrowseResultsViewModelImpl(target: target, catalog: dependencies.catalog),
                 namespace: namespace,
                 onOpenGame: { game in router.push(.game(id: game.id, preview: game)) }
+            )
+        case .addFromLink(let url):
+            AddGameView(
+                viewModel: AddGameViewModelImpl(
+                    initialURL: url,
+                    resolver: dependencies.linkResolver,
+                    library: dependencies.library,
+                    toasts: dependencies.toasts
+                ),
+                onOpenGame: { game, sourceURL in router.push(.game(id: game.id, preview: game, sourceURL: sourceURL)) },
+                onSearchFallback: { router.searchFallback(query: $0.query, sourceURL: $0.sourceURL) }
             )
         case .platformList:
             PlatformListView(onOpen: { router.push(.browse($0)) })

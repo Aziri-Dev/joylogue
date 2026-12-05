@@ -19,6 +19,9 @@ final class AppRouter {
     var searchQuery = ""
     /// The sheet presented over the current tab (progress, rating).
     var sheet: AppSheet?
+    /// A link kept for games added from Search after link import fell back to it (plan §2.7:
+    /// every path keeps `sourceURL`). Cleared from the Search banner or after one save.
+    var searchSourceURL: URL?
 
     init(selectedTab: AppTab = .home) {
         self.selectedTab = selectedTab
@@ -46,6 +49,16 @@ final class AppRouter {
         }
     }
 
+    /// Link import found no match: closes it and opens Search with the extracted title, keeping
+    /// the link for the game the user adds there.
+    func searchFallback(query: String?, sourceURL: URL) {
+        pop()
+        selectedTab = .search
+        searchPath = NavigationPath()
+        searchQuery = query ?? ""
+        searchSourceURL = sourceURL
+    }
+
     func present(_ sheet: AppSheet) {
         self.sheet = sheet
     }
@@ -53,6 +66,7 @@ final class AppRouter {
     /// Routes a deep link (plan §2.6): closes the sheet, switches the tab and pushes.
     /// - `game`: pushes the detail on the selected tab, so Back returns to where the user was.
     /// - `backlog`: the Backlog tab, showing the status collection when there is a status.
+    /// - `add`: Home with link import resolving the link.
     /// - `tonight`: Home at its root (Tonight's Pick is at the top).
     func open(_ link: DeepLink) {
         sheet = nil
@@ -63,8 +77,9 @@ final class AppRouter {
             selectedTab = .backlog
             backlogPath = NavigationPath()
             if let status { backlogPath.append(AppRoute.collection(status: status)) }
-        case .add:
-            break
+        case .add(let url):
+            selectedTab = .home
+            homePath = NavigationPath([AppRoute.addFromLink(url: url)])
         case .tonight:
             selectedTab = .home
             homePath = NavigationPath()

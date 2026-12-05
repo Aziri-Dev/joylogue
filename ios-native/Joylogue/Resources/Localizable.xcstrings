@@ -818,6 +818,24 @@
         }
       }
     },
+    "Add from a link" : {
+      "comment" : "Home toolbar button that opens link import.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über einen Link hinzufügen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add from a link"
+          }
+        }
+      }
+    },
     "Add game" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -984,6 +1002,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Added to backlog"
+          }
+        }
+      }
+    },
+    "Adding from %@" : {
+      "comment" : "Search banner after link import fell back to search; %@ is the source, e.g. YouTube.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird von %@ hinzugefügt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adding from %@"
           }
         }
       }
@@ -2751,6 +2787,24 @@
         }
       }
     },
+    "Don't keep the link" : {
+      "comment" : "Accessibility label of the button that removes the kept source link on Search.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link nicht behalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don't keep the link"
+          }
+        }
+      }
+    },
     "Done" : {
       "comment" : "Closes a sheet.",
       "extractionState" : "manual",
@@ -3141,6 +3195,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Forming your code"
+          }
+        }
+      }
+    },
+    "Found a game online?" : {
+      "comment" : "Tip title for link import.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Spiel online entdeckt?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Found a game online?"
           }
         }
       }
@@ -4222,6 +4294,24 @@
         }
       }
     },
+    "Joylogue finds the game from a YouTube, TikTok, Instagram or store link and keeps the link as its source." : {
+      "comment" : "Explanation on the link import screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Joylogue findet das Spiel über einen YouTube-, TikTok-, Instagram- oder Store-Link und behält den Link als Quelle."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Joylogue finds the game from a YouTube, TikTok, Instagram or store link and keeps the link as its source."
+          }
+        }
+      }
+    },
     "Joylogue will reload to display the restored library." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4372,6 +4462,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Light"
+          }
+        }
+      }
+    },
+    "Link" : {
+      "comment" : "Accessibility label of the link text field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link"
           }
         }
       }
@@ -5680,6 +5788,24 @@
         }
       }
     },
+    "Opens Search with the title from the link" : {
+      "comment" : "Accessibility hint for Search instead on link import.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet die Suche mit dem Titel aus dem Link"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens Search with the title from the link"
+          }
+        }
+      }
+    },
     "Opens game capture" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6038,6 +6164,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paste"
+          }
+        }
+      }
+    },
+    "Paste a YouTube, TikTok or store link and Joylogue finds the game for you." : {
+      "comment" : "Tip message for link import.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Füge einen YouTube-, TikTok- oder Store-Link ein und Joylogue findet das Spiel für dich."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paste a YouTube, TikTok or store link and Joylogue finds the game for you."
+          }
+        }
+      }
+    },
+    "Paste a YouTube, TikTok or store link to find the game" : {
+      "comment" : "Accessibility hint of the Home toolbar link button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Füge einen YouTube-, TikTok- oder Store-Link ein, um das Spiel zu finden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paste a YouTube, TikTok or store link to find the game"
           }
         }
       }
@@ -8283,6 +8445,24 @@
         }
       }
     },
+    "Search instead" : {
+      "comment" : "Link import: open Search with the title instead of picking a candidate.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stattdessen suchen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search instead"
+          }
+        }
+      }
+    },
     "Search library" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8773,6 +8953,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Show tips again"
+          }
+        }
+      }
+    },
+    "Shows this game to confirm it" : {
+      "comment" : "Accessibility hint for a candidate on link import.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigt dieses Spiel zur Bestätigung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows this game to confirm it"
           }
         }
       }
@@ -9271,6 +9469,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tap to update progress"
+          }
+        }
+      }
+    },
+    "The game you add keeps this link." : {
+      "comment" : "Search banner after link import fell back to search.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Spiel, das du hinzufügst, behält diesen Link."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The game you add keeps this link."
           }
         }
       }

@@ -2,7 +2,7 @@ import Foundation
 
 /// A game as the app shows it (search rows, covers, backlog). Built from `GameDTO` by the
 /// catalog repository or from a `GameRecord` by the library repository.
-nonisolated struct Game: Identifiable, Hashable, Sendable {
+nonisolated struct Game: Identifiable, Hashable, Codable, Sendable {
     let id: Int
     var name: String
     var slug: String?

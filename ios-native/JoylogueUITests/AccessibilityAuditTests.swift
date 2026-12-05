@@ -1,6 +1,6 @@
 import XCTest
 
-/// `performAccessibilityAudit()` on every M1 and M2 screen, in light and dark (plan §4, check E).
+/// `performAccessibilityAudit()` on every M1, M2 and M3 screen, in light and dark (plan §4, check E).
 nonisolated final class AccessibilityAuditTests: XCTestCase {
     @MainActor func testHomeAuditDark() throws { try auditHome(appearance: .dark) }
     @MainActor func testHomeAuditLight() throws { try auditHome(appearance: .light) }
@@ -16,6 +16,8 @@ nonisolated final class AccessibilityAuditTests: XCTestCase {
     @MainActor func testCoreLoopScreensAuditLight() throws { try auditCoreLoop(appearance: .light) }
     @MainActor func testOnboardingAuditDark() throws { try auditOnboarding(appearance: .dark) }
     @MainActor func testOnboardingAuditLight() throws { try auditOnboarding(appearance: .light) }
+    @MainActor func testLinkImportAuditDark() throws { try auditLinkImport(appearance: .dark) }
+    @MainActor func testLinkImportAuditLight() throws { try auditLinkImport(appearance: .light) }
 
     /// Empty states of the three tabs.
     @MainActor
@@ -199,6 +201,38 @@ nonisolated final class AccessibilityAuditTests: XCTestCase {
         try audit(app, "Onboarding rating")
         app.terminate()
         UITestApp.launch(extraArguments: ["-resetStore"]).terminate()
+    }
+
+    /// Link import: the form (with a validation message), a match, candidates, and Search with
+    /// the kept-link banner.
+    @MainActor
+    private func auditLinkImport(appearance: UITestApp.Appearance) throws {
+        continueAfterFailure = false
+        let app = UITestApp.launch(appearance: appearance, seed: .empty)
+        LinkImportUITests.openLinkImport(app)
+        LinkImportUITests.submit("not a link", in: app)
+        XCTAssertTrue(app.element("addGame.error").waitForExistence(timeout: 5))
+        try audit(app, "Link import form")
+
+        let field = app.textFields["addGame.field"]
+        field.tap()
+        field.clearText()
+        field.typeText(LinkImportUITests.youTubeLink + "\n")
+        XCTAssertTrue(app.staticTexts["addGame.match.title"].waitForExistence(timeout: 10))
+        try audit(app, "Link import match")
+
+        app.buttons["addGame.reset"].tap()
+        LinkImportUITests.submit(LinkImportUITests.tikTokLink, in: app)
+        XCTAssertTrue(app.buttons["addGame.candidate.228525"].waitForExistence(timeout: 10))
+        try audit(app, "Link import candidates")
+
+        app.buttons["addGame.searchInstead"].tap()
+        XCTAssertTrue(app.element("search.sourceBanner").waitForExistence(timeout: 10))
+        let searchField = waitForSearchField(app)
+        searchField.tap()
+        searchField.typeText("\n")
+        XCTAssertTrue(app.buttons["search.row.113112"].waitForExistence(timeout: 10))
+        try audit(app, "Search with kept link")
     }
 
     /// `scrolled`: the screen is scrolled, so some text sits under the navigation bar (see

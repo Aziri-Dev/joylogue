@@ -3,7 +3,7 @@ import TipKit
 
 /// Feature discovery with TipKit (plan §1.3 #33, §2.6). Configured once at launch
 /// (`JoylogueTips.configure`); hidden under `-uiTesting`; Settings → "Show tips again" resets the
-/// store at the next launch. The "paste a link" tip arrives with link import in M3.
+/// store at the next launch.
 enum JoylogueTips {
     /// Call once before the first view appears.
     @MainActor
@@ -31,6 +31,17 @@ struct ShuffleTip: Tip {
     var title: Text { Text("Not feeling it?") }
     var message: Text? { Text("Shuffle to cycle through your Want to play games.") }
     var image: Image? { Image(systemName: "shuffle") }
+}
+
+/// Shown on Home's "Add from a link" button until link import is opened, once onboarding is over.
+struct PasteLinkTip: Tip {
+    var rules: [Rule] {
+        #Rule(ShuffleTip.$isOnboardingFinished) { $0 }
+    }
+
+    var title: Text { Text("Found a game online?") }
+    var message: Text? { Text("Paste a YouTube, TikTok or store link and Joylogue finds the game for you.") }
+    var image: Image? { Image(systemName: "link.badge.plus") }
 }
 
 /// Shown on a status collection: covers have a context menu for changing the status.

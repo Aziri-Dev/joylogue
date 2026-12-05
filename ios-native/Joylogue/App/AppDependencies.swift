@@ -18,6 +18,7 @@ final class AppDependencies {
     let modelContainer: ModelContainer
     let library: any LibraryRepository
     let catalog: any GameCatalogRepository
+    let linkResolver: any LinkResolver
     let preferences: any PreferencesRepository
     let toasts: ToastCenter
     let appearance: AppAppearance
@@ -26,6 +27,8 @@ final class AppDependencies {
     init(
         launchArguments: LaunchArguments,
         igdb: any IGDBService,
+        linkMetadata: any LinkMetadataService = FixtureLinkMetadataService(bundle: .main),
+        linkCache: any LinkResolutionCache = InMemoryLinkResolutionCache(),
         modelContainer: ModelContainer = ModelContainerFactory.makeInMemory(),
         preferences: any PreferencesRepository = InMemoryPreferencesRepository(),
         router: AppRouter = AppRouter(),
@@ -37,7 +40,9 @@ final class AppDependencies {
         self.igdb = igdb
         self.modelContainer = modelContainer
         self.library = SwiftDataLibraryRepository(modelContainer: modelContainer)
-        self.catalog = GameCatalogRepositoryImpl(service: igdb)
+        let catalog = GameCatalogRepositoryImpl(service: igdb)
+        self.catalog = catalog
+        linkResolver = LinkResolverImpl(metadata: linkMetadata, catalog: catalog, cache: linkCache)
         self.preferences = preferences
         self.router = router
         self.networkMonitor = networkMonitor
@@ -49,14 +54,23 @@ final class AppDependencies {
 
     static func make(launchArguments: LaunchArguments = .current) -> AppDependencies {
         let igdb: any IGDBService
+        let linkMetadata: any LinkMetadataService
         if launchArguments.simulatesOffline {
             igdb = OfflineIGDBService()
+            linkMetadata = OfflineLinkMetadataService()
             NetworkMonitor.shared.simulateOffline()
         } else if launchArguments.usesStubNetwork {
             igdb = FixtureIGDBService(bundle: .main)
+            linkMetadata = FixtureLinkMetadataService(bundle: .main)
         } else {
             igdb = IGDBProxyService(configuration: .current, client: HTTPClient())
+            linkMetadata = LiveLinkMetadataService()
         }
+        // UI tests and stubbed runs never reuse resolutions from a live run.
+        let linkCache: any LinkResolutionCache = launchArguments.usesStubNetwork || launchArguments.simulatesOffline
+            ? InMemoryLinkResolutionCache()
+            : FileLinkResolutionCache()
+        if launchArguments.resetsStore { try? FileManager.default.removeItem(at: FileLinkResolutionCache.defaultURL) }
 
         let defaults = launchArguments.isUITesting
             ? (UserDefaults(suiteName: uiTestingDefaultsSuite) ?? .standard)
@@ -79,6 +93,8 @@ final class AppDependencies {
         return AppDependencies(
             launchArguments: launchArguments,
             igdb: igdb,
+            linkMetadata: linkMetadata,
+            linkCache: linkCache,
             modelContainer: container,
             preferences: preferences
         )

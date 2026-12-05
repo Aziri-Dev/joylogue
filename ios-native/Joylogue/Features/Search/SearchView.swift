@@ -3,10 +3,12 @@ import SwiftUI
 /// Search tab (`Tab(role: .search)`): minimum 2 characters, 300 ms debounce through
 /// `.task(id:)`, 12 results per page with infinite scrolling, filters in a toolbar menu, quick add.
 /// Under two characters it shows Browse (platforms and genres).
-/// The query lives in `AppRouter` so other screens (and M3 link import) can prefill it.
+/// The query lives in `AppRouter` so link import can prefill it; when it falls back here, a banner
+/// shows the kept link and the next game added is saved with it.
 struct SearchView<ViewModel: SearchViewModel>: View {
     @State private var viewModel: ViewModel
     @Binding var query: String
+    @Binding var sourceURL: URL?
     let namespace: Namespace.ID
     let onOpenGame: (Game) -> Void
     var onBrowse: (BrowseTarget) -> Void = { _ in }
@@ -15,6 +17,7 @@ struct SearchView<ViewModel: SearchViewModel>: View {
     init(
         viewModel: ViewModel,
         query: Binding<String>,
+        sourceURL: Binding<URL?> = .constant(nil),
         namespace: Namespace.ID,
         onOpenGame: @escaping (Game) -> Void,
         onBrowse: @escaping (BrowseTarget) -> Void = { _ in },
@@ -22,6 +25,7 @@ struct SearchView<ViewModel: SearchViewModel>: View {
     ) {
         self.viewModel = viewModel
         _query = query
+        _sourceURL = sourceURL
         self.namespace = namespace
         self.onOpenGame = onOpenGame
         self.onBrowse = onBrowse
@@ -40,6 +44,13 @@ struct SearchView<ViewModel: SearchViewModel>: View {
                     ToolbarItem(placement: .topBarTrailing) {
                         SearchFilterMenu(filters: $viewModel.filters)
                     }
+                }
+            }
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if let source = SourceClassifier.source(for: sourceURL) {
+                    LinkSourceBanner(source: source) { sourceURL = nil }
+                        .padding(.horizontal, JLSpacing.medium)
+                        .padding(.vertical, JLSpacing.xxSmall)
                 }
             }
             .task(id: query) { await viewModel.queryChanged(query) }
@@ -92,7 +103,12 @@ struct SearchView<ViewModel: SearchViewModel>: View {
                     isAdding: viewModel.isAdding(game.id),
                     namespace: namespace,
                     onOpen: { onOpenGame(game) },
-                    onAdd: { Task { await viewModel.quickAdd(game) } }
+                    onAdd: {
+                        Task {
+                            // One link, one game: the source is used once.
+                            if await viewModel.quickAdd(game, sourceURL: sourceURL) { sourceURL = nil }
+                        }
+                    }
                 )
                 .listRowBackground(JLColor.surface)
                 .onAppear {

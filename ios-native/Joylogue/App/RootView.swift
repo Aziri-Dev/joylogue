@@ -50,7 +50,7 @@ struct RootView: View {
             }
             Tab(value: AppTab.search, role: .search) {
                 NavigationStack(path: $router.searchPath) {
-                    factory.search(query: $router.searchQuery, namespace: searchZoom)
+                    factory.search(query: $router.searchQuery, sourceURL: $router.searchSourceURL, namespace: searchZoom)
                         .jlOfflineBanner(isOffline)
                         .navigationDestination(for: AppRoute.self) { destination($0, searchZoom) }
                 }

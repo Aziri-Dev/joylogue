@@ -31,9 +31,17 @@ protocol SearchViewModel: AnyObject, Observable {
     func queryChanged(_ query: String) async
     func retry() async
     func loadNextPage() async
-    func quickAdd(_ game: Game) async
+    /// Saves `game` as Want to play with `sourceURL` (kept from link import). Returns `true` once saved.
+    @discardableResult
+    func quickAdd(_ game: Game, sourceURL: URL?) async -> Bool
     /// Keeps the tracked-status badges in sync with the library. Runs until cancelled.
     func observeLibrary() async
+}
+
+extension SearchViewModel {
+    func quickAdd(_ game: Game) async {
+        await quickAdd(game, sourceURL: nil)
+    }
 }
 
 @MainActor
@@ -138,18 +146,21 @@ final class SearchViewModelImpl: SearchViewModel {
         }
     }
 
-    func quickAdd(_ game: Game) async {
-        guard tracked[game.id] == nil, !adding.contains(game.id) else { return }
+    @discardableResult
+    func quickAdd(_ game: Game, sourceURL: URL?) async -> Bool {
+        guard tracked[game.id] == nil, !adding.contains(game.id) else { return false }
         tracked[game.id] = .wantToPlay
         adding.insert(game.id)
         defer { adding.remove(game.id) }
         do {
-            try await library.save(game, status: .wantToPlay, sourceURL: nil)
+            try await library.save(game, status: .wantToPlay, sourceURL: sourceURL)
             addedCount += 1
             toasts.show("Added to backlog")
+            return true
         } catch {
             tracked.removeValue(forKey: game.id)
             toasts.show("Unable to add game", style: .failure)
+            return false
         }
     }
 
@@ -225,6 +236,6 @@ final class SearchViewModelPreview: SearchViewModel {
     func queryChanged(_ query: String) async {}
     func retry() async {}
     func loadNextPage() async {}
-    func quickAdd(_ game: Game) async { tracked[game.id] = .wantToPlay }
+    func quickAdd(_ game: Game, sourceURL: URL?) async -> Bool { tracked[game.id] = .wantToPlay; return true }
     func observeLibrary() async {}
 }

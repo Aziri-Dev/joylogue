@@ -40,10 +40,20 @@ final class GameDetailViewModelImpl: GameDetailViewModel {
     @ObservationIgnored private let catalog: any GameCatalogRepository
     @ObservationIgnored private let library: any LibraryRepository
     @ObservationIgnored private let toasts: ToastCenter
+    /// Where the game was found (link import); saved with it.
+    @ObservationIgnored private let sourceURL: URL?
 
-    init(gameID: Int, preview: Game?, catalog: any GameCatalogRepository, library: any LibraryRepository, toasts: ToastCenter) {
+    init(
+        gameID: Int,
+        preview: Game?,
+        sourceURL: URL? = nil,
+        catalog: any GameCatalogRepository,
+        library: any LibraryRepository,
+        toasts: ToastCenter
+    ) {
         self.gameID = gameID
         self.preview = preview
+        self.sourceURL = sourceURL
         self.catalog = catalog
         self.library = library
         self.toasts = toasts
@@ -84,7 +94,7 @@ final class GameDetailViewModelImpl: GameDetailViewModel {
         isSaving = true
         defer { isSaving = false }
         do {
-            screen.entry = try await library.save(screen.detail.game, status: .wantToPlay, sourceURL: nil)
+            screen.entry = try await library.save(screen.detail.game, status: .wantToPlay, sourceURL: sourceURL)
             state = .loaded(screen)
             haptic = HapticEvent(.success)
             toasts.show("Added to backlog")

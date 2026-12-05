@@ -435,6 +435,66 @@
       "en": "Your backlog will be replaced with the 12 sample games.",
       "de": "Dein Backlog wird durch die 12 Beispielspiele ersetzt.",
       "comment": "Confirmation message for Reset demo data."
+    },
+    "Add from a link": {
+      "en": "Add from a link",
+      "de": "Über einen Link hinzufügen",
+      "comment": "Home toolbar button that opens link import."
+    },
+    "Adding from %@": {
+      "en": "Adding from %@",
+      "de": "Wird von %@ hinzugefügt",
+      "comment": "Search banner after link import fell back to search; %@ is the source, e.g. YouTube."
+    },
+    "Don't keep the link": {
+      "en": "Don't keep the link",
+      "de": "Link nicht behalten",
+      "comment": "Accessibility label of the button that removes the kept source link on Search."
+    },
+    "Found a game online?": {
+      "en": "Found a game online?",
+      "de": "Ein Spiel online entdeckt?",
+      "comment": "Tip title for link import."
+    },
+    "Joylogue finds the game from a YouTube, TikTok, Instagram or store link and keeps the link as its source.": {
+      "en": "Joylogue finds the game from a YouTube, TikTok, Instagram or store link and keeps the link as its source.",
+      "de": "Joylogue findet das Spiel über einen YouTube-, TikTok-, Instagram- oder Store-Link und behält den Link als Quelle.",
+      "comment": "Explanation on the link import screen."
+    },
+    "Link": {
+      "en": "Link",
+      "de": "Link",
+      "comment": "Accessibility label of the link text field."
+    },
+    "Opens Search with the title from the link": {
+      "en": "Opens Search with the title from the link",
+      "de": "Öffnet die Suche mit dem Titel aus dem Link",
+      "comment": "Accessibility hint for Search instead on link import."
+    },
+    "Paste a YouTube, TikTok or store link and Joylogue finds the game for you.": {
+      "en": "Paste a YouTube, TikTok or store link and Joylogue finds the game for you.",
+      "de": "Füge einen YouTube-, TikTok- oder Store-Link ein und Joylogue findet das Spiel für dich.",
+      "comment": "Tip message for link import."
+    },
+    "Paste a YouTube, TikTok or store link to find the game": {
+      "en": "Paste a YouTube, TikTok or store link to find the game",
+      "de": "Füge einen YouTube-, TikTok- oder Store-Link ein, um das Spiel zu finden",
+      "comment": "Accessibility hint of the Home toolbar link button."
+    },
+    "Search instead": {
+      "en": "Search instead",
+      "de": "Stattdessen suchen",
+      "comment": "Link import: open Search with the title instead of picking a candidate."
+    },
+    "Shows this game to confirm it": {
+      "en": "Shows this game to confirm it",
+      "de": "Zeigt dieses Spiel zur Bestätigung",
+      "comment": "Accessibility hint for a candidate on link import."
+    },
+    "The game you add keeps this link.": {
+      "en": "The game you add keeps this link.",
+      "de": "Das Spiel, das du hinzufügst, behält diesen Link.",
+      "comment": "Search banner after link import fell back to search."
     }
   }
 }

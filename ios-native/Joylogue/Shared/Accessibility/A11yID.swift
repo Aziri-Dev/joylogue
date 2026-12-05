@@ -11,6 +11,7 @@ enum A11yID {
         static let emptyState = "home.emptyState"
         static let searchButton = "home.emptyState.search"
         static let settingsButton = "home.settings"
+        static let addLinkButton = "home.addLink"
         static let pick = "home.pick"
         static let pickTitle = "home.pick.title"
         static let pickCover = "home.pick.cover"
@@ -57,6 +58,8 @@ enum A11yID {
 
     enum Search {
         static let emptyState = "search.emptyState"
+        static let sourceBanner = "search.sourceBanner"
+        static let clearSource = "search.sourceBanner.clear"
         static let results = "search.results"
         static let filterMenu = "search.filterMenu"
         static let loadMore = "search.loadMore"
@@ -81,6 +84,23 @@ enum A11yID {
         static let screenshots = "detail.screenshots"
         static func screenshot(_ index: Int) -> String { "detail.screenshot.\(index)" }
         static let trailer = "detail.trailer"
+    }
+
+    enum AddGame {
+        static let screen = "addGame.screen"
+        static let field = "addGame.field"
+        static let paste = "addGame.paste"
+        static let find = "addGame.find"
+        static let error = "addGame.error"
+        static let resolving = "addGame.resolving"
+        static let result = "addGame.result"
+        static let matchTitle = "addGame.match.title"
+        static let add = "addGame.add"
+        static let details = "addGame.details"
+        static let back = "addGame.back"
+        static let searchInstead = "addGame.searchInstead"
+        static let reset = "addGame.reset"
+        static func candidate(_ gameID: Int) -> String { "addGame.candidate.\(gameID)" }
     }
 
     enum ScreenshotViewer {

@@ -1,4 +1,5 @@
 import SwiftUI
+import TipKit
 
 /// Home tab (`app/(tabs)/(home)/index.tsx`): Tonight's Pick, the Getting Started checklist, then
 /// Coming Soon, Because you liked, Still on your wishlist and Quick wins. Rails show a skeleton,
@@ -11,6 +12,7 @@ struct HomeView<ViewModel: HomeViewModel>: View {
     let onOpenCollection: (BacklogStatus) -> Void
     let onOpenFeed: (HomeFeed) -> Void
     let onOpenSettings: () -> Void
+    let onAddFromLink: () -> Void
 
     init(
         viewModel: ViewModel,
@@ -19,7 +21,8 @@ struct HomeView<ViewModel: HomeViewModel>: View {
         onOpenGame: @escaping (Game) -> Void,
         onOpenCollection: @escaping (BacklogStatus) -> Void,
         onOpenFeed: @escaping (HomeFeed) -> Void,
-        onOpenSettings: @escaping () -> Void
+        onOpenSettings: @escaping () -> Void,
+        onAddFromLink: @escaping () -> Void = {}
     ) {
         self.viewModel = viewModel
         self.namespace = namespace
@@ -28,6 +31,7 @@ struct HomeView<ViewModel: HomeViewModel>: View {
         self.onOpenCollection = onOpenCollection
         self.onOpenFeed = onOpenFeed
         self.onOpenSettings = onOpenSettings
+        self.onAddFromLink = onAddFromLink
     }
 
     var body: some View {
@@ -37,6 +41,14 @@ struct HomeView<ViewModel: HomeViewModel>: View {
             .navigationTitle("Home")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(action: onAddFromLink) {
+                        Label("Add from a link", systemImage: "link.badge.plus")
+                    }
+                    .popoverTip(PasteLinkTip())
+                    .accessibilityHint(Text("Paste a YouTube, TikTok or store link to find the game"))
+                    .accessibilityIdentifier(A11yID.Home.addLinkButton)
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(action: onOpenSettings) {
                         Label("Settings", systemImage: "gearshape")

@@ -10,7 +10,7 @@ nonisolated enum LinkInput {
         guard !trimmed.isEmpty else { return nil }
         // A link inside other text: try every http(s) token first.
         let tokens = trimmed.split(whereSeparator: { $0.isWhitespace || $0 == "<" || $0 == ">" || $0 == "\"" })
-            .map(String.init)
+            .map { String($0.drop(while: { "([{'".contains($0) })) }
         let linkTokens = tokens.filter { $0.lowercased().hasPrefix("http://") || $0.lowercased().hasPrefix("https://") }
         for token in linkTokens {
             if let url = validated(token.trimmingTrailingPunctuation()) { return url }
