@@ -53,12 +53,12 @@ nonisolated final class SharingUITests: XCTestCase {
 
     /// The share sheet is system UI: wait for its Copy action, then keep a screenshot.
     @MainActor
-    static func assertShareSheet(in app: XCUIApplication, named name: String) {
+    static func assertShareSheet(in app: XCUIApplication, named name: String, timeout: TimeInterval = 10) {
         let copy = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Copy' OR identifier == 'Copy'")).firstMatch
         let sheet = app.otherElements["ActivityListView"]
         let appeared = XCTWaiter().wait(for: [
             XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in copy.exists || sheet.exists }, object: nil),
-        ], timeout: 10)
+        ], timeout: timeout)
         XCTAssertEqual(appeared, .completed, "The share sheet should appear")
         RunLoop.current.run(until: Date.now.addingTimeInterval(1))
         let attachment = XCTAttachment(screenshot: app.screenshot())

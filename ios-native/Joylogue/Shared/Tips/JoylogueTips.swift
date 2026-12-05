@@ -50,3 +50,25 @@ struct StatusMenuTip: Tip {
     var message: Text? { Text("Touch and hold a cover to change its status.") }
     var image: Image? { Image(systemName: "hand.tap") }
 }
+
+extension EnvironmentValues {
+    /// Whether the screen showing popover tips is the frontmost one. A popover tip still presented
+    /// under a pushed screen (a deep link, link import) blocks every later presentation there,
+    /// such as the share sheet (M4 live check). `RootView` turns it off for Home while anything
+    /// covers it.
+    @Entry var showsPopoverTips = true
+}
+
+extension View {
+    /// `popoverTip(tip)` while `isShown`; otherwise the modifier is removed, which dismisses a
+    /// presented popover without invalidating the tip (it returns when the screen does).
+    /// (`popoverTip(nil)` didn't dismiss an already presented popover.)
+    @ViewBuilder
+    func jlPopoverTip(_ tip: some Tip, isShown: Bool) -> some View {
+        if isShown {
+            popoverTip(tip)
+        } else {
+            self
+        }
+    }
+}

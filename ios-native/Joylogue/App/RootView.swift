@@ -41,6 +41,7 @@ struct RootView: View {
             Tab("Home", systemImage: "house", value: AppTab.home) {
                 NavigationStack(path: $router.homePath) {
                     factory.home(namespace: homeZoom)
+                        .environment(\.showsPopoverTips, isHomeFrontmost)
                         .jlOfflineBanner(isOffline)
                         .navigationDestination(for: AppRoute.self) { destination($0, homeZoom) }
                 }
@@ -70,8 +71,9 @@ struct RootView: View {
                     .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
             }
         }
-        .animation(reduceMotion ? nil : .snappy(duration: 0.3), value: toasts.current)
-        .animation(reduceMotion ? nil : .snappy(duration: 0.3), value: networkMonitor.isConnected)
+        // With Reduce Motion the toast and the offline banner fade in place instead of sliding.
+        .animation(JLMotion.standard(reduceMotion: reduceMotion), value: toasts.current)
+        .animation(JLMotion.standard(reduceMotion: reduceMotion), value: networkMonitor.isConnected)
         .sheet(item: $router.sheet) { factory.sheet($0) }
         .fullScreenCover(isPresented: $showsOnboarding) {
             factory.onboarding { showsOnboarding = false }
@@ -101,6 +103,11 @@ struct RootView: View {
     }
 
     private var isOffline: Bool { !networkMonitor.isConnected }
+
+    /// Home's popover tips show only while nothing covers Home (see `showsPopoverTips`).
+    private var isHomeFrontmost: Bool {
+        router.selectedTab == .home && router.homePath.isEmpty && router.sheet == nil && !showsOnboarding
+    }
 
     private func presentBadgeReveal() {
         guard router.sheet == nil, !showsOnboarding, let unlock = badges.reveal, unlock != presentedReveal else { return }

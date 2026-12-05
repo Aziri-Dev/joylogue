@@ -15,6 +15,9 @@ struct HomeView<ViewModel: HomeViewModel>: View {
     let onAddFromLink: () -> Void
     let onOpenBadges: () -> Void
 
+    /// Popover tips only while Home is the frontmost screen (see `showsPopoverTips`).
+    @Environment(\.showsPopoverTips) private var showsPopoverTips
+
     init(
         viewModel: ViewModel,
         namespace: Namespace.ID?,
@@ -48,7 +51,7 @@ struct HomeView<ViewModel: HomeViewModel>: View {
                     Button(action: onAddFromLink) {
                         Label("Add from a link", systemImage: "link.badge.plus")
                     }
-                    .popoverTip(PasteLinkTip())
+                    .jlPopoverTip(PasteLinkTip(), isShown: showsPopoverTips)
                     .accessibilityHint(Text("Paste a YouTube, TikTok or store link to find the game"))
                     .accessibilityIdentifier(A11yID.Home.addLinkButton)
                 }

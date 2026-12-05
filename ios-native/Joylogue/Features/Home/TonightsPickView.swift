@@ -16,6 +16,7 @@ struct TonightsPickView: View {
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.showsPopoverTips) private var showsPopoverTips
     private let shuffleTip = ShuffleTip()
 
     var body: some View {
@@ -44,7 +45,7 @@ struct TonightsPickView: View {
                     .foregroundStyle(JLColor.textPrimary)
                     .multilineTextAlignment(.center)
                     .accessibilityIdentifier(A11yID.Home.pickTitle)
-                    .contentTransition(reduceMotion ? .identity : .opacity)
+                    .contentTransition(.opacity)
                 if let metadata = metadata(pick) {
                     metadata
                         .font(JLFont.callout)
@@ -59,7 +60,7 @@ struct TonightsPickView: View {
         .padding(.bottom, JLSpacing.large)
         .frame(maxWidth: .infinity)
         .background { CoverBackdrop(coverURL: pick.game.coverURL) }
-        .animation(reduceMotion ? nil : .snappy(duration: 0.3), value: pick.game.id)
+        .animation(JLMotion.standard(reduceMotion: reduceMotion), value: pick.game.id)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(A11yID.Home.pick)
     }
@@ -134,7 +135,7 @@ struct TonightsPickView: View {
                     .disabled(isStarting)
                     .accessibilityHint(Text("Chooses another game from your backlog"))
                     .accessibilityIdentifier(A11yID.Home.shuffle)
-                    .popoverTip(shuffleTip)
+                    .jlPopoverTip(shuffleTip, isShown: showsPopoverTips)
                 }
             }
         }
