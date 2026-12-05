@@ -47,12 +47,13 @@ public by design. The Twitch credentials and the Supabase secret/service-role ke
 | Argument | Effect |
 |---|---|
 | `-uiTesting` | UI-test mode: fresh in-memory store, `-stubNetwork`, a separate preferences suite, no onboarding gate, tips hidden, no review prompt, tab bar never minimizes |
-| `-stubNetwork` | IGDB answers come from the bundled fixtures (`FixtureIGDBService`); cover images are not loaded |
+| `-stubNetwork` | IGDB answers come from the bundled fixtures (`FixtureIGDBService`), link titles from `Fixtures/link-metadata.json`; cover images are not loaded |
 | `-simulateOffline` | Every IGDB request fails as offline and the offline banner shows (demo/screenshots of the offline state) |
 | `-seed empty\|demo` | Replaces the library with nothing or the 12-game demo backlog (`PreviewFixtures`) before the first screen |
 | `-resetStore` | Deletes the on-disk store and resets the preferences (onboarding, platforms) |
 | `-disableAnimations` | Turns UIKit and SwiftUI animations off (UI tests) |
 | `-onboarding` | Under `-uiTesting`, shows the onboarding gate (UI tests of the gate) |
+| `-badgeReveals` | Under `-uiTesting`, shows badge reveals (off by default so they don't cover other flows) |
 | `-appearance dark\|light\|system` | Overrides the default dark appearance |
 | `-designTokens` | Debug builds: shows the design-token catalog instead of the app |
 
@@ -79,9 +80,18 @@ UI tests launch with `-uiTesting -stubNetwork -disableAnimations -seed <empty|de
 Playing → progress 100 → complete → rate 4.5 → Completed → remove by swipe and through Edit),
 `OnboardingUITests` (skip; the full flow to Completed), `RootTabsUITests`, `HomeUITests`
 (`testTonightsPick`: shuffle wraps, the pick survives a relaunch, Start playing moves on),
-`SettingsUITests`, `GameDetailExtrasUITests` (screenshot viewer), `BrowseUITests` and
-`AccessibilityAuditTests` (every M1 and M2 screen, light and dark; the tolerated system findings
-are listed in AGENTS.md).
+`SettingsUITests`, `GameDetailExtrasUITests` (screenshot viewer), `BrowseUITests`,
+`DeepLinkUITests` (`game/1942`, `backlog/completed`, an invalid link, `tonight`),
+`LinkImportUITests` (YouTube match saved with its source, candidates, invalid link and the Search
+fallback, `add?url=`), `SharingUITests` (share sheet from detail, a status list and Settings),
+`BadgesUITests` (reveal → gallery → detail) and `AccessibilityAuditTests` (every M1–M3 screen,
+light and dark; the tolerated system findings are listed in AGENTS.md).
+
+**Deep links.** With the app running: `xcrun simctl openurl booted "joylogue-swift://game/1942"`
+(also `backlog/playing`, `tonight`, `add?url=<percent-encoded link>`).
+
+**Share cards.** `TEST_RUNNER_SHARE_CARD_DUMP=<folder>` makes `ShareCardRendererTests` write the
+rendered PNGs there for a visual check.
 
 **Screenshot tour (opt-in).** `ScreenshotTourTests` captures every M1 screen in dark, light and AX5,
 the offline state (`-simulateOffline`) and the core loop against the live proxy:

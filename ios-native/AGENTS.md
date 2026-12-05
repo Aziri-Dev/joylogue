@@ -94,6 +94,32 @@ owner updates it (v5 already reflects the single environment). These decisions w
 - **Demo backlog**: Red Dead Redemption 2 and It Takes Two were saved 16 and 21 days ago (Expo: 6
   and 9) so "Still on your wishlist" shows in the demo. Under `-stubNetwork` Quick wins stays
   hidden (the fixtures have no playtimes for the demo's want-to-play games).
+- **Deep links (M3)**: `game/<id>` pushes the detail on the *selected* tab (Back returns to where
+  the user was); `backlog[/<status>]` replaces the Backlog stack; `add?url=` opens link import on
+  Home; `tonight` pops Home to its root. Anything else does nothing. UI tests open links with
+  `XCUIDevice.shared.system.open` (`XCUIApplication.open` relaunches the app).
+- **Link import (M3)** is a pushed screen from a Home toolbar button (with `PasteLinkTip`), not a
+  sheet. No confidence score (Gemini is cut): a result is *matched* when the best-ranked game's
+  normalized title equals one of the extracted candidates, otherwise the user picks from the
+  candidates; ties go to the primary candidate, then IGDB's order. Matched and needs-confirmation
+  results are cached for 7 days in a JSON file in Caches (`FileLinkResolutionCache`), not in
+  SwiftData (it isn't library data). No title or no results → Search, prefilled, with a kept-link
+  banner; the link is used for the next game added there (quick add or detail), then dropped.
+  Offline metadata fetches show an error with Retry instead of falling back.
+- **Share cards (M3)** are always dark at a fixed text size (`.large`), 1080 × 1350 PNG, square
+  corners. `ShareLink` sits in the detail and status-list toolbars and in a Settings "Share"
+  section (Playing now, Top rated). A status list shares its own list (Playing → "Playing now");
+  "All games" has no card. Under `-stubNetwork` covers aren't loaded, so cards show the placeholder.
+- **Badges (M3, Could)**: "Spread the Word" counts a tap on a share button (`ShareLink` has no
+  completion callback). What the backlog already earned at launch is stored silently (no wall of
+  reveals); later unlocks queue a full-height reveal sheet (a medium detent leaves the dimmed
+  screen drawn but hidden from accessibility, which the audit flags). Reveals are off in UI tests
+  unless `-badgeReveals`; badge state is cleared whenever the library starts fresh (`-uiTesting`,
+  `-seed`). Tiers are text plus 1–3 stars, never color alone. No polish shader.
+- **Release alerts** (plan #32) are not built: no `NotificationManager`, no notification prompt.
+- **Audits (M3)** needed no new `isKnownSystemIssue` exceptions: the system `PasteButton` and the
+  glass toolbar share buttons passed; the share sheet itself (system UI) isn't audited. Audits that follow an add wait for the toast to
+  leave (toasts aren't in the XCUITest tree, so their text reads as inaccessible).
 
 ## 2. Layers and the ViewModel pattern
 
