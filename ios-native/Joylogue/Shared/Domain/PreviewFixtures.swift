@@ -8,6 +8,9 @@ import Foundation
 ///
 /// Deviation: Expo listed "Hades" as 80529 and "Hades II" as 113112. IGDB (and the recorded
 /// fixtures) say Hades is 113112 and Hades II is 228525, so the ids and covers are corrected here.
+/// M4: every id and cover was checked against the live proxy (`/games/:id`). Expo's 1020 is
+/// Grand Theft Auto V, so Breath of the Wild is 7346; Cyberpunk 2077, Helldivers 2, Red Dead
+/// Redemption 2 and The Witcher 3 had outdated or wrong cover ids (Red Dead showed GTA V's art).
 nonisolated enum PreviewFixtures {
     private struct Seed {
         let id: Int
@@ -28,15 +31,15 @@ nonisolated enum PreviewFixtures {
         Seed(id: 119133, name: "Elden Ring", coverID: "co4jni", genres: ["Role-playing (RPG)", "Adventure"],
              platforms: ["PlayStation 5", "PC"], status: .playing, addedDaysAgo: 18, progress: 42, rating: 4,
              sourceURL: "https://www.youtube.com/watch?v=preview", startedDaysAgo: 15),
-        Seed(id: 1877, name: "Cyberpunk 2077", coverID: "co4hk8", genres: ["Role-playing (RPG)", "Shooter"],
+        Seed(id: 1877, name: "Cyberpunk 2077", coverID: "coaih8", genres: ["Role-playing (RPG)", "Shooter"],
              platforms: ["PlayStation 5", "PC"], status: .playing, addedDaysAgo: 11, progress: 21,
              sourceURL: "https://www.tiktok.com/@joylogue/video/preview", startedDaysAgo: 8),
         Seed(id: 119171, name: "Baldur's Gate 3", coverID: "co670h", genres: ["Role-playing (RPG)", "Strategy"],
              platforms: ["PC"], status: .playing, addedDaysAgo: 32, progress: 67, rating: 5, startedDaysAgo: 29),
-        Seed(id: 250616, name: "Helldivers 2", coverID: "co741o", genres: ["Shooter", "Tactical"],
+        Seed(id: 250616, name: "Helldivers 2", coverID: "coabbf", genres: ["Shooter", "Tactical"],
              platforms: ["PlayStation 5", "PC"], status: .wantToPlay, addedDaysAgo: 2,
              sourceURL: "https://www.instagram.com/reel/preview"),
-        Seed(id: 25076, name: "Red Dead Redemption 2", coverID: "co2lbd", genres: ["Adventure", "Shooter"],
+        Seed(id: 25076, name: "Red Dead Redemption 2", coverID: "co1q1f", genres: ["Adventure", "Shooter"],
              platforms: ["Xbox Series X|S", "PC"], status: .wantToPlay, addedDaysAgo: 16),
         Seed(id: 135243, name: "It Takes Two", coverID: "cob22v", genres: ["Platform", "Adventure"],
              platforms: ["PlayStation 5"], status: .wantToPlay, addedDaysAgo: 21,
@@ -49,12 +52,12 @@ nonisolated enum PreviewFixtures {
         Seed(id: 7342, name: "Inside", coverID: "co2fca", genres: ["Puzzle", "Indie"],
              platforms: ["Xbox Series X|S"], status: .completed, addedDaysAgo: 26, rating: 4, startedDaysAgo: 24,
              completedDaysAgo: 20),
-        Seed(id: 1020, name: "The Legend of Zelda: Breath of the Wild", coverID: "co1r7f",
+        Seed(id: 7346, name: "The Legend of Zelda: Breath of the Wild", coverID: "co3p2d",
              genres: ["Adventure", "Role-playing (RPG)"], platforms: ["Nintendo Switch"], status: .completed,
              addedDaysAgo: 102, rating: 5, startedDaysAgo: 94, completedDaysAgo: 64),
         Seed(id: 228525, name: "Hades II", coverID: "coaknx", genres: ["Role-playing (RPG)", "Indie"],
              platforms: ["PC"], status: .shelved, addedDaysAgo: 36, progress: 16, startedDaysAgo: 34),
-        Seed(id: 1942, name: "The Witcher 3: Wild Hunt", coverID: "co1wyy", genres: ["Role-playing (RPG)", "Adventure"],
+        Seed(id: 1942, name: "The Witcher 3: Wild Hunt", coverID: "coaarl", genres: ["Role-playing (RPG)", "Adventure"],
              platforms: ["PlayStation 5", "PC"], status: .abandoned, addedDaysAgo: 88, progress: 28, rating: 3,
              startedDaysAgo: 80),
     ]

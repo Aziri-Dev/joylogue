@@ -88,8 +88,12 @@ private struct StarShape: View {
     let state: Rating.StarState
 
     var body: some View {
+        // Sized by frame, not a fixed font size (AGENTS.md §5): the five 48 pt cells must always
+        // fit one row, so the stars don't grow with Dynamic Type (the caption below does).
         Image(systemName: StarRatingView.symbol(for: state))
-            .font(.system(size: HalfStarRatingControl.starSize))
+            .resizable()
+            .scaledToFit()
+            .frame(width: HalfStarRatingControl.starSize, height: HalfStarRatingControl.starSize)
             .foregroundStyle(state == .empty ? JLColor.controlBorder : JLColor.warning)
             .contentTransition(.symbolEffect(.replace))
             .accessibilityHidden(true)

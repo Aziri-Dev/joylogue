@@ -19,7 +19,8 @@ struct SourceClassifierTests {
         ("https://user:pw@youtube.com/x", .otherLink),
     ])
     func `classifies by exact domain`(url: String, kind: GameSourceKind) throws {
-        #expect(SourceClassifier.kind(for: try #require(URL(string: url))) == kind)
+        let link = try #require(URL(string: url) as URL?)
+        #expect(SourceClassifier.kind(for: link) == kind)
     }
 
     @Test func `no link means manual`() {

@@ -26,6 +26,7 @@ actor SwiftDataLibraryRepository: LibraryRepository {
         try gameRecord(id: gameID)?.backlogItem?.entry
     }
 
+    @discardableResult
     func save(_ game: Game, status: BacklogStatus, sourceURL: URL?) throws -> BacklogEntry {
         let date = now()
         let record: GameRecord
@@ -64,18 +65,21 @@ actor SwiftDataLibraryRepository: LibraryRepository {
         broadcaster.send(.removed(gameID: gameID))
     }
 
+    @discardableResult
     func updateStatus(gameID: Int, to status: BacklogStatus) throws -> BacklogEntry {
         try mutate(gameID: gameID) { entry, date in
             entry.apply(StatusTransition.apply(status, to: entry.transitionState, now: date))
         }
     }
 
+    @discardableResult
     func updateProgress(gameID: Int, current: Int) throws -> BacklogEntry {
         try mutate(gameID: gameID) { entry, _ in
             entry.progressCurrent = StatusTransition.progress(current, total: entry.progressTotal)
         }
     }
 
+    @discardableResult
     func updateRating(gameID: Int, to rating: Rating?) throws -> BacklogEntry {
         try mutate(gameID: gameID) { entry, _ in
             entry.rating = rating
