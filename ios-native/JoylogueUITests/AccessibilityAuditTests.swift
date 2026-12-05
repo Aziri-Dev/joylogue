@@ -273,8 +273,10 @@ nonisolated final class AccessibilityAuditTests: XCTestCase {
         types: XCUIAccessibilityAuditType = .all
     ) throws {
         // Let scrolling (deceleration and bounce) settle; text that is still moving is measured
-        // against whatever passes behind it.
-        RunLoop.current.run(until: Date.now.addingTimeInterval(1.5))
+        // against whatever passes behind it. Under load (M4: a hot machine, simulators booting)
+        // layout settles later than any fixed delay, so wait for two identical screenshots.
+        RunLoop.current.run(until: Date.now.addingTimeInterval(1))
+        app.waitForStableScreen()
         XCTContext.runActivity(named: "Audit \(screen)") { activity in
             let attachment = XCTAttachment(screenshot: app.screenshot())
             attachment.name = screen
@@ -296,6 +298,9 @@ nonisolated final class AccessibilityAuditTests: XCTestCase {
     private func waitForSearchField(_ app: XCUIApplication) -> XCUIElement {
         let field = app.searchFields.firstMatch
         XCTAssertTrue(waitUntil { field.exists && field.frame.height >= 30 }, "Search field never settled")
+        // The drawer shifts the content after it appears; callers nudge afterwards to refresh
+        // the accessibility frames, so the shift must be over first.
+        app.waitForStableScreen()
         return field
     }
 

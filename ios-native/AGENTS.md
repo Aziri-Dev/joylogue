@@ -150,6 +150,12 @@ owner updates it (v5 already reflects the single environment). These decisions w
   Wild is 7346 (Expo's 1020 is Grand Theft Auto V).
 - **String overrides (M4)**: an entry in `tools/locales/app-strings.json` with an Expo key wins
   over the Expo value (used for a few German fixes such as "Erneut versuchen").
+- **Audit timing (M4)**: `audit()` waits for two identical screenshots (`waitForStableScreen`)
+  instead of a fixed delay, and the Search tab waits for the drawer to settle before the refresh
+  nudge. Under heavy host load (load average > 100 after hours of runs, freshly booted
+  simulators) layout settled after the fixed 1.5 s and the same headings failed `.contrast`
+  deterministically at stale frames. Check `uptime` before a full run; shut down unused
+  simulators.
 - **Live and demo tests (M4, opt-in)**: `LiveFlowTests` (`TEST_RUNNER_LIVE_UI=1`) runs link
   import, share cards and `simctl openurl` against the live proxy in the real app (tips and badge
   reveals on); `DemoRehearsalTests` (`TEST_RUNNER_DEMO=1`) drives the DEMO.md script for the

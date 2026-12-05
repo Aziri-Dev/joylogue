@@ -117,6 +117,20 @@ extension XCUIElement {
 }
 
 extension XCUIApplication {
+    /// Waits until two screenshots taken `interval` apart are identical (layout, scrolling and
+    /// transitions have settled), or `timeout` passes (e.g. the onboarding cover wall drifts).
+    @MainActor
+    func waitForStableScreen(timeout: TimeInterval = 6, interval: TimeInterval = 0.4) {
+        let deadline = Date.now.addingTimeInterval(timeout)
+        var previous = screenshot().pngRepresentation
+        while Date.now < deadline {
+            RunLoop.current.run(until: Date.now.addingTimeInterval(interval))
+            let current = screenshot().pngRepresentation
+            if current == previous { return }
+            previous = current
+        }
+    }
+
     /// Scrolls the content up by about `fraction` of the screen height with a drag that holds at
     /// the end, so there is no momentum and no bounce (audits measure settled content).
     @MainActor
