@@ -34,7 +34,7 @@ nonisolated final class RootTabsUITests: XCTestCase {
     func testDemoSeedFillsTheBacklog() {
         continueAfterFailure = false
         let app = UITestApp.launch(seed: .demo)
-        app.tabBars.firstMatch.buttons["Backlog"].tap()
+        app.tab(.backlog).tap()
         XCTAssertTrue(app.element("backlog.playing.119133").waitForExistence(timeout: 5), "Elden Ring is playing")
         XCTAssertTrue(app.element("backlog.status.completed").exists)
     }
