@@ -33,7 +33,7 @@ def attribute(rest, name):
 
 def lint(path):
     findings = []
-    stack = []  # (indent, type) of ancestors
+    stack = []  # (indent, type, labelled) of ancestors
     for raw in path.read_text(errors="replace").splitlines():
         match = LINE.match(raw)
         if not match:
@@ -43,19 +43,21 @@ def lint(path):
             stack.pop()
         kind = match["type"]
         rest = match["rest"]
-        stack.append((indent, kind))
+        label = attribute(rest, "label")
+        # XCUITest lists the children of a labelled control too; VoiceOver reads the control.
+        inside_labelled_control = any(t in CONTROLS and labelled for _, t, labelled in stack)
+        stack.append((indent, kind, bool(label)))
         if kind == "Application":
             continue
-        inside_system = any(t.startswith(SYSTEM_CONTAINERS) for _, t in stack[:-1])
-        label = attribute(rest, "label")
+        inside_system = any(t.startswith(SYSTEM_CONTAINERS) for _, t, _ in stack[:-1])
         identifier = attribute(rest, "identifier") or ""
         w, h = float(match["w"]), float(match["h"])
         where = f"{kind} id={identifier!r} label={label!r}"
         if label and FORBIDDEN.search(label):
             findings.append(f"label names its trait: {where}")
-        if kind in CONTROLS and not inside_system and not label and kind not in {"TextField", "SearchField"}:
+        if kind in CONTROLS and not inside_system and not inside_labelled_control and not label and kind not in {"TextField", "SearchField"}:
             findings.append(f"control without a label: {where}")
-        if kind == "Image" and label and SYMBOL_LIKE.match(label):
+        if kind == "Image" and label and SYMBOL_LIKE.match(label) and not inside_labelled_control:
             findings.append(f"image with a symbol-like label (hide it or describe it): {where}")
         if kind in CONTROLS and not inside_system and w > 0 and h > 0 and (w < 44 or h < 44):
             # Off-screen and zero-size elements are ignored above; report the rest.
