@@ -110,8 +110,9 @@ owner updates it (v5 already reflects the single environment). These decisions w
   corners. `ShareLink` sits in the detail and status-list toolbars and in a Settings "Share"
   section (Playing now, Top rated). A status list shares its own list (Playing → "Playing now");
   "All games" has no card. Under `-stubNetwork` covers aren't loaded, so cards show the placeholder.
-- **Badges (M3, Could)**: "Spread the Word" counts a tap on a share button (`ShareLink` has no
-  completion callback). What the backlog already earned at launch is stored silently (no wall of
+- **Badges (M3, Could)**: "Spread the Word" counts an export of a card's image (its `Transferable`
+  representation runs only when the user picks a destination; `ShareLink` has no completion
+  callback, and a tap gesture doesn't reach toolbar items). What the backlog already earned at launch is stored silently (no wall of
   reveals); later unlocks queue a full-height reveal sheet (a medium detent leaves the dimmed
   screen drawn but hidden from accessibility, which the audit flags). Reveals are off in UI tests
   unless `-badgeReveals`; badge state is cleared whenever the library starts fresh (`-uiTesting`,

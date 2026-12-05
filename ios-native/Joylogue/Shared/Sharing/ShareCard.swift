@@ -11,6 +11,28 @@ nonisolated struct ShareCard: Transferable, Equatable, Sendable {
     let message: String
     let link: URL
     let pngData: Data
+    /// Called when the image is exported, i.e. actually shared ("Spread the Word").
+    var onShare: (@Sendable () -> Void)?
+
+    init(title: String, message: String, link: URL, pngData: Data, onShare: (@Sendable () -> Void)? = nil) {
+        self.title = title
+        self.message = message
+        self.link = link
+        self.pngData = pngData
+        self.onShare = onShare
+    }
+
+    static func == (lhs: ShareCard, rhs: ShareCard) -> Bool {
+        lhs.title == rhs.title && lhs.message == rhs.message && lhs.link == rhs.link && lhs.pngData == rhs.pngData
+    }
+
+    /// The same card, recording its shares with `center`.
+    func recordingShares(with center: BadgeCenter?) -> ShareCard {
+        guard let center else { return self }
+        var card = self
+        card.onShare = { Task { @MainActor in center.recordShare() } }
+        return card
+    }
 
     var previewImage: Image {
         UIImage(data: pngData).map { Image(uiImage: $0) } ?? Image(systemName: "photo")
@@ -22,7 +44,10 @@ nonisolated struct ShareCard: Transferable, Equatable, Sendable {
     }
 
     static var transferRepresentation: some TransferRepresentation {
-        DataRepresentation(exportedContentType: .png) { card in card.pngData }
+        DataRepresentation(exportedContentType: .png) { card in
+            card.onShare?()
+            return card.pngData
+        }
             .suggestedFileName { "\($0.title).png" }
     }
 }

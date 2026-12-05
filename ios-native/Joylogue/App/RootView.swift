@@ -92,7 +92,7 @@ struct RootView: View {
             presentBadgeReveal()
         }
         .onChange(of: router.sheet) { presentBadgeReveal() }
-        .environment(\.recordShare, { [badges] in badges.recordShare() })
+        .environment(\.badgeCenter, badges)
         .onOpenURL { url in
             // Links that don't parse do nothing.
             if let link = DeepLink(url: url) { router.open(link) }

@@ -10,7 +10,7 @@ struct SettingsView<ViewModel: SettingsViewModel>: View {
     @State private var unavailableLink: UnavailableLink?
     @Environment(\.openURL) private var openURL
     @Environment(\.requestReview) private var requestReview
-    @Environment(\.recordShare) private var recordShare
+    @Environment(\.badgeCenter) private var badgeCenter
 
     /// A link the system couldn't open (no mail account, …), with the fallback message.
     private enum UnavailableLink: Identifiable {
@@ -103,7 +103,7 @@ struct SettingsView<ViewModel: SettingsViewModel>: View {
             ForEach(ShareList.settingsLists) { list in
                 if let card = viewModel.shareCards[list] {
                     ShareLink(
-                        item: card,
+                        item: card.recordingShares(with: badgeCenter),
                         subject: Text(verbatim: card.title),
                         message: Text(verbatim: card.message),
                         preview: SharePreview(Text(verbatim: card.title), image: card.previewImage)
@@ -117,7 +117,6 @@ struct SettingsView<ViewModel: SettingsViewModel>: View {
                         }
                     }
                     .buttonStyle(.plain)
-                    .simultaneousGesture(TapGesture().onEnded { recordShare() })
                     .listRowBackground(JLColor.surface)
                     .accessibilityHint(Text("Opens the system share sheet"))
                     .accessibilityIdentifier(A11yID.Settings.share(list))

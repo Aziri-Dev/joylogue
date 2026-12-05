@@ -13,6 +13,17 @@ nonisolated final class SharingUITests: XCTestCase {
         XCTAssertTrue(share.waitForExistence(timeout: 10), "The card renders once the detail loads")
         share.tap()
         Self.assertShareSheet(in: app, named: "Share sheet: game card")
+        // Copy exports the image: that's a share.
+        app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Copy' OR identifier == 'Copy'")).firstMatch.tap()
+
+        // The share earned "Spread the Word" (stored silently: reveals are off in UI tests).
+        DeepLinkUITests().openLink(app, "joylogue-swift://tonight")
+        XCTAssertTrue(app.staticTexts["home.pick.title"].waitForExistence(timeout: 10))
+        app.buttons["home.badges"].tap()
+        let badge = app.buttons["badges.row.spread-the-word"]
+        XCTAssertTrue(app.buttons["badges.row.first-save"].waitForExistence(timeout: 10))
+        badge.scrollIntoView(in: app)
+        XCTAssertEqual(badge.label, "Spread the Word, Earned")
     }
 
     /// Playing status list → Share → share sheet; Settings offers Playing now and Top rated.

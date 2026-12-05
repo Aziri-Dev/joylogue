@@ -6,11 +6,11 @@ struct ShareCardLink: View {
     let card: ShareCard
     /// VoiceOver label ("Share game card").
     let label: LocalizedStringResource
-    @Environment(\.recordShare) private var recordShare
+    @Environment(\.badgeCenter) private var badgeCenter
 
     var body: some View {
         ShareLink(
-            item: card,
+            item: card.recordingShares(with: badgeCenter),
             subject: Text(verbatim: card.title),
             message: Text(verbatim: card.message),
             preview: SharePreview(Text(verbatim: card.title), image: card.previewImage)
@@ -21,12 +21,12 @@ struct ShareCardLink: View {
                 Image(systemName: "square.and.arrow.up")
             }
         }
-        .simultaneousGesture(TapGesture().onEnded { recordShare() })
         .accessibilityHint(Text("Opens the system share sheet"))
     }
 }
 
 extension EnvironmentValues {
-    /// Called when a share card is shared ("Spread the Word"; `BadgeCenter.recordShare`).
-    @Entry var recordShare: @MainActor () -> Void = {}
+    /// Records shared cards for "Spread the Word" (`BadgeCenter.recordShare`). A class reference,
+    /// so the entry compares by identity (a stored closure would invalidate on every update).
+    @Entry var badgeCenter: BadgeCenter?
 }
