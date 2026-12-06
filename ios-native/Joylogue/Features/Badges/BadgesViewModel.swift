@@ -5,6 +5,8 @@ import Observation
 @MainActor
 protocol BadgesViewModel: AnyObject, Observable {
     var state: LoadState<[BadgeProgress]> { get }
+    var filter: BadgeGalleryFilter { get set }
+    var sort: BadgeGallerySort { get set }
     func load() async
     /// Reloads after library changes. Runs until cancelled.
     func observeLibrary() async
@@ -12,12 +14,17 @@ protocol BadgesViewModel: AnyObject, Observable {
 
 extension BadgesViewModel {
     var earnedCount: Int { state.value?.filter(\.isUnlocked).count ?? 0 }
+    /// The loaded badges after the Status filter and the sort.
+    var visibleBadges: [BadgeProgress] { sort.sorted((state.value ?? []).filter(filter.includes)) }
+    var isFiltering: Bool { filter != .all || sort != .path }
 }
 
 @MainActor
 @Observable
 final class BadgesViewModelImpl: BadgesViewModel {
     private(set) var state: LoadState<[BadgeProgress]> = .loading
+    var filter: BadgeGalleryFilter = .all
+    var sort: BadgeGallerySort = .path
 
     @ObservationIgnored private let center: BadgeCenter
     @ObservationIgnored private let library: any LibraryRepository
@@ -48,6 +55,8 @@ final class BadgesViewModelImpl: BadgesViewModel {
 @Observable
 final class BadgesViewModelPreview: BadgesViewModel {
     var state: LoadState<[BadgeProgress]>
+    var filter: BadgeGalleryFilter = .all
+    var sort: BadgeGallerySort = .path
 
     init(state: LoadState<[BadgeProgress]>) {
         self.state = state

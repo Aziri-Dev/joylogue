@@ -16,7 +16,8 @@ struct BadgeRevealView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: JLSpacing.large) {
-                BadgeMedallion(systemImage: definition.systemImage, isUnlocked: true, diameter: 128)
+                BadgeMedallion(systemImage: definition.systemImage, tier: unlock.tier, size: 176)
+                    .background { BadgeGlow(tier: unlock.tier) }
                     .scaleEffect(isShown || reduceMotion ? 1 : 0.6)
                     .opacity(isShown ? 1 : 0)
                 VStack(spacing: JLSpacing.xSmall) {

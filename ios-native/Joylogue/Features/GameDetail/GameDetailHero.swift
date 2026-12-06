@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Blurred cover backdrop (extended under the navigation bar with `backgroundExtensionEffect`),
+/// Blurred cover backdrop (reaching behind the navigation bar, see `jlHeroScrollEdge()`),
 /// the cover, stars when rated, the title and the action area.
 struct GameDetailHero<Actions: View>: View {
     let game: Game?
@@ -40,6 +40,6 @@ struct GameDetailHero<Actions: View>: View {
     }
 
     private var backdrop: some View {
-        CoverBackdrop(coverURL: game?.coverURL)
+        CoverBackdrop(coverURL: game?.coverURL, extendsUnderTopBar: true)
     }
 }

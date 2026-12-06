@@ -114,13 +114,13 @@ nonisolated enum BadgeEngine {
         BadgeDefinition(id: .firstSave, title: "First Save", description: "Save your first game.", metric: .savedGames, milestones: standard(1), systemImage: "bookmark.fill"),
         BadgeDefinition(id: .pressStart, title: "Press Start", description: "Start playing a game from your backlog.", metric: .startedGames, milestones: standard(1), systemImage: "play.fill"),
         BadgeDefinition(id: .backlogBuilder, title: "Backlog Builder", description: "Build a backlog worth coming back to.", metric: .savedGames, milestones: progressive(5, 25, 100), systemImage: "gamecontroller.fill"),
-        BadgeDefinition(id: .rollCredits, title: "Roll Credits", description: "Finish games and roll the credits.", metric: .completedGames, milestones: progressive(1, 10, 50), systemImage: "checkmark.seal.fill"),
+        BadgeDefinition(id: .rollCredits, title: "Roll Credits", description: "Finish games and roll the credits.", metric: .completedGames, milestones: progressive(1, 10, 50), systemImage: "checkmark"),
         BadgeDefinition(id: .critic, title: "Critic", description: "Rate the games you have played.", metric: .ratedGames, milestones: progressive(5, 25, 100), systemImage: "star.fill"),
-        BadgeDefinition(id: .masterpiece, title: "Masterpiece", description: "Give a game a five-star rating.", metric: .fiveStarGames, milestones: standard(1), systemImage: "sparkles"),
+        BadgeDefinition(id: .masterpiece, title: "Masterpiece", description: "Give a game a five-star rating.", metric: .fiveStarGames, milestones: standard(1), systemImage: "star.fill"),
         BadgeDefinition(id: .foundInTheWild, title: "Found in the Wild", description: "Save a game from a link someone shared.", metric: .linkedGames, milestones: standard(1), systemImage: "link"),
         BadgeDefinition(id: .hiddenGems, title: "Hidden Gems", description: "Save 10 games from YouTube, TikTok, or Instagram links.", metric: .socialGames, milestones: standard(10), systemImage: "diamond.fill"),
         BadgeDefinition(id: .spreadTheWord, title: "Spread the Word", description: "Share a game or list card for the first time.", metric: .shares, milestones: standard(1), systemImage: "paperplane.fill"),
-        BadgeDefinition(id: .genreExplorer, title: "Genre Explorer", description: "Complete games across different genres.", metric: .completedGenres, milestones: progressive(3, 6, 10), systemImage: "dice.fill"),
+        BadgeDefinition(id: .genreExplorer, title: "Genre Explorer", description: "Complete games across different genres.", metric: .completedGenres, milestones: progressive(3, 6, 10), systemImage: "die.face.5.fill"),
     ]
 
     static func definition(_ id: BadgeID) -> BadgeDefinition {

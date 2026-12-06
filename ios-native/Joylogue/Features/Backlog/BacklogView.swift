@@ -70,10 +70,18 @@ struct BacklogView<ViewModel: BacklogViewModel>: View {
                 }
                 PlayingNowCarousel(entries: screen.playing, namespace: namespace, onOpen: onOpenGame, onUpdateProgress: onOpenProgress)
 
-                Text("Library")
-                    .jlRailHeading()
-                    .foregroundStyle(JLColor.textPrimary)
-                    .padding(.horizontal, JLSpacing.medium)
+                HStack {
+                    Text("Library")
+                        .jlRailHeading()
+                        .foregroundStyle(JLColor.textPrimary)
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.down")
+                        .font(JLFont.callout.weight(.semibold))
+                        .foregroundStyle(JLColor.textSecondary)
+                        .accessibilityHidden(true)
+                }
+                .padding(.horizontal, JLSpacing.medium)
+                .padding(.top, JLSpacing.xSmall)
                 AllGamesCard(entries: screen.all, namespace: namespace, onOpenGame: onOpenGame) {
                     onOpenCollection(nil)
                 }

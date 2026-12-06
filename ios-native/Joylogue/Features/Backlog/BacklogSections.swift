@@ -48,25 +48,31 @@ struct PlayingNowCarousel: View {
         PlayingNowCard(entry: entry, namespace: namespace, onOpen: { onOpen(entry.game) }, onUpdateProgress: { onUpdateProgress(entry.gameID) })
     }
 
+    /// Expo's dashed card: a dashed cover slot and the copy beside it (stacked, without the slot,
+    /// at accessibility sizes).
     private var emptyCard: some View {
-        VStack(spacing: JLSpacing.xSmall) {
-            Image(systemName: "play.circle")
-                .font(JLFont.title)
-                .foregroundStyle(JLColor.textSecondary)
-                .accessibilityHidden(true)
-            Text("Nothing in progress")
-                .font(JLFont.callout)
-                .foregroundStyle(JLColor.textPrimary)
-            Text("Mark a game as Playing to keep it close.")
-                .font(JLFont.caption)
-                .jlSecondaryText()
-                .multilineTextAlignment(.center)
+        HStack(spacing: JLSpacing.medium) {
+            if !dynamicTypeSize.isAccessibilitySize {
+                RoundedRectangle(cornerRadius: 13, style: .continuous)
+                    .strokeBorder(JLColor.controlBorder, style: StrokeStyle(lineWidth: 1.5, dash: [6, 4]))
+                    .frame(width: 84, height: 112)
+                    .accessibilityHidden(true)
+            }
+            VStack(alignment: .leading, spacing: JLSpacing.xxSmall) {
+                Text("Nothing in progress")
+                    .font(JLFont.body.weight(.bold))
+                    .foregroundStyle(JLColor.textPrimary)
+                Text("Mark a game as Playing to keep it close.")
+                    .font(JLFont.callout)
+                    .jlSecondaryText()
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(JLSpacing.large)
-        .frame(maxWidth: .infinity)
+        .padding(JLSpacing.medium)
+        .frame(maxWidth: .infinity, minHeight: 150)
         .overlay {
-            RoundedRectangle(cornerRadius: JLRadius.large, style: .continuous)
-                .strokeBorder(JLColor.controlBorder, style: StrokeStyle(lineWidth: 1, dash: [6, 4]))
+            RoundedRectangle(cornerRadius: JLRadius.coverMax, style: .continuous)
+                .strokeBorder(JLColor.controlBorder, style: StrokeStyle(lineWidth: 1.5, dash: [6, 4]))
         }
         .padding(.horizontal, JLSpacing.medium)
         .accessibilityElement(children: .combine)
@@ -156,77 +162,58 @@ struct PlayingNowCard: View {
     }
 }
 
-/// The library as a row of covers on a ledge, plus "All games, 12 games".
+/// The library as game cases on a shelf (`LibraryShelf`), most recently added first, above
+/// "All games · 12 games ›". At accessibility sizes only the row, stacked.
 struct AllGamesCard: View {
     let entries: [BacklogEntry]
     let namespace: Namespace.ID?
     let onOpenGame: (Game) -> Void
     let onOpenAll: () -> Void
 
-    @ScaledMetric(relativeTo: .body) private var coverWidth: CGFloat = 84
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            if !dynamicTypeSize.isAccessibilitySize {
-                ScrollView(.horizontal) {
-                    LazyHStack(alignment: .bottom, spacing: JLSpacing.medium) {
-                        ForEach(entries) { entry in
-                            Button { onOpenGame(entry.game) } label: {
-                                cover(entry)
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel(Text(entry.game.name))
-                        }
-                    }
-                    .padding(.horizontal, JLSpacing.medium)
-                    .padding(.top, JLSpacing.medium)
-                    .padding(.bottom, JLSpacing.xSmall)
-                }
-                .scrollIndicators(.hidden)
-                Rectangle()
-                    .fill(JLColor.surfaceElevated)
-                    .frame(height: JLSpacing.xSmall)
-                    .accessibilityHidden(true)
+            if !dynamicTypeSize.isAccessibilitySize, !entries.isEmpty {
+                LibraryShelf(entries: entries, namespace: namespace, onOpenGame: onOpenGame)
+                    .padding(.horizontal, JLSpacing.xSmall)
+                    .padding(.top, JLSpacing.xSmall)
             }
             Button(action: onOpenAll) {
-                HStack {
-                    VStack(alignment: .leading, spacing: 2) {
+                let labels = dynamicTypeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+                    : AnyLayout(HStackLayout(spacing: 12))
+                HStack(spacing: 12) {
+                    labels {
                         Text("All games")
-                            .font(JLFont.body.weight(.semibold))
+                            .font(JLFont.body.weight(.bold))
                             .foregroundStyle(JLColor.textPrimary)
+                            .frame(maxWidth: .infinity, alignment: .leading)
                         Text("\(entries.count) games")
-                            .font(JLFont.caption)
+                            .font(JLFont.body)
                             .jlSecondaryText()
                     }
-                    Spacer()
                     Image(systemName: "chevron.right")
                         .font(JLFont.callout.weight(.semibold))
                         .foregroundStyle(JLColor.textSecondary)
                         .accessibilityHidden(true)
                 }
-                .padding(JLSpacing.medium)
-                .frame(minHeight: JLLayout.minTouchTarget)
+                .padding(.horizontal, JLSpacing.medium)
+                .padding(.vertical, 14)
+                .frame(minHeight: 52)
                 .contentShape(.rect)
             }
             .buttonStyle(.plain)
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier(A11yID.Backlog.allGames)
         }
-        .background(JLColor.surface, in: .rect(cornerRadius: JLRadius.large, style: .continuous))
-        .clipShape(.rect(cornerRadius: JLRadius.large, style: .continuous))
-        .padding(.horizontal, JLSpacing.medium)
-    }
-
-    @ViewBuilder
-    private func cover(_ entry: BacklogEntry) -> some View {
-        let view = GameCoverView(title: entry.game.name, url: entry.game.coverURL, size: .coverBig, cornerRadius: JLRadius.small)
-            .frame(width: coverWidth)
-        if let namespace {
-            view.matchedTransitionSource(id: entry.gameID, in: namespace)
-        } else {
-            view
+        .background(JLColor.surface, in: .rect(cornerRadius: 16, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .strokeBorder(JLColor.hairline, lineWidth: 0.5)
         }
+        .shadow(color: JLColor.coverScrim.opacity(0.45), radius: 6, y: 5)
+        .padding(.horizontal, JLSpacing.medium)
     }
 }
 
@@ -261,25 +248,103 @@ struct StatusCardGrid: View {
     }
 }
 
+/// Expo's status card: the latest cover blurred behind a veil, a faint status icon, the latest
+/// cover large in the top corner (a dashed slot when empty), then the status, its count and a
+/// chevron. At accessibility sizes a compact card: icon and small cover on top, then the text.
 private struct StatusCard: View {
     let summary: BacklogScreen.StatusSummary
-    @ScaledMetric(relativeTo: .body) private var coverWidth: CGFloat = 44
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @ScaledMetric(relativeTo: .body) private var compactCoverWidth: CGFloat = 44
+    @State private var width: CGFloat = 160
+
+    var body: some View {
+        Group {
+            if dynamicTypeSize.isAccessibilitySize {
+                compact
+            } else {
+                tall
+            }
+        }
+        .contentShape(.rect)
+    }
+
+    private var tall: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(alignment: .top, spacing: 0) {
+                Image(systemName: summary.status.systemImage)
+                    .font(JLFont.title)
+                    .foregroundStyle(JLColor.textPrimary.opacity(0.22))
+                    // Decorative (the card's label names the status); "checkmark.circle.fill"
+                    // would otherwise bring the system's "Selected" label and trait.
+                    .accessibilityHidden(true)
+                Spacer(minLength: 0)
+                cover
+                    .frame(width: width * 0.38)
+                    .padding(.top, JLSpacing.xxSmall)
+            }
+            Spacer(minLength: JLSpacing.xSmall)
+            HStack(alignment: .bottom, spacing: JLSpacing.xSmall) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(summary.status.label)
+                        .font(JLFont.railHeading)
+                        .foregroundStyle(JLColor.textPrimary)
+                    Text("\(summary.count) games")
+                        .font(JLFont.body)
+                        .jlSecondaryText()
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                Image(systemName: "chevron.right")
+                    .font(JLFont.callout.weight(.semibold))
+                    .foregroundStyle(JLColor.textSecondary)
+                    .padding(.bottom, 3)
+                    .accessibilityHidden(true)
+            }
+        }
+        .padding(JLSpacing.medium)
+        .frame(maxWidth: .infinity, minHeight: width * 1.12, alignment: .topLeading)
+        .background {
+            ZStack {
+                JLColor.surface
+                if let latest = summary.latest {
+                    CoverBackdrop(coverURL: latest.coverURL)
+                }
+            }
+        }
+        .clipShape(.rect(cornerRadius: JLRadius.coverMax, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: JLRadius.coverMax, style: .continuous)
+                .strokeBorder(JLColor.hairline, lineWidth: 0.5)
+        }
+        .shadow(color: JLColor.coverScrim.opacity(0.4), radius: 12, y: 10)
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+    }
+
+    @ViewBuilder
+    private var cover: some View {
+        if let latest = summary.latest {
+            GameCoverView(title: latest.name, url: latest.coverURL, size: .coverBig, cornerRadius: 15)
+        } else {
+            RoundedRectangle(cornerRadius: 15, style: .continuous)
+                .strokeBorder(JLColor.controlBorder, style: StrokeStyle(lineWidth: 1.5, dash: [6, 4]))
+                .aspectRatio(3 / 4, contentMode: .fit)
+                .accessibilityHidden(true)
+        }
+    }
 
     /// The icon and the latest cover share the top row, so the status name gets the card's full
     /// width (German "Abgeschlossen" hyphenated next to the cover).
-    var body: some View {
+    private var compact: some View {
         VStack(alignment: .leading, spacing: JLSpacing.xSmall) {
             HStack(alignment: .top, spacing: JLSpacing.xSmall) {
                 Image(systemName: summary.status.systemImage)
                     .font(JLFont.railHeading)
                     .foregroundStyle(JLColor.accent)
-                    // Decorative (the card's label names the status); "checkmark.circle.fill"
-                    // would otherwise bring the system's "Selected" label and trait.
                     .accessibilityHidden(true)
                 Spacer(minLength: 0)
                 if let latest = summary.latest {
                     GameCoverView(title: latest.name, url: latest.coverURL, size: .coverSmall, cornerRadius: JLRadius.small)
-                        .frame(width: coverWidth)
+                        .frame(width: compactCoverWidth)
                 }
             }
             Text(summary.status.label)
@@ -293,6 +358,5 @@ private struct StatusCard: View {
         .padding(JLSpacing.medium)
         .frame(maxWidth: .infinity, minHeight: 96, alignment: .topLeading)
         .background(JLColor.surface, in: .rect(cornerRadius: JLRadius.large, style: .continuous))
-        .contentShape(.rect)
     }
 }

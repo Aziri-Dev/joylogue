@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One badge: the medallion, title, description, progress toward the next tier and every tier
+/// One badge: the medallion in its tier's metal (with a glow of the same material), title, description, progress toward the next tier and every tier
 /// with its goal and the date it was earned.
 struct BadgeDetailView<ViewModel: BadgeDetailViewModel>: View {
     @State private var viewModel: ViewModel
@@ -40,7 +40,8 @@ struct BadgeDetailView<ViewModel: BadgeDetailViewModel>: View {
         ScrollView {
             VStack(spacing: JLSpacing.large) {
                 VStack(spacing: JLSpacing.medium) {
-                    BadgeMedallion(systemImage: progress.definition.systemImage, isUnlocked: progress.isUnlocked, diameter: 112)
+                    BadgeMedallion(systemImage: progress.definition.systemImage, tier: progress.highestTier, size: 168)
+                        .background { BadgeGlow(tier: progress.highestTier) }
                     VStack(spacing: JLSpacing.xSmall) {
                         Text(progress.definition.title)
                             .font(JLFont.hero)

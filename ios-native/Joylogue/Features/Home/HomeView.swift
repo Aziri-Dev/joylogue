@@ -155,6 +155,7 @@ struct HomeView<ViewModel: HomeViewModel>: View {
             .frame(maxWidth: JLLayout.maxContentWidth)
             .frame(maxWidth: .infinity)
         }
+        .jlHeroScrollEdge()
         .accessibilityIdentifier(A11yID.Home.screen)
     }
 }

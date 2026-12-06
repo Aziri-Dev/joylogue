@@ -59,7 +59,7 @@ struct TonightsPickView: View {
         .padding(.top, JLSpacing.xSmall)
         .padding(.bottom, JLSpacing.large)
         .frame(maxWidth: .infinity)
-        .background { CoverBackdrop(coverURL: pick.game.coverURL) }
+        .background { CoverBackdrop(coverURL: pick.game.coverURL, extendsUnderTopBar: true) }
         .animation(JLMotion.standard(reduceMotion: reduceMotion), value: pick.game.id)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(A11yID.Home.pick)

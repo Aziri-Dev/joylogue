@@ -53,6 +53,7 @@ struct GameDetailView<ViewModel: GameDetailViewModel>: View {
                     GameDetailSkeleton()
                 }
             }
+            .jlHeroScrollEdge()
         case .failed(let error):
             ErrorStateView(error: error) {
                 Task { await viewModel.load() }
@@ -109,6 +110,7 @@ struct GameDetailView<ViewModel: GameDetailViewModel>: View {
             }
             .padding(.bottom, JLSpacing.xLarge)
         }
+        .jlHeroScrollEdge()
         .fullScreenCover(item: $screenshotSelection) { selection in
             ScreenshotViewer(screenshots: screen.detail.screenshots, gameName: screen.detail.game.name, startIndex: selection.index)
                 .jlZoomDestination(id: selection.index, in: screenshotZoom)
